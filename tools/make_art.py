@@ -44,6 +44,11 @@ DEFS = f"""
     <stop offset="0.5" stop-color="{PAL['glow']}" stop-opacity="0.3"/>
     <stop offset="1" stop-color="{PAL['glow']}" stop-opacity="0"/>
   </radialGradient>
+  <radialGradient id="firehalo">
+    <stop offset="0" stop-color="#ffcf6a" stop-opacity="0.9"/>
+    <stop offset="0.55" stop-color="#e8743a" stop-opacity="0.35"/>
+    <stop offset="1" stop-color="#c2582f" stop-opacity="0"/>
+  </radialGradient>
   <radialGradient id="ghosthalo">
     <stop offset="0" stop-color="#e6f4f6" stop-opacity="0.95"/>
     <stop offset="1" stop-color="#9fd0d8" stop-opacity="0"/>
@@ -69,6 +74,9 @@ class Plate:
     # --- layers -----------------------------------------------------------
     def wash(self, d, color, op=0.55):
         self.wash_.append(f'<path d="{d}" fill="{PAL.get(color, color)}" opacity="{op}"/>')
+
+    def washx(self, d, color, op=0.55, extra=""):
+        self.wash_.append(f'<path d="{d}" fill="{PAL.get(color, color)}" opacity="{op}" {extra}/>')
 
     def wash_raw(self, el):
         self.wash_.append(el)
@@ -110,6 +118,39 @@ class Plate:
     def hexagon(self, x, y, s):
         pts = [(x + s * math.cos(math.radians(60 * k + 30)), y + s * math.sin(math.radians(60 * k + 30))) for k in range(6)]
         return "M" + " L".join(f"{a:.1f},{b:.1f}" for a, b in pts) + " Z"
+
+    @staticmethod
+    def spline(pts, n=10):
+        """Catmull-Rom sample through pts."""
+        out = []
+        P = [pts[0]] + list(pts) + [pts[-1]]
+        for i in range(1, len(P) - 2):
+            p0, p1, p2, p3 = P[i - 1], P[i], P[i + 1], P[i + 2]
+            for k in range(n):
+                t = k / n
+                t2, t3 = t * t, t * t * t
+                out.append(tuple(
+                    0.5 * ((2 * p1[j]) + (-p0[j] + p2[j]) * t + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t2
+                           + (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * t3) for j in (0, 1)))
+        out.append(pts[-1])
+        return out
+
+    def tube(self, pts, w0, w1, n=10):
+        """A tapering limb/tentacle/neck outline along a spline. Returns (outline d, centerline)."""
+        c = self.spline(pts, n)
+        L, R = [], []
+        for i, (x, y) in enumerate(c):
+            a = c[max(0, i - 1)]
+            b = c[min(len(c) - 1, i + 1)]
+            dx, dy = b[0] - a[0], b[1] - a[1]
+            m = math.hypot(dx, dy) or 1
+            nx, ny = -dy / m, dx / m
+            w = (w0 + (w1 - w0) * i / (len(c) - 1)) / 2
+            L.append((x + nx * w, y + ny * w))
+            R.append((x - nx * w, y - ny * w))
+        pts_ = L + R[::-1]
+        d = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts_) + " Z"
+        return d, c
 
     def bee(self, x, y, rot=0, s=1.0):
         g = f'<g transform="translate({x},{y}) rotate({rot}) scale({s})">'
@@ -492,8 +533,380 @@ def mourngaze():
     p.save("mourngaze.svg")
 
 
+# =============================================================================
+# 5. Owlbark — owlbear + treant
+# =============================================================================
+def owlbark():
+    p = Plate(6)
+    bark, barkd = "#7a5a3c", "#5a3f28"
+    p.wash("M30,356 C90,338 310,338 372,354 C310,374 90,376 30,356 Z", "sepia", 0.3)
+    # roots spreading across the ground
+    for pts in ([(150, 346), (110, 356), (70, 352), (40, 362)], [(250, 346), (296, 356), (336, 350), (370, 360)],
+                [(200, 350), (196, 366), (210, 380)]):
+        d, _ = p.tube(pts, 10, 2)
+        p.wash(d, bark, 0.75)
+        p.ink(d, "i t")
+
+    # branches growing from the shoulders (behind body)
+    branches = [
+        [(146, 196), (124, 160), (100, 126), (92, 78)],
+        [(104, 128), (82, 112), (62, 92)],
+        [(96, 96), (108, 66), (106, 40)],
+        [(254, 196), (276, 160), (300, 126), (308, 82)],
+        [(296, 132), (320, 116), (342, 98)],
+        [(304, 100), (292, 70), (296, 46)],
+    ]
+    for i, pts in enumerate(branches):
+        d, _ = p.tube(pts, 12 if i % 3 == 0 else 7, 3)
+        p.wash(d, bark, 0.8)
+        p.ink(d, "i t")
+    # leaf clusters
+    rng = p.rng
+    for (cx, cy) in [(92, 70), (60, 88), (106, 36), (310, 76), (344, 94), (298, 40), (78, 120), (326, 124)]:
+        for _ in range(7):
+            x, y = cx + rng.uniform(-16, 16), cy + rng.uniform(-12, 12)
+            a = rng.uniform(0, 180)
+            p.wash_raw(f'<ellipse cx="{x:.0f}" cy="{y:.0f}" rx="8" ry="4" transform="rotate({a:.0f} {x:.0f} {y:.0f})" fill="{PAL["moss"]}" opacity=".7"/>')
+            if rng.random() < 0.5:
+                p.ink_raw(f'<ellipse class="i t" cx="{x:.0f}" cy="{y:.0f}" rx="8" ry="4" transform="rotate({a:.0f} {x:.0f} {y:.0f})"/>')
+
+    body = "M120,350 C100,290 108,220 140,190 C160,172 240,172 260,190 C292,220 300,290 280,350 Z"
+    belly = "M160,232 C170,210 230,210 240,232 C250,272 245,320 200,336 C155,320 150,272 160,232 Z"
+    p.wash(body, bark, 0.72)
+    p.hatch(body, angle=75, gap=6, bbox=(100, 170, 300, 352))
+    # bark grain
+    p.clip_n += 1
+    cid = f"c{p.clip_n}"
+    grain = " ".join(f"M{x},180 C{x - 6},230 {x + 6},280 {x - 2},352" for x in range(108, 300, 11))
+    p.hatch_.append(f'<clipPath id="{cid}"><path d="{body}"/></clipPath>'
+                    f'<path clip-path="url(#{cid})" d="{grain}" fill="none" stroke="{INK}" stroke-width="1" opacity=".55" filter="url(#ink)"/>')
+    p.wash(belly, "bone", 0.8)
+    # feather chevrons on the belly
+    p.clip_n += 1
+    cid = f"c{p.clip_n}"
+    chev = []
+    for row, y in enumerate(range(222, 336, 12)):
+        for x in range(150 + (6 if row % 2 else 0), 252, 12):
+            chev.append(f"M{x - 4},{y} L{x},{y + 4} L{x + 4},{y}")
+    p.hatch_.append(f'<clipPath id="{cid}"><path d="{belly}"/></clipPath>'
+                    f'<path clip-path="url(#{cid})" d="{" ".join(chev)}" fill="none" stroke="{PAL["sepia"]}" stroke-width="1.1" opacity=".8"/>')
+    p.ink(body)
+    p.ink(belly, "i t")
+    # moss on the shoulders
+    p.wash("M128,200 C140,184 170,180 182,188 C170,196 150,204 128,212 Z M272,200 C260,184 230,180 218,188 C230,196 250,204 272,212 Z", "moss", 0.85)
+
+    # arms ending in root-claws
+    for arm, claws in (
+        ("M134,212 C108,252 104,300 112,340 L136,342 C132,300 138,264 158,232 Z", "M112,340 L92,362 M118,342 L106,368 M128,343 L128,370 M134,342 L150,366"),
+        ("M266,212 C292,252 296,300 288,340 L264,342 C268,300 262,264 242,232 Z", "M288,340 L308,362 M282,342 L294,368 M272,343 L272,370 M266,342 L250,366"),
+    ):
+        p.wash(arm, barkd, 0.8)
+        p.hatch(arm, angle=80, gap=4, bbox=(100, 210, 300, 345))
+        p.ink(arm)
+        p.ink(claws, "i", 'stroke-width="3"')
+
+    # head with owl facial disc
+    head = "M140,140 C140,90 170,72 200,72 C230,72 260,90 260,140 C260,175 232,194 200,194 C168,194 140,175 140,140 Z"
+    p.wash(head, bark, 0.75)
+    p.ink(head)
+    # twig ear-tufts
+    p.ink("M156,94 L142,62 L128,44 M142,62 L120,60 M244,94 L258,62 L272,44 M258,62 L280,60", "i")
+    for cx in (172, 228):
+        disc = p.circle(cx, 132, 25)
+        p.wash(disc, "bone", 0.9)
+        p.ink(disc, "i t")
+        for k in range(10):
+            a = math.radians(k * 36)
+            p.ink(f"M{cx + 14 * math.cos(a):.1f},{132 + 14 * math.sin(a):.1f} L{cx + 23 * math.cos(a):.1f},{132 + 23 * math.sin(a):.1f}", "i t", 'opacity=".5"')
+        p.top(f'<circle cx="{cx}" cy="132" r="11" fill="#e8a83a" stroke="{INK}" stroke-width="1.4"/>'
+              f'<circle cx="{cx}" cy="132" r="5.5" fill="{INK}"/><circle cx="{cx - 3}" cy="129" r="1.8" fill="#fffbe8"/>')
+    beak = "M188,150 L212,150 L200,180 Z"
+    p.wash(beak, "#3f3428", 0.9)
+    p.ink(beak)
+
+    # a small owl roosting on the right branch
+    owl = "M318,114 C310,114 306,104 310,96 L308,86 L315,92 L321,92 L328,86 L326,96 C330,104 326,114 318,114 Z"
+    p.wash(owl, "#9a7a58", 0.85)
+    p.ink(owl, "i t")
+    p.top(f'<circle cx="314" cy="98" r="2.6" fill="#f1c45a" stroke="{INK}" stroke-width=".6"/><circle cx="322" cy="98" r="2.6" fill="#f1c45a" stroke="{INK}" stroke-width=".6"/>')
+    # mushrooms at the base
+    for (x, y, s) in [(96, 350, 1.0), (106, 356, 0.7), (300, 352, 0.9)]:
+        cap = f"M{x - 9 * s},{y} C{x - 9 * s},{y - 9 * s} {x + 9 * s},{y - 9 * s} {x + 9 * s},{y} Z"
+        p.wash(cap, "ox", 0.85)
+        p.ink(cap, "i t")
+        p.ink(f"M{x - 2 * s},{y} L{x - 2 * s},{y + 7 * s} L{x + 2 * s},{y + 7 * s} L{x + 2 * s},{y}", "i t")
+    p.save("owlbark.svg")
+
+
+# =============================================================================
+# 6. Brinechest — mimic + kraken spawn
+# =============================================================================
+def brinechest():
+    p = Plate(7)
+    rng = p.rng
+    wood, woodd = "#8a6a48", "#5a4430"
+    # deep water + light shafts
+    p.wash("M24,70 C80,24 330,24 376,70 L384,330 L16,330 Z", "verd", 0.28)
+    for x in (90, 170, 260):
+        p.wash(f"M{x},30 L{x + 30},30 L{x + 90},320 L{x + 40},320 Z", "#fffbe8", 0.3)
+    # seabed
+    sand = "M0,318 C80,300 320,300 400,316 L400,372 C300,388 100,388 0,372 Z"
+    p.wash(sand, "#d9c08a", 0.7)
+    p.hatch(sand, angle=10, gap=8, bbox=(0, 300, 400, 390))
+    # seaweed
+    for (x, h, sway) in [(36, 150, 14), (56, 110, -10), (346, 160, -14), (368, 120, 10), (322, 90, 8)]:
+        d, _ = p.tube([(x, 330), (x + sway, 330 - h * 0.35), (x - sway, 330 - h * 0.7), (x + sway * 0.6, 330 - h)], 9, 2)
+        p.wash(d, "moss", 0.75)
+        p.ink(d, "i t")
+
+    # chest body
+    side = "M282,222 L316,204 L310,300 L276,318 Z"
+    front = "M118,222 L282,222 L276,318 L124,318 Z"
+    p.wash(side, woodd, 0.8)
+    p.wash(front, wood, 0.78)
+    p.hatch(side, angle=70, gap=5, bbox=(276, 200, 318, 320))
+    # planks
+    p.ink("M120,250 L280,250 M122,284 L278,284", "i t")
+    # iron bands + rivets
+    for x in (146, 246):
+        band = f"M{x},222 L{x + 14},222 L{x + 13},318 L{x + 1},318 Z"
+        p.wash(band, "iron", 0.85)
+        p.ink(band, "i t")
+        for y in (232, 262, 296):
+            p.ink(p.circle(x + 7, y, 1.8), "i t", f'fill="{INK}"')
+    # barnacles
+    for _ in range(16):
+        x, y = rng.choice([(rng.uniform(122, 160), rng.uniform(290, 314)), (rng.uniform(262, 308), rng.uniform(210, 250))])
+        r = rng.uniform(2, 4.5)
+        p.wash(p.circle(round(x, 1), round(y, 1), round(r, 1)), "#e6e0d4", 0.95)
+        p.ink(p.circle(round(x, 1), round(y, 1), round(r, 1)), "i t")
+    # keyhole eye
+    p.top('<ellipse cx="200" cy="270" rx="16" ry="10" fill="#ffe38a" filter="url(#glow)" opacity=".9"/>')
+    p.top(f'<path d="M188,270 Q200,261 212,270 Q200,279 188,270 Z" fill="#fff4c4" stroke="{INK}" stroke-width="1.3"/><ellipse cx="200" cy="270" rx="1.8" ry="6" fill="{INK}"/>')
+
+    # the dark opening + open lid
+    opening = "M118,222 L282,222 L316,204 L152,204 Z"
+    p.wash(opening, "#1f2a2e", 0.92)
+    lid_out = "M152,204 L316,204 L324,108 C302,90 182,94 160,112 Z"
+    lid_in = "M160,198 L308,198 L314,118 C296,104 186,106 166,120 Z"
+    p.wash(lid_out, wood, 0.78)
+    p.wash(lid_in, "#6a2a22", 0.8)
+    p.ink(lid_out)
+    p.ink(lid_in, "i t")
+    # teeth: down from the lid's free edge, up from the box rim
+    lid_teeth = " ".join(f"M{x},{116 - (x - 166) * 0.02:.1f} L{x + 5},{132:.0f} L{x + 10},{116 - (x - 166) * 0.02:.1f}" for x in range(170, 306, 11))
+    rim_teeth = " ".join(f"M{x},222 L{x + 5},208 L{x + 10},222" for x in range(122, 276, 11))
+    for t in (lid_teeth, rim_teeth):
+        p.wash_raw(f'<path d="{t}" fill="{PAL["bone"]}" opacity=".95"/>')
+        p.ink(t, "i t")
+    # coins spilling out
+    for (x, y) in [(150, 214), (168, 216), (236, 214), (112, 326), (128, 334), (96, 338), (290, 330)]:
+        p.wash_raw(f'<ellipse cx="{x}" cy="{y}" rx="7" ry="3" fill="{PAL["ochre"]}" opacity=".95"/>')
+        p.ink_raw(f'<ellipse class="i t" cx="{x}" cy="{y}" rx="7" ry="3"/>')
+
+    # tentacles reaching out of the hoard
+    tents = [
+        ([(186, 214), (130, 186), (84, 204), (62, 246), (86, 268), (100, 252)], 18, 3),
+        ([(232, 212), (276, 160), (338, 150), (364, 182), (348, 204), (336, 192)], 18, 3),
+        ([(208, 212), (198, 150), (222, 96), (252, 64), (244, 42)], 15, 3),
+        ([(162, 218), (118, 252), (96, 300), (110, 318)], 12, 2),
+    ]
+    for pts, w0, w1 in tents:
+        d, c = p.tube(pts, w0, w1)
+        p.wash(d, "#b0584a", 0.85)
+        p.ink(d, "i t")
+        for i in range(4, len(c) - 4, 4):
+            x, y = c[i]
+            r = max(1.2, (w0 - (w0 - w1) * i / len(c)) * 0.18)
+            p.top(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="#f0d8c8" stroke="{INK}" stroke-width=".7"/>')
+    # bubbles
+    for _ in range(14):
+        x, y, r = rng.uniform(60, 340), rng.uniform(40, 200), rng.uniform(2, 6)
+        p.ink(p.circle(round(x, 1), round(y, 1), round(r, 1)), "i t", 'opacity=".75"')
+    p.save("brinechest.svg")
+
+
+# =============================================================================
+# 7. Kilnweaver — giant spider + clay golem
+# =============================================================================
+def kilnweaver():
+    p = Plate(8)
+    clay, clayd = "#b0683f", "#8a4a2c"
+    # webs in the corners
+    for (cx, cy, a0, a1) in [(14, 14, 0, 90), (386, 14, 90, 180)]:
+        rays = []
+        for k in range(7):
+            a = math.radians(a0 + (a1 - a0) * k / 6)
+            rays.append(f"M{cx},{cy} L{cx + 130 * math.cos(a):.0f},{cy + 130 * math.sin(a):.0f}")
+        p.ink(" ".join(rays), "i t", 'opacity=".45"')
+        for rr in range(24, 130, 20):
+            pts = [(cx + rr * math.cos(math.radians(a0 + (a1 - a0) * k / 6)), cy + rr * math.sin(math.radians(a0 + (a1 - a0) * k / 6))) for k in range(7)]
+            d = "M" + " Q".join(
+                (f"{pts[0][0]:.0f},{pts[0][1]:.0f}" if i == 0 else f"{(pts[i - 1][0] + pts[i][0]) / 2 + (cx - (pts[i - 1][0] + pts[i][0]) / 2) * 0.08:.0f},{(pts[i - 1][1] + pts[i][1]) / 2 + (cy - (pts[i - 1][1] + pts[i][1]) / 2) * 0.08:.0f} {pts[i][0]:.0f},{pts[i][1]:.0f}")
+                for i in range(7))
+            p.ink(d, "i t", 'opacity=".4"')
+    # ground + shards
+    p.wash("M20,352 C90,334 310,334 380,350 C310,372 90,372 20,352 Z", "sepia", 0.3)
+    for (x, y, s) in [(70, 360, 9), (300, 362, 7), (330, 352, 10), (52, 344, 6)]:
+        d = f"M{x},{y} L{x + s},{y - s * 0.8} L{x + s * 1.7},{y + 2} Z"
+        p.wash(d, clay, 0.85)
+        p.ink(d, "i t")
+
+    # glass silk strand + a hanging glass cocoon
+    p.top('<path d="M342,214 C350,170 352,120 352,30" fill="none" stroke="#bfe6ee" stroke-width="5" filter="url(#glow)" opacity=".9"/>')
+    p.ink("M342,214 C350,170 352,120 352,30", "i t")
+    cocoon = "M352,58 C372,62 376,104 352,126 C328,104 332,62 352,58 Z"
+    p.wash(cocoon, "#bfe6ee", 0.7)
+    for d, col in (("M352,58 C360,72 360,88 352,94 C344,88 344,72 352,58 Z", "#d4a23a"),
+                   ("M340,96 L364,96 L352,126 Z", "#8a3b2e")):
+        p.wash(d, col, 0.55)
+    p.ink(cocoon, "i t")
+    p.ink("M338,80 L366,80 M336,96 L368,96 M352,58 L352,126", "i t", 'opacity=".7"')
+
+    legs_far = [[(205, 232), (300, 120), (380, 334)], [(200, 248), (330, 210), (352, 346)]]
+    legs_near = [[(140, 238), (84, 150), (34, 300)], [(146, 254), (70, 222), (58, 338)],
+                 [(160, 270), (112, 280), (108, 352)], [(186, 276), (192, 300), (204, 356)],
+                 [(236, 262), (272, 296), (288, 352)]]
+    for pts in legs_far:
+        d, _ = p.tube(pts, 12, 4, n=8)
+        p.wash(d, clayd, 0.55)
+        p.ink(d, "i t")
+
+    abdomen = "M188,214 C190,160 250,140 300,150 C350,160 372,200 356,244 C340,282 270,296 222,276 C196,264 186,240 188,214 Z"
+    p.wash(abdomen, clay, 0.82)
+    p.hatch(abdomen, angle=60, gap=6, bbox=(186, 140, 372, 296))
+    # glaze bands
+    p.ink("M214,176 C250,200 300,210 352,200 M200,236 C250,262 300,262 350,240", "i t")
+    p.wash("M214,176 C250,200 300,210 352,200 L356,214 C300,226 250,216 206,190 Z", "#d9a05a", 0.6)
+    p.ink(abdomen)
+    # kiln door with fire behind the grate
+    door = "M262,212 L262,190 C262,174 296,174 296,190 L296,212 Z"
+    p.top(f'<circle cx="279" cy="198" r="24" fill="url(#firehalo)"/>')
+    p.top(f'<path d="{door}" fill="#ffb347" opacity=".85"/>')
+    p.ink(door, "i")
+    p.ink("M270,184 L270,212 M279,180 L279,212 M288,184 L288,212", "i t")
+    # glowing cracks
+    cracks = "M212,240 L226,250 L224,262 M318,168 L326,182 L340,186 M330,236 L318,252 L322,268 M240,160 L248,172"
+    p.top(f'<path d="{cracks}" fill="none" stroke="#ff9a3a" stroke-width="5" filter="url(#glow)"/>')
+    p.top(f'<path d="{cracks}" fill="none" stroke="#ffe08a" stroke-width="1.6"/>')
+
+    ceph = "M126,250 C126,222 150,208 172,212 C198,216 214,236 208,262 C202,286 172,294 150,286 C134,280 126,266 126,250 Z"
+    p.wash(ceph, clay, 0.85)
+    p.hatch(ceph, angle=60, gap=5, bbox=(124, 206, 212, 292))
+    p.ink(ceph)
+    # rune marks
+    p.ink("M170,226 L176,238 L182,226 M186,250 L196,250 M191,245 L191,256", "i t")
+    # fangs
+    p.wash("M136,276 C132,288 136,298 144,302 C140,292 142,284 146,280 Z M154,284 C152,296 156,304 164,306 C160,298 160,290 164,286 Z", "bone", 0.95)
+    p.ink("M136,276 C132,288 136,298 144,302 C140,292 142,284 146,280 M154,284 C152,296 156,304 164,306 C160,298 160,290 164,286", "i t")
+    # eight ember eyes
+    for (x, y, r) in [(140, 238, 4), (152, 232, 4.5), (146, 250, 3), (158, 246, 3), (134, 248, 2.5), (164, 236, 2.5), (138, 258, 2), (152, 258, 2)]:
+        p.top(f'<circle cx="{x}" cy="{y}" r="{r + 3}" fill="#ffb347" filter="url(#glow)"/><circle cx="{x}" cy="{y}" r="{r}" fill="#ffe7a0" stroke="{INK}" stroke-width=".8"/>')
+
+    for pts in legs_near:
+        d, c = p.tube(pts, 14, 4, n=8)
+        p.wash(d, clay, 0.85)
+        p.ink(d)
+        kx, ky = pts[1]
+        p.ink(p.circle(kx, ky, 6), "i t")
+        p.wash(p.circle(kx, ky, 6), clayd, 0.9)
+    p.save("kilnweaver.svg")
+
+
+# =============================================================================
+# 8. Pyrehydra — hydra + firebird
+# =============================================================================
+def pyrehydra():
+    p = Plate(9)
+    rng = p.rng
+    ember, emberd, flame = "#b8452a", "#7e2a1a", "#e8843a"
+    # scorched ground with lava cracks
+    ground = "M14,350 C80,330 320,330 386,348 C320,374 80,376 14,350 Z"
+    p.wash(ground, "#3a2a22", 0.55)
+    p.top('<path d="M60,352 L110,346 L140,356 M220,350 L268,344 L300,354 L330,348" fill="none" stroke="#ff8a3a" stroke-width="3" filter="url(#glow)"/>'
+          '<path d="M60,352 L110,346 L140,356 M220,350 L268,344 L300,354 L330,348" fill="none" stroke="#ffd27a" stroke-width="1.2"/>')
+    p.top('<circle cx="200" cy="230" r="170" fill="url(#firehalo)" opacity=".55"/>')
+
+    # wings of flame (left drawn, right mirrored)
+    wing = ("M178,236 C126,206 64,176 20,116 C50,126 62,124 72,116 C50,100 44,84 46,62 C72,92 92,98 112,94 "
+            "C102,78 102,60 110,44 C132,92 162,144 196,206 Z")
+    for extra in ("", 'transform="translate(400,0) scale(-1,1)"'):
+        p.washx(wing, flame, 0.7, extra)
+        p.washx("M178,236 C140,210 100,186 70,150 C100,160 130,170 160,180 Z", "#ffd27a", 0.6, extra)
+        p.ink(wing, "i", extra)
+        p.ink("M170,226 L60,130 M176,214 L96,100 M186,206 L118,60", "i t", extra + ' opacity=".6"')
+
+    # tail flames
+    tail = "M250,300 C300,312 340,300 372,330 C340,326 330,342 352,362 C312,342 280,342 248,322 Z"
+    p.wash(tail, flame, 0.75)
+    p.ink(tail, "i t")
+
+    # necks
+    necks = [
+        [(170, 240), (140, 196), (112, 154), (98, 116)],
+        [(200, 228), (206, 176), (194, 126), (200, 86)],
+        [(232, 240), (262, 196), (290, 156), (302, 118)],
+    ]
+    for pts in necks:
+        d, _ = p.tube(pts, 26, 15)
+        p.wash(d, ember, 0.82)
+        p.hatch(d, angle=30, gap=6)
+        p.ink(d)
+        # neck scale ridges
+        c = p.spline(pts, 6)
+        for i in range(2, len(c) - 1, 2):
+            x, y = c[i]
+            p.ink(f"M{x - 6:.1f},{y:.1f} q6,4 12,0", "i t", 'opacity=".6"')
+    # a burnt stump sprouting two new heads of fire
+    d, _ = p.tube([(244, 258), (282, 250), (310, 258)], 20, 16)
+    p.wash(d, emberd, 0.85)
+    p.ink(d)
+    for (x, y, s) in [(316, 246, 1.0), (322, 262, 0.8)]:
+        fl = f"M{x},{y} C{x + 10 * s},{y - 6 * s} {x + 14 * s},{y - 18 * s} {x + 8 * s},{y - 28 * s} C{x + 20 * s},{y - 18 * s} {x + 24 * s},{y - 2 * s} {x + 12 * s},{y + 6 * s} Z"
+        p.top(f'<path d="{fl}" fill="#ffd27a" filter="url(#glow)"/>')
+        p.top(f'<path d="{fl}" fill="#ffb347" stroke="{INK}" stroke-width="1"/>')
+
+    # body
+    body = "M140,300 C128,250 160,222 200,222 C240,222 272,250 260,300 C250,332 150,332 140,300 Z"
+    p.wash(body, ember, 0.85)
+    p.wash("M168,262 C180,248 220,248 232,262 C236,290 220,310 200,312 C180,310 164,290 168,262 Z", "#e8a060", 0.7)
+    p.hatch(body, angle=60, gap=6, bbox=(126, 220, 274, 330))
+    p.ink(body)
+    for row, y in enumerate(range(262, 312, 10)):
+        for x in range(176 + (5 if row % 2 else 0), 228, 10):
+            p.ink(f"M{x - 4},{y} q4,5 8,0", "i t", 'opacity=".55"')
+    # taloned feet
+    p.ink("M170,322 L162,344 M162,344 L150,350 M162,344 L160,356 M162,344 L172,354 "
+          "M228,322 L236,344 M236,344 L248,350 M236,344 L238,356 M236,344 L226,354", "i", 'stroke-width="3"')
+
+    # heads: bird-like, beaked, with flame crests
+    head = "M-16,6 C-16,-10 2,-16 16,-8 L38,0 L16,6 C8,16 -10,16 -16,6 Z"
+    crest = "M-12,-6 C-18,-20 -10,-30 -4,-36 C-2,-26 2,-22 6,-20 C6,-30 12,-36 18,-38 C14,-28 16,-18 10,-8 Z"
+    for (x, y, rot, flip) in [(96, 108, -20, True), (200, 78, -70, False), (304, 110, -25, False)]:
+        tr = f'transform="translate({x},{y}) rotate({rot}) scale({-1 if flip else 1},1)"' if not flip else f'transform="translate({x},{y}) scale(-1,1) rotate({rot})"'
+        p.top(f'<path d="{crest}" {tr} fill="#ffd27a" filter="url(#glow)"/>')
+        p.washx(crest, flame, 0.9, tr)
+        p.ink(crest, "i t", tr)
+        p.washx(head, ember, 0.95, tr)
+        p.ink(head, "i", tr)
+        p.ink("M16,-1 L36,0", "i t", tr)
+        p.top(f'<g {tr}><circle cx="2" cy="-2" r="5" fill="#ffd27a" filter="url(#glow)"/><circle cx="2" cy="-2" r="2.6" fill="#fff4c4" stroke="{INK}" stroke-width=".8"/></g>')
+
+    # drifting embers and smoke
+    p.wash("M120,40 C150,20 190,30 200,14 C220,30 260,24 280,40 C250,46 220,40 200,50 C180,40 150,48 120,40 Z", "#8a8078", 0.35)
+    for _ in range(26):
+        x, y = rng.uniform(20, 380), rng.uniform(20, 330)
+        r = rng.uniform(1.2, 2.6)
+        p.top(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r * 2.2:.1f}" fill="#ff9a3a" filter="url(#glow)"/><circle cx="{x:.0f}" cy="{y:.0f}" r="{r:.1f}" fill="#ffe7a0"/>')
+    p.save("pyrehydra.svg")
+
+
 if __name__ == "__main__":
     gelycanthrope()
     lanternmaw()
     honeyed_dead()
     mourngaze()
+    owlbark()
+    brinechest()
+    kilnweaver()
+    pyrehydra()

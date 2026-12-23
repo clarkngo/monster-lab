@@ -359,5 +359,384 @@ export const BESTIARY = [
       ]
     },
     tags: ["gaze", "grief", "graveyard", "petrify"]
+  },
+
+  {
+    id: "owlbark",
+    name: "Owlbark",
+    epithet: "The Roosting Grove",
+    parents: ["Owlbear", "Treant"],
+    art: "art/owlbark.svg",
+    palette: "moss",
+    size: "Huge",
+    type: "monstrosity (plant)",
+    alignment: "unaligned",
+    ac: 16,
+    acNote: "natural armor",
+    hp: 138,
+    hpDice: "12d12 + 60",
+    speed: "40 ft.",
+    abilities: { str: 23, dex: 10, con: 20, int: 6, wis: 15, cha: 8 },
+    saves: "Con +8, Wis +5",
+    skills: "Perception +6",
+    damageVulnerabilities: "fire",
+    damageResistances: "bludgeoning, piercing",
+    damageImmunities: "",
+    conditionImmunities: "",
+    senses: "darkvision 60 ft., passive Perception 16",
+    languages: "understands Sylvan but can't speak",
+    cr: "8",
+    traits: [
+      {
+        name: "Hunched Stump",
+        text:
+          "While the owlbark is motionless with its head tucked down, it is indistinguishable from a moss-covered stump crowned with saplings."
+      },
+      {
+        name: "Keen Sight and Smell",
+        text:
+          "The owlbark has advantage on Wisdom (Perception) checks that rely on sight or smell."
+      },
+      {
+        name: "Living Roost",
+        text:
+          "Owls and songbirds nest in the owlbark's branches. When a hostile creature comes within 60 feet, the birds scatter in alarm. The owlbark can't be surprised while it has its roost."
+      },
+      {
+        name: "Leaf-Fall Frenzy",
+        text:
+          "In autumn, the owlbark has advantage on melee attack rolls and disadvantage on Wisdom saving throws."
+      }
+    ],
+    actions: [
+      {
+        name: "Multiattack",
+        text: "The owlbark makes one Beak attack and two Root Claw attacks."
+      },
+      {
+        name: "Beak",
+        text:
+          "Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 17 (2d10 + 6) piercing damage."
+      },
+      {
+        name: "Root Claw",
+        text:
+          "Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 15 (2d8 + 6) slashing damage. If the target is a Large or smaller creature, it is grappled (escape DC 18). The owlbark has two claws, each of which can grapple one target."
+      },
+      {
+        name: "Rootcrush (Recharge 5–6)",
+        text:
+          "The owlbark drives its claws into the earth and roots burst up in a 20-foot radius around it. Each creature in that area must make a DC 17 Strength saving throw. On a failure, it takes 13 (3d8) bludgeoning damage and is restrained until the end of the owlbark's next turn. On a success, it takes half as much damage and isn't restrained."
+      }
+    ],
+    bonusActions: [
+      {
+        name: "Deepwood Hoot (Recharge 5–6)",
+        text:
+          "The owlbark lets out a booming hoot that shakes leaves from every tree nearby. Each creature of its choice within 30 feet must succeed on a DC 14 Wisdom saving throw or be frightened until the end of its next turn."
+      }
+    ],
+    reactions: [
+      {
+        name: "Shelter the Nest",
+        text:
+          "When a creature within 10 feet of the owlbark attacks one of the birds in its roost, the owlbark makes one Root Claw attack against that creature."
+      }
+    ],
+    lore: {
+      summary:
+        "An owlbear hatched from the heartwood of a dying treant. It grew up with the tree, and over the years the two grew into a single creature.",
+      origin:
+        "The Circle of the Ninth Acorn found an orphaned owlbear egg on the same night their oldest treant began to die. The druids hoped one life might sustain the other, so they sealed the egg inside the treant's hollow heart. In spring, the tree woke up hungry and hooting.",
+      habitat:
+        "The deepest old-growth forests, where the canopy shuts out the sky. It wanders slowly through its grove, and the trees seem to lean aside to let it pass.",
+      behavior:
+        "It has the territorial fury of an owlbear and the patience of a tree. It can sit still for a whole season, then charge without warning. It protects the birds roosting in its branches fiercely. Foresters say it sleeps through winter as a mossy mound and wakes up very hungry.",
+      hooks: [
+        "A logging camp at the edge of the Elderwood has lost three crews. A mossy stump with saplings on top keeps appearing a little closer to the camp each morning.",
+        "A collector will pay any price for a feather of the cinder owl, a rare bird that nests in only one place: the owlbark's crown.",
+        "The druids who made the owlbark want its acorns, which hatch into fledgling owlbarks. The adult won't let anyone near them."
+      ]
+    },
+    tags: ["forest", "druid", "plant", "territorial"]
+  },
+
+  {
+    id: "brinechest",
+    name: "Brinechest",
+    epithet: "The Drowned Hoard",
+    parents: ["Mimic", "Kraken Spawn"],
+    art: "art/brinechest.svg",
+    palette: "slate",
+    size: "Large",
+    type: "monstrosity (shapechanger)",
+    alignment: "neutral evil",
+    ac: 15,
+    acNote: "natural armor",
+    hp: 114,
+    hpDice: "12d10 + 48",
+    speed: "10 ft., swim 40 ft.",
+    abilities: { str: 20, dex: 10, con: 18, int: 9, wis: 13, cha: 8 },
+    saves: "Str +8, Con +7",
+    skills: "Deception +2, Stealth +3",
+    damageResistances: "cold",
+    damageImmunities: "acid",
+    conditionImmunities: "prone",
+    senses: "darkvision 120 ft., passive Perception 11",
+    languages: "understands Common but can't speak",
+    cr: "6",
+    traits: [
+      {
+        name: "Amphibious",
+        text: "The brinechest can breathe air and water."
+      },
+      {
+        name: "False Appearance",
+        text:
+          "While the brinechest is motionless with its lid shut and its tentacles coiled inside, it is indistinguishable from a barnacle-crusted treasure chest."
+      },
+      {
+        name: "Real Gold",
+        text:
+          "The coins and jewels lining the brinechest's maw are real: about 400 gp in old coin. They make excellent bait."
+      },
+      {
+        name: "Adhesive Tentacles",
+        text:
+          "Ability checks made to escape the brinechest's tentacle grapples have disadvantage."
+      }
+    ],
+    actions: [
+      {
+        name: "Multiattack",
+        text: "The brinechest makes one Bite attack and two Tentacle attacks."
+      },
+      {
+        name: "Bite",
+        text:
+          "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 14 (2d8 + 5) piercing damage."
+      },
+      {
+        name: "Tentacle",
+        text:
+          "Melee Weapon Attack: +8 to hit, reach 15 ft., one target. Hit: 12 (2d6 + 5) bludgeoning damage, and the target is grappled (escape DC 16). The brinechest has four tentacles, each of which can grapple one target."
+      },
+      {
+        name: "Into the Hoard",
+        text:
+          "The brinechest pulls one Medium or smaller creature it is grappling into its maw and slams the lid shut. The swallowed creature is blinded and restrained, has total cover against attacks from outside, and takes 10 (3d6) acid damage at the start of each of the brinechest's turns. The brinechest can hold only one creature at a time. If it takes 20 damage or more on a single turn from the creature inside, the lid bursts open and the creature tumbles out prone."
+      }
+    ],
+    bonusActions: [
+      {
+        name: "Ink Cloud (1/Day)",
+        text:
+          "While underwater, the brinechest releases ink in a 20-foot radius. The area is heavily obscured for 1 minute, and the brinechest can swim away without provoking opportunity attacks."
+      }
+    ],
+    reactions: [
+      {
+        name: "Snapping Lid",
+        text:
+          "When a creature within 5 feet tries to open the brinechest or reaches inside it, the brinechest makes one Bite attack against that creature with advantage."
+      }
+    ],
+    lore: {
+      summary:
+        "A mimic that sank with a pirate ship and was colonized by kraken larvae in the dark. It is now a treasure chest full of tentacles.",
+      origin:
+        "Captain Merrow Vale stowed a mimic aboard the Gilded Gull to guard her plunder. When the ship went down in the Shiverdeep, the mimic sank with it. Over the following decades, kraken spawn laid their eggs inside it. The mimic didn't die. It absorbed the larvae, and now the chest itself can grab and pull.",
+      habitat:
+        "Shipwrecks, reefs, and smugglers' sea caves. After storms it sometimes washes up on beaches at low tide, looking like an obvious prize.",
+      behavior:
+        "It is patient and greedy. It hunts divers, salvage crews, and beachcombers, and it keeps its real gold on display as bait. It has learned that people who open treasure chests rarely do it carefully.",
+      hooks: [
+        "A treasure map leads to the wreck of the Gilded Gull. The 'X' marks a chest that has moved three times since the map was drawn.",
+        "After a storm, a barnacle-crusted chest washes up near a fishing village. By morning it is gone, and so are two of the village's children.",
+        "A salvage company is hiring divers for 'a simple retrieval job'. Their last four divers are the reason they need new ones."
+      ]
+    },
+    tags: ["mimic", "sea", "treasure", "tentacles"]
+  },
+
+  {
+    id: "kilnweaver",
+    name: "Kilnweaver",
+    epithet: "The Fired Spinner",
+    parents: ["Giant Spider", "Clay Golem"],
+    art: "art/kilnweaver.svg",
+    palette: "terracotta",
+    size: "Large",
+    type: "construct",
+    alignment: "unaligned",
+    ac: 17,
+    acNote: "natural armor",
+    hp: 133,
+    hpDice: "14d10 + 56",
+    speed: "30 ft., climb 30 ft.",
+    abilities: { str: 19, dex: 14, con: 18, int: 5, wis: 11, cha: 3 },
+    saves: "",
+    skills: "Stealth +6",
+    damageResistances:
+      "bludgeoning, piercing, and slashing from nonmagical attacks that aren't adamantine",
+    damageImmunities: "fire, poison, psychic",
+    conditionImmunities: "charmed, exhaustion, frightened, paralyzed, petrified, poisoned",
+    senses: "blindsight 10 ft., darkvision 60 ft., passive Perception 10",
+    languages: "understands the language of its creator but can't speak",
+    cr: "8",
+    traits: [
+      {
+        name: "Kiln Heart",
+        text:
+          "A furnace burns inside the kilnweaver's abdomen and glows through its cracks, shedding dim light in a 15-foot radius. Any creature that touches the kilnweaver or hits it with a melee attack while within 5 feet of it takes 7 (2d6) fire damage."
+      },
+      {
+        name: "Stoked by Flame",
+        text:
+          "Whenever the kilnweaver is subjected to fire damage, it takes no damage and instead regains a number of hit points equal to the fire damage dealt."
+      },
+      {
+        name: "Thermal Shock",
+        text:
+          "When the kilnweaver takes cold damage, its fired clay cracks. Its AC is reduced by 2 until the end of its next turn, and it can't use Glass Silk until then."
+      },
+      {
+        name: "Spider Climb",
+        text:
+          "The kilnweaver can climb difficult surfaces, including upside down on ceilings, without needing to make an ability check."
+      },
+      {
+        name: "Immutable Form",
+        text: "The kilnweaver is immune to any spell or effect that would alter its form."
+      }
+    ],
+    actions: [
+      {
+        name: "Multiattack",
+        text: "The kilnweaver makes one Bite attack and two Leg attacks."
+      },
+      {
+        name: "Bite",
+        text:
+          "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) piercing damage plus 7 (2d6) fire damage."
+      },
+      {
+        name: "Leg",
+        text:
+          "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 11 (2d6 + 4) bludgeoning damage."
+      },
+      {
+        name: "Glass Silk (Recharge 5–6)",
+        text:
+          "The kilnweaver spits a strand of molten glass at a creature within 30 feet. The target must make a DC 16 Dexterity saving throw. On a failure, it takes 14 (4d6) fire damage and is restrained. At the end of the target's next turn the glass hardens, and the target can then escape only by breaking it (AC 12, 20 hit points, immune to fire, poison, and psychic damage)."
+      }
+    ],
+    bonusActions: [],
+    reactions: [],
+    lore: {
+      summary:
+        "A clay spider built to spin glass for cathedral windows. Its maker died, and it has kept working ever since.",
+      origin:
+        "Master Ilse Varrow of the Potters' and Glaziers' Guild sculpted a spider out of fired clay. She built a kiln into its belly so it could spin molten glass into perfect window panes. Its last command was 'Make more windows.' She died that winter, and nobody ever gave it a new command.",
+      habitat:
+        "Abandoned glassworks, collapsed kilns, and volcanic caves. Its lair glitters with web-panes of colored glass strung between the walls.",
+      behavior:
+        "It is tireless, literal-minded, and completely devoted to its task. When it ran out of sand, it began using whatever it could find. It treats intruders as raw material and encases them in glass. It hangs the finished pieces like stained-glass windows.",
+      hooks: [
+        "A new cathedral has bought windows from an anonymous supplier. They are flawless, and the figures inside them sometimes blink.",
+        "The guild wants Master Varrow's command words, which were sealed in her tomb. With them, someone could finally tell the kilnweaver to stop.",
+        "The kilnweaver has begun sculpting something out of clay in the dark. It has eight legs, and it's almost finished."
+      ]
+    },
+    tags: ["construct", "spider", "fire", "workshop"]
+  },
+
+  {
+    id: "pyrehydra",
+    name: "Pyrehydra",
+    epithet: "The Hearth of Many Heads",
+    parents: ["Hydra", "Firebird"],
+    art: "art/pyrehydra.svg",
+    palette: "ember",
+    size: "Huge",
+    type: "monstrosity (fire-born)",
+    alignment: "chaotic neutral",
+    ac: 16,
+    acNote: "natural armor",
+    hp: 172,
+    hpDice: "15d12 + 75",
+    speed: "30 ft., fly 60 ft.",
+    abilities: { str: 20, dex: 14, con: 20, int: 4, wis: 12, cha: 14 },
+    saves: "Dex +6, Con +9",
+    skills: "Perception +5",
+    damageVulnerabilities: "cold",
+    damageResistances: "",
+    damageImmunities: "fire",
+    conditionImmunities: "exhaustion",
+    senses: "darkvision 60 ft., passive Perception 15",
+    languages: "—",
+    cr: "11",
+    traits: [
+      {
+        name: "Multiple Heads",
+        text:
+          "The pyrehydra has three heads. While it has more than one head, it has advantage on saving throws against being blinded, charmed, deafened, frightened, stunned, and knocked unconscious. Whenever it takes 25 or more damage in a single turn, one of its heads burns out. If all its heads burn out, it dies."
+      },
+      {
+        name: "Ember Regrowth",
+        text:
+          "At the end of its turn, two heads flare up from each stump left by a head that burned out since its last turn, unless it took cold damage since its last turn. It regains 10 hit points for each head that grows this way."
+      },
+      {
+        name: "Burning Body",
+        text:
+          "A creature that touches the pyrehydra or hits it with a melee attack while within 5 feet of it takes 7 (2d6) fire damage."
+      },
+      {
+        name: "Pyre Rebirth",
+        text:
+          "When the pyrehydra dies, its body collapses into a smoldering pyre. Unless the pyre is completely doused with water or cold magic within 1 hour, the pyrehydra rises from the ashes at the next dawn with all its hit points and three heads."
+      }
+    ],
+    actions: [
+      {
+        name: "Multiattack",
+        text: "The pyrehydra makes as many Beak attacks as it has heads."
+      },
+      {
+        name: "Beak",
+        text:
+          "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 10 (1d10 + 5) piercing damage plus 3 (1d6) fire damage."
+      },
+      {
+        name: "Firestorm (Recharge 5–6)",
+        text:
+          "The pyrehydra spreads its blazing wings and every head breathes fire in a 30-foot cone. Each creature in that area must make a DC 17 Dexterity saving throw, taking 35 (10d6) fire damage on a failure, or half as much damage on a success. The cone deals an extra 3 (1d6) fire damage for each head the pyrehydra has beyond three."
+      }
+    ],
+    bonusActions: [],
+    reactions: [
+      {
+        name: "Molting Flare",
+        text:
+          "When the pyrehydra is hit by a melee attack, it sheds a burst of burning feathers. The attacker must succeed on a DC 17 Dexterity saving throw or take 7 (2d6) fire damage and be blinded until the end of its turn."
+      }
+    ],
+    lore: {
+      summary:
+        "A hydra that swallowed a firebird's ashes. Fire no longer stops its heads from regrowing. Fire makes them grow back.",
+      origin:
+        "The heroes of Cindermoor fought a hydra on the slopes of Mount Askar and did what the legends say: they burned every stump. They didn't know a firebird had died on that mountain the day before. Its ashes were still warm, and the dying hydra crawled into them.",
+      habitat:
+        "Volcanic calderas, burning wastelands, and the ruins of towns it has visited. The ground around its nest is glassy and black, and the air shimmers with heat.",
+      behavior:
+        "It is ravenous and quarrelsome. Its heads fight each other over every meal, and they sometimes set the hydra on fire. Every few decades it deliberately burns itself to ash and is reborn with more heads than before.",
+      hooks: [
+        "A new adventuring party plans to kill the pyrehydra the traditional way, with torches. Someone needs to warn them before they make it worse.",
+        "A mountain village has survived three harsh winters on the pyrehydra's heat. They feed it a sheep every week, and the pyrehydra has started wanting more.",
+        "A cold-forge smith in the north can make frost-steel weapons, but only with a scale taken from the creature's oldest, wisest head."
+      ]
+    },
+    tags: ["fire", "regeneration", "volcano", "many-headed"]
   }
 ];
