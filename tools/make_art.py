@@ -901,6 +901,118 @@ def pyrehydra():
     p.save("pyrehydra.svg")
 
 
+# =============================================================================
+# 9. Tissuhotep — mummy + wet wipes (My Bestiary)
+# =============================================================================
+def tissuhotep():
+    p = Plate(10)
+    rng = p.rng
+    wipe, aqua, brick = "#f6f8f4", "#bfe3de", "#9a6a4e"
+    # sewer arch
+    outer = "M36,346 L36,172 A164,152 0 0,1 364,172 L364,346 Z"
+    inner = "M70,346 L70,182 A130,124 0 0,1 330,182 L330,346 Z"
+    p.wash(outer, brick, 0.55)
+    p.wash(inner, "#2f3a3a", 0.55)
+    p.wash("M70,346 L70,250 C140,236 260,236 330,250 L330,346 Z", "#1f2828", 0.35)  # deeper shadow low in the tunnel
+    p.ink(outer)
+    p.ink(inner, "i t")
+    bricks = []
+    for k in range(0, 13):
+        a = math.radians(180 - k * 15)
+        bricks.append(f"M{200 + 130 * math.cos(a):.0f},{182 - 124 * math.sin(a):.0f} L{200 + 164 * math.cos(a):.0f},{172 - 152 * math.sin(a):.0f}")
+    for y in range(196, 346, 18):
+        bricks.append(f"M36,{y} L70,{y} M330,{y} L364,{y}")
+        off = 0 if (y // 18) % 2 else 17
+        bricks.append(f"M{36 + off},{y} L{36 + off},{y + 18} M{330 + off},{y} L{330 + off},{y + 18}")
+    p.ink(" ".join(bricks), "i t", 'opacity=".7"')
+    # a grate on the left wall
+    p.ink("M8,236 L30,236 L30,286 L8,286 Z M13,236 L13,286 M19,236 L19,286 M25,236 L25,286", "i t")
+
+    # quilted-wipe texture pattern + figure
+    p.hatch_.append(
+        '<defs><pattern id="quilt" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+        f'<circle cx="3.5" cy="3.5" r="0.9" fill="{PAL["slate"]}" opacity=".55"/></pattern></defs>')
+    head = "M172,96 C172,58 228,58 228,96 C228,126 214,136 200,136 C186,136 172,126 172,96 Z"
+    neck = "M190,130 L210,130 L212,146 L188,146 Z"
+    torso = "M150,148 C166,139 234,139 250,148 L240,214 C236,240 232,260 228,276 L172,276 C168,260 164,240 160,214 Z"
+    arm_l = "M152,152 C138,186 133,226 136,276 L152,276 C152,230 157,196 168,164 Z"
+    arm_r = "M246,152 C268,164 290,182 302,206 L288,214 C278,196 262,182 240,170 Z"
+    leg_l = "M174,272 L168,350 L192,350 L198,276 Z"
+    leg_r = "M202,276 L208,350 L232,350 L226,272 Z"
+    parts = (head, neck, torso, arm_l, arm_r, leg_l, leg_r)
+    body = " ".join(parts)
+    for part in parts:
+        p.wash(part, wipe, 0.95)
+    p.wash(torso, aqua, 0.35)
+    # overlapping rectangular wipes, clipped to the body
+    p.clip_n += 1
+    cid = f"c{p.clip_n}"
+    rects = []
+    for y in range(52, 352, 20):
+        for x in range(120, 310, 28):
+            rx, ry = x + rng.uniform(-6, 6), y + rng.uniform(-5, 5)
+            rot = rng.uniform(-18, 18)
+            rects.append(f'<rect x="{rx:.0f}" y="{ry:.0f}" width="34" height="24" rx="2" transform="rotate({rot:.0f} {rx + 17:.0f} {ry + 12:.0f})" '
+                         f'fill="url(#quilt)" stroke="{INK}" stroke-width=".8" stroke-opacity=".55"/>')
+    p.hatch_.append(f'<clipPath id="{cid}"><path d="{body}"/></clipPath><g clip-path="url(#{cid})" filter="url(#ink)">{"".join(rects)}</g>')
+    p.hatch(arm_l, angle=80, gap=5, bbox=(130, 150, 170, 278))
+    p.hatch(leg_l, angle=80, gap=5, bbox=(164, 270, 200, 352))
+    for part in parts:
+        p.ink(part)
+
+    # pop-up dispenser slot in the chest, one wipe poking out
+    p.wash_raw(f'<ellipse cx="200" cy="200" rx="17" ry="6" fill="#3a4848" opacity=".9"/>')
+    p.ink_raw('<ellipse class="i" cx="200" cy="200" rx="17" ry="6"/>')
+    pop = "M190,200 C184,184 192,168 204,164 C216,170 214,186 210,200 Z"
+    p.wash(pop, wipe, 1)
+    p.top(f'<path d="{pop}" fill="url(#quilt)"/>')
+    p.ink(pop, "i t")
+
+    # face: one glowing eye, the colour of 'fresh scent'
+    p.ink("M174,90 L226,102 M174,110 L226,94 M178,122 L222,118", "i t")
+    p.top('<ellipse cx="211" cy="98" rx="12" ry="7" fill="#8fe8d6" filter="url(#glow)"/>')
+    p.top(f'<ellipse cx="211" cy="98" rx="5.5" ry="3" fill="#e6fff8" stroke="{INK}" stroke-width="1"/>')
+
+    # a wipe dangling from the outstretched hand
+    dangle = "M286,208 L306,202 L314,254 L294,262 Z"
+    p.wash(dangle, wipe, 1)
+    p.top(f'<path d="{dangle}" fill="url(#quilt)"/>')
+    p.ink(dangle, "i t")
+    p.ink("M296,206 L292,196 M302,204 L304,194", "i t")  # fingers
+    # trailing strip from the left arm
+    trail = "M138,262 C126,286 134,306 118,330 L127,333 C143,309 135,289 148,266 Z"
+    p.wash(trail, wipe, 1)
+    p.ink(trail, "i t")
+
+    # drips everywhere
+    for (x, y, s) in [(300, 262, 0.7), (306, 284, 0.55), (150, 278, 0.6), (184, 280, 0.5), (226, 282, 0.55), (122, 334, 0.5)]:
+        p.drop(x, y, s, aqua)
+    # 'freshness' wafting off her
+    p.ink("M156,138 c-6,-10 6,-16 0,-26 c-6,-10 6,-16 0,-26 M246,138 c6,-10 -6,-16 0,-26 c6,-10 -6,-16 0,-26 M264,118 c-4,-8 4,-12 0,-20",
+          "i t", f'stroke="#4fa99a" opacity=".8"')
+
+    # sewer water
+    water = "M0,334 Q100,324 200,336 T400,330 L400,400 L0,400 Z"
+    p.wash(water, "#6f7f52", 0.55)
+    p.hatch(water, angle=0, gap=7, bbox=(0, 324, 400, 400))
+    for (x, y, w) in [(30, 352, 40), (140, 366, 60), (240, 356, 40), (320, 376, 50), (80, 388, 40), (176, 346, 50)]:
+        p.ink(f"M{x},{y} q{w / 2},-4 {w},0", "i t")
+    # a floating cucumber slice and a rubber duck
+    p.wash(p.circle(92, 350, 11), "#7d9a4a", 0.95)
+    p.wash(p.circle(92, 350, 8), "#dfe8b8", 0.95)
+    p.ink(p.circle(92, 350, 11), "i t")
+    for k in range(6):
+        a = math.radians(k * 60)
+        p.ink(p.circle(round(92 + 4 * math.cos(a), 1), round(350 + 4 * math.sin(a), 1), 0.8), "i t", f'fill="{INK}"')
+    duck = "M300,352 C300,342 312,338 322,342 C324,332 338,330 340,340 C342,344 340,348 336,350 C338,356 330,362 316,362 C304,362 300,358 300,352 Z"
+    p.wash(duck, "#f2c94c", 0.95)
+    p.ink(duck, "i t")
+    p.wash("M340,338 L350,340 L340,343 Z", "#e07a2e", 1)
+    p.ink("M340,338 L350,340 L340,343", "i t")
+    p.ink(p.circle(333, 337, 1.2), "i t", f'fill="{INK}"')
+    p.save("tissuhotep.svg")
+
+
 if __name__ == "__main__":
     gelycanthrope()
     lanternmaw()
@@ -910,3 +1022,4 @@ if __name__ == "__main__":
     brinechest()
     kilnweaver()
     pyrehydra()
+    tissuhotep()
