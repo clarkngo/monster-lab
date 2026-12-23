@@ -1,6 +1,7 @@
 // The fusion engine: splices two base specimens into a new monster,
 // deterministically from a seed so every result has a shareable link.
-import { BASES, MUTATIONS, ORIGINS, HOOKS } from "./bases.js";
+import { MUTATIONS, ORIGINS, HOOKS } from "./bases.js";
+import { resolveSpecimen } from "./custom.js";
 
 export const SIZES = ["Tiny", "Small", "Medium", "Large", "Huge", "Gargantuan"];
 const HIT_DIE = { Tiny: 4, Small: 6, Medium: 8, Large: 10, Huge: 12, Gargantuan: 20 };
@@ -33,7 +34,7 @@ export function rngFrom(seed) {
   return next;
 }
 
-export const baseById = (id) => BASES.find((b) => b.id === id);
+export const baseById = (id) => resolveSpecimen(id);
 
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const article = (w) => (/^[aeiou]/i.test(w) ? "an" : "a");
@@ -209,8 +210,7 @@ export function fuse(idA, idB, seed = 1, chaos = 1) {
 
   // --- lore ---------------------------------------------------------------------------
   const lore = {
-    summary: `${cap(article(primary.name))} ${primary.name.toLowerCase()} with ${article(secondary.name)} ${secondary.name.toLowerCase()} spliced into it. It ${r.pick([A, B]).behavior}, and it ${(r.pick([A, B]) === A ? B : A).behavior}.`
-      .replace(/ and it (.*?) and it /, " and it $1, and it "),
+    summary: `${cap(article(primary.name))} ${primary.name.toLowerCase()} with ${article(secondary.name)} ${secondary.name.toLowerCase()} spliced into it. It ${primary.behavior}, and it ${secondary.behavior}.`,
     origin: fill(r.pick(ORIGINS), ctxN),
     habitat: `${cap(A.habitat)}, especially where they border ${B.habitat}.`,
     behavior: `${name} ${A.behavior}. Yet it also ${B.behavior}, and the two instincts don't always agree. Scholars of the Lab record that it is most dangerous ${r.pick(["at dusk", "when cornered", "when it is hungry", "near its young", "when it is wounded", "after rain", "under a full moon"])}.`,

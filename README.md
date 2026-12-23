@@ -2,9 +2,9 @@
 
 A field journal of unlikely fusions: a static site for brainstorming monsters made by splicing two others together (a werewolf crossed with a gelatinous cube, a mimic crossed with a will-o'-wisp, and so on). Each entry has lore, a 5e-style stat block, abilities and adventure hooks.
 
-- **Bestiary** has curated monsters with hand-built ink-and-watercolor SVG plates.
-- **Fusion Lab** lets you pick two of 18 base specimens and generates a seeded fusion with a name, lore, stats, a "splice" ability and mutations. Every result has a shareable link.
-- **Notebook** keeps the fusions you save, in your browser. You can export them as JSON.
+- **My Bestiary** (the home page) holds your own fusions. Monsters you publish come from `js/my-monsters.js`, and drafts are kept in your browser.
+- **Fusion Lab** splices any two creatures you type, whether they're built-in specimens or free text like "Teapot" or "Ice Dragon". It generates a name, lore, stats, a "splice" ability and mutations, and every result has a shareable link. Use **Save & edit** to rewrite anything and upload your own art.
+- **Examples** has eight finished fusions with hand-drawn ink-and-watercolor plates.
 - **Art Style** is the style guide, along with a prompt template for image generators.
 
 ## Run locally
@@ -15,15 +15,22 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000. It uses ES modules, so opening `index.html` directly from disk won't work.
 
-## Add a monster to the bestiary
+## Publish your monsters
 
-1. Splice one in the Lab, then click **Export JSON** (or write one by hand).
-2. Paste the object into `js/bestiary-data.js`.
-3. Give it art: either add a function to `tools/make_art.py` and run `python3 tools/make_art.py`, or drop a PNG/JPG into `art/`. Then set the `art` field.
+Drafts you save in the Lab live in your browser only. To put them on the live site:
+
+1. In **My Bestiary**, click **Export all**.
+2. Paste the objects from the file into the `MY_MONSTERS` array in `js/my-monsters.js`, then commit and push. You can also hand the file to Claude and ask it to publish them.
+
+Uploaded art is embedded in the JSON as an image. For big images, move them into `art/` and point the `art` field at the file instead.
+
+## Understanding free-text creatures
+
+`js/custom.js` matches keywords in a typed name to themes such as dragon, frost, fiend, animated object or beast. When a name matches two themes, the gene pools blend (for example, "Ice Dragon"). If nothing matches, the Lab makes a stable guess. Add keywords or themes there to teach it new creatures.
 
 ## Add a base specimen to the Lab
 
-Add an entry to `BASES` in `js/bases.js`. Its `triggers` and `effects` are half-sentences that get cross-spliced with other bases, so write them so they can pair with anything.
+Add an entry to `BASES` in `js/bases.js` (it then appears in the Lab's suggestion list). Its `triggers` and `effects` are half-sentences that get cross-spliced with other bases, so write them so they can pair with anything.
 
 ## Deploy
 
