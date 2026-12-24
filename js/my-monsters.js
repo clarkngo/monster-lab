@@ -100,5 +100,108 @@ export const MY_MONSTERS = [
       ]
     },
     tags: ["undead", "sewer", "mummy", "comedic", "urban"]
+  },
+
+  {
+    id: "solarstein",
+    name: "Solarstein",
+    epithet: "The Sun-Stitched",
+    parents: ["Frankenstein's Monster", "Solar Panel"],
+    art: "art/solarstein.svg",
+    size: "Large",
+    type: "construct",
+    alignment: "neutral",
+    ac: 12,
+    acNote: "patchwork hide and rusted plating",
+    hp: 114,
+    hpDice: "12d10 + 48",
+    speed: "30 ft. (see Solar Powered)",
+    abilities: { str: 20, dex: 9, con: 18, int: 6, wis: 10, cha: 5 },
+    saves: "Con +7",
+    skills: "",
+    damageResistances: "bludgeoning, piercing, and slashing from nonmagical attacks that aren't adamantine",
+    damageImmunities: "lightning, poison",
+    conditionImmunities: "charmed, exhaustion, frightened, paralyzed, petrified, poisoned",
+    senses: "passive Perception 10",
+    languages: "understands Common but can't speak; it hums louder in sunlight",
+    cr: "6",
+    traits: [
+      {
+        name: "Solar Powered",
+        text:
+          "Solarstein runs on sunlight alone. In bright sunlight, its speed increases by 10 feet and it has advantage on attack rolls. In dim light or darkness, its speed is halved, it has disadvantage on attack rolls and Dexterity saving throws, and it can't use Solar Beam. If it spends 1 hour in darkness, it powers down and is incapacitated until it is exposed to bright light for 1 minute. A passing cloud is enough to make it sulk."
+      },
+      {
+        name: "Backup Battery (1/Day)",
+        text:
+          "The first time Solarstein would power down each night, it can instead keep going at normal strength for 10 more minutes. It beeps ominously the whole time, and the gauge on its chest blinks red."
+      },
+      {
+        name: "Photovoltaic Absorption",
+        text:
+          "Whenever Solarstein is subjected to radiant damage, it takes no damage and instead regains a number of hit points equal to the radiant damage dealt. Clerics should take note."
+      },
+      {
+        name: "Power Surge",
+        text:
+          "Solarstein was never built to run on lightning, and its wiring can't handle it. When it takes lightning damage, it goes berserk until the end of its next turn. It must use its action to attack the nearest creature, its speed doubles, and its Slams deal an extra 7 (2d6) lightning damage."
+      },
+      {
+        name: "Rusted Bolts",
+        text:
+          "Rusted bolts in Solarstein's neck, shoulders and knees hold it together, and it creaks with every step, so it has disadvantage on Dexterity (Stealth) checks. A creature within 5 feet of it can use its action to wrench a bolt loose with a DC 16 Strength (Athletics) check, or a DC 14 check with thieves' or tinker's tools. A shoulder bolt makes that arm go limp, and Solarstein makes one fewer Slam each turn. A knee bolt halves its speed. The neck bolt makes it lose its sense of where the sun is, and it can't take reactions."
+      },
+      {
+        name: "Immutable Form",
+        text: "Solarstein is immune to any spell or effect that would alter its form."
+      }
+    ],
+    actions: [
+      {
+        name: "Multiattack",
+        text: "Solarstein makes two Slam attacks."
+      },
+      {
+        name: "Slam",
+        text:
+          "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 14 (2d8 + 5) bludgeoning damage. The target must succeed on a DC 15 Constitution saving throw or be poisoned for 1 minute as flakes of rust work into the wound. It can repeat the save at the end of each of its turns, ending the effect on a success."
+      },
+      {
+        name: "Solar Beam (Recharge 5–6; Bright Sunlight Only)",
+        text:
+          "Solarstein angles its panels and focuses the sun into a 60-foot line that is 5 feet wide. Each creature in that line must make a DC 15 Dexterity saving throw. On a failure, it takes 27 (6d8) radiant damage and is blinded until the end of its next turn. On a success, it takes half as much damage and isn't blinded."
+      }
+    ],
+    bonusActions: [
+      {
+        name: "Sunbathe (Bright Sunlight Only)",
+        text:
+          "Solarstein spreads its arms and tilts its panels toward the sun. It regains 7 (2d6) hit points."
+      }
+    ],
+    reactions: [
+      {
+        name: "Glare",
+        text:
+          "While Solarstein is in bright sunlight and a creature it can see within 60 feet targets it with a ranged attack, it tilts a panel to flash sunlight at that creature. The attacker must succeed on a DC 15 Constitution saving throw or have disadvantage on the attack."
+      }
+    ],
+    lore: {
+      summary:
+        "A stitched-together giant brought to life by solar panels instead of lightning. It's mighty at noon and useless at midnight.",
+      origin:
+        "Dr. Ingrid Voltmeyer thought lightning was 'wasteful, dramatic and frankly bad for the neighbours.' She stitched her creation together like any respectable mad scientist. Then she bolted panes of enchanted sun-glass to its head, back and shoulders and waited for a clear morning. It worked beautifully until sunset, when her masterpiece fell asleep standing up in the middle of the village square. The bolts she used were bought cheap, and they have been rusting ever since.",
+      habitat:
+        "Open meadows, south-facing hillsides and rooftops, anywhere with an uninterrupted view of the sky. At night it can be found pressed against the nearest light source, such as a lighthouse lamp, a forge or a tavern window.",
+      behavior:
+        "By day, it stands in fields with its arms raised to the sun like an enormous sunflower, and farmers often mistake it for a scarecrow. It isn't malicious, but it is fiercely protective of its sunlight and smashes anything that casts a shadow on it. As dusk falls it grows sluggish and mournful, then shambles toward any glow it can find.",
+      hooks: [
+        "A lighthouse keeper reports that something climbs the tower every night to hug the lamp. Ships have started wrecking in the dark.",
+        "Astronomers predict a solar eclipse next week. Nobody knows what Solarstein will do when the sun goes out at noon, but Dr. Voltmeyer's notes contain one underlined word: 'RUN.'",
+        "A storm wizard wants to 'fix' the creature with a proper bolt of lightning. Given its Power Surge, this would be a very bad idea.",
+        "Its bolts are rusting through. A tinker can replace them, but Solarstein has to hold still for 8 hours, in the dark, and someone has to convince it."
+      ]
+    },
+    tags: ["construct", "solar", "flesh golem", "comedic", "sun"]
   }
 ];

@@ -1013,6 +1013,148 @@ def tissuhotep():
     p.save("tissuhotep.svg")
 
 
+# =============================================================================
+# 10. Solarstein — Frankenstein's monster + solar panel (My Bestiary)
+# =============================================================================
+def solarstein():
+    p = Plate(11)
+    rng = p.rng
+    navy, rust = "#2f4f7a", "#a0522d"
+    skins = ["#8fa07a", "#a3ab8a", "#7f9474", "#98a48a", "#b0b494"]
+
+    def panel(d, grid):
+        p.wash(d, navy, 0.85)
+        p.ink(d)
+        p.ink(grid, "i t", 'stroke="#c9d8ea" opacity=".9"')
+
+    # the sun, with rays reaching the panels
+    p.top('<circle cx="338" cy="62" r="60" fill="url(#halo)"/>')
+    p.wash(p.circle(338, 62, 32), "#f3d36a", 0.95)
+    p.ink(p.circle(338, 62, 32), "i t")
+    p.ink(" ".join(f"M{338 + 40 * math.cos(math.radians(a)):.0f},{62 + 40 * math.sin(math.radians(a)):.0f} "
+                   f"L{338 + 54 * math.cos(math.radians(a)):.0f},{62 + 54 * math.sin(math.radians(a)):.0f}" for a in range(0, 360, 30)), "i t")
+    p.top('<path d="M308,84 L234,140 M314,94 L280,210 M300,74 L222,72" stroke="#f3d36a" stroke-width="2" stroke-dasharray="3 6" opacity=".9" fill="none"/>')
+
+    # meadow + sunflowers that all face the sun too
+    meadow = "M0,322 C90,306 310,306 400,320 L400,400 L0,400 Z"
+    p.wash(meadow, "moss", 0.6)
+    for x in range(8, 400, 9):
+        h = rng.uniform(6, 14)
+        p.ink(f"M{x},{332 + rng.uniform(-6, 30):.0f} l{rng.uniform(-3, 3):.0f},{-h:.0f}", "i t", 'opacity=".6"')
+    for (x, y, h) in [(34, 330, 96), (62, 336, 70), (360, 334, 80)]:
+        p.ink(f"M{x},{y} C{x - 4},{y - h / 2} {x + 4},{y - h * 0.8} {x + 6},{y - h}", "i t")
+        cx, cy = x + 8, y - h - 4
+        for k in range(12):
+            a = math.radians(k * 30)
+            pet = f"M{cx},{cy} L{cx + 15 * math.cos(a - 0.2):.1f},{cy + 15 * math.sin(a - 0.2):.1f} L{cx + 15 * math.cos(a + 0.2):.1f},{cy + 15 * math.sin(a + 0.2):.1f} Z"
+            p.wash(pet, "#e8b830", 0.9)
+        p.wash(p.circle(cx, cy, 7), "sepia", 0.95)
+        p.ink(p.circle(cx, cy, 7), "i t")
+        p.ink(f"M{x + 2},{y - h * 0.5} q10,-8 16,-2 q-8,6 -16,2", "i t")
+
+    # big solar "wings" on a mast behind the shoulders
+    panel("M52,112 L150,146 L150,222 L52,192 Z",
+          "M84,123 L84,202 M117,134 L117,212 M52,152 L150,184")
+    panel("M336,112 L238,146 L238,222 L336,192 Z",
+          "M304,123 L304,202 M271,134 L271,212 M336,152 L238,184")
+    p.top('<path d="M64,124 L96,135 M324,124 L292,135" stroke="#ffffff" stroke-width="3" opacity=".7" stroke-linecap="round"/>')
+
+    # power cable trailing from its back to a useless plug in the grass
+    cable, _ = p.tube([(236, 236), (268, 270), (250, 312), (292, 350), (330, 356)], 5, 5)
+    p.wash(cable, "#2b2b2b", 0.9)
+    p.ink(cable, "i t")
+    p.wash("M330,350 L346,350 L346,364 L330,364 Z", "#3a3a3a", 1)
+    p.ink("M330,350 L346,350 L346,364 L330,364 Z M346,353 L354,353 M346,361 L354,361", "i t")
+
+    # arms raised to the sun, like a sunflower
+    for pts, hand in (([(138, 176), (110, 132), (100, 84)], (100, 74)), ([(246, 176), (276, 132), (290, 84)], (292, 74))):
+        d, c = p.tube(pts, 32, 24)
+        p.wash(d, skins[0], 0.85)
+        p.hatch(d, angle=70, gap=5)
+        p.ink(d)
+        mx, my = c[len(c) // 2]
+        p.ink(f"M{mx - 14},{my + 4} L{mx + 14},{my - 4}", "i t")
+        p.ink(" ".join(f"M{mx - 12 + k * 6},{my - 2 + (-k * 1.2):.0f} l0,8" for k in range(5)), "i t")
+        hx, hy = hand
+        fist = f"M{hx - 15},{hy + 12} L{hx - 15},{hy - 8} C{hx - 15},{hy - 16} {hx + 15},{hy - 16} {hx + 15},{hy - 8} L{hx + 15},{hy + 12} Z"
+        p.wash(fist, skins[2], 0.9)
+        p.ink(fist)
+        p.ink(f"M{hx - 7},{hy - 12} L{hx - 7},{hy - 2} M{hx},{hy - 13} L{hx},{hy - 2} M{hx + 7},{hy - 12} L{hx + 7},{hy - 2}", "i t")
+
+    # legs and heavy boots
+    for leg, boot in (("M146,270 L140,336 L178,336 L186,272 Z", "M134,334 L182,334 L184,352 L128,352 Z"),
+                      ("M198,272 L206,336 L244,336 L238,270 Z", "M202,334 L250,334 L256,352 L200,352 Z")):
+        p.wash(leg, "#5a5048", 0.85)
+        p.hatch(leg, angle=75, gap=4, bbox=(130, 266, 250, 340))
+        p.ink(leg)
+        p.wash(boot, "#2f2a26", 0.95)
+        p.ink(boot)
+
+    # patchwork torso
+    torso = "M126,164 L258,164 L244,276 L140,276 Z"
+    p.wash(torso, skins[1], 0.88)
+    p.clip_n += 1
+    cid = f"c{p.clip_n}"
+    patches = []
+    for i, (x0, y0, x1, y1) in enumerate([(120, 160, 190, 214), (186, 160, 262, 206), (120, 210, 178, 280), (174, 202, 262, 280)]):
+        patches.append(f'<path d="M{x0},{y0} L{x1},{y0 + 3} L{x1 - 2},{y1} L{x0 + 2},{y1 - 3} Z" fill="{skins[(i + 1) % len(skins)]}" opacity=".75"/>')
+    p.hatch_.append(f'<clipPath id="{cid}"><path d="{torso}"/></clipPath><g clip-path="url(#{cid})" filter="url(#wash)">{"".join(patches)}</g>')
+    p.hatch(torso, angle=60, gap=6, bbox=(126, 164, 258, 276))
+    p.ink(torso)
+    # stitched seams
+    for (x0, y0, x1, y1) in [(126, 212, 258, 204), (186, 164, 176, 276)]:
+        p.ink(f"M{x0},{y0} L{x1},{y1}", "i t")
+        n = 10
+        for k in range(1, n):
+            x, y = x0 + (x1 - x0) * k / n, y0 + (y1 - y0) * k / n
+            dx, dy = (y1 - y0), -(x1 - x0)
+            m = math.hypot(dx, dy)
+            p.ink(f"M{x - dx / m * 5:.1f},{y - dy / m * 5:.1f} L{x + dx / m * 5:.1f},{y + dy / m * 5:.1f}", "i t")
+    # chest battery gauge: fully charged
+    p.wash("M200,226 L238,226 L238,248 L200,248 Z", "#2b2b2b", 0.9)
+    p.ink("M200,226 L238,226 L238,248 L200,248 Z M238,232 L242,232 L242,242 L238,242", "i t")
+    for k in range(3):
+        p.top(f'<rect x="{204 + k * 11}" y="230" width="8" height="14" fill="#7ddc6a" stroke="{INK}" stroke-width=".6"/>')
+    # shoulder panels
+    panel("M108,156 L152,156 L148,176 L104,176 Z", "M130,156 L126,176")
+    panel("M232,156 L276,156 L280,176 L236,176 Z", "M254,156 L258,176")
+
+    # neck with rusted bolts dripping rust
+    p.wash("M178,148 L206,148 L208,166 L176,166 Z", skins[3], 0.9)
+    p.ink("M178,148 L206,148 L208,166 L176,166 Z", "i t")
+    for (x, side) in [(166, -1), (218, 1)]:
+        shaft = f"M{x - 8 * side},154 L{x},154 L{x},162 L{x - 8 * side},162 Z" if side > 0 else f"M{x + 8},154 L{x},154 L{x},162 L{x + 8},162 Z"
+        p.wash(shaft, rust, 0.9)
+        p.ink(shaft, "i t")
+        hexd = " ".join([])
+        hx = x + 5 * side
+        hexd = p.hexagon(hx, 158, 7)
+        p.wash(hexd, rust, 0.95)
+        p.ink(hexd, "i t")
+        p.ink(f"M{hx - 2},{164} C{hx - 3},{172} {hx + 1},{180} {hx - 1},{190}", "i t", f'stroke="{rust}" stroke-width="2"')
+    # knee bolts
+    for (x, y) in [(162, 304), (222, 304)]:
+        p.wash(p.hexagon(x, y, 6), rust, 0.95)
+        p.ink(p.hexagon(x, y, 6), "i t")
+        p.ink(f"M{x},{y + 6} l1,12", "i t", f'stroke="{rust}" stroke-width="1.6"')
+
+    # blocky head with a solar panel for a flat top
+    head = "M160,92 L224,92 L226,150 L158,150 Z"
+    p.wash(head, skins[4], 0.9)
+    p.hatch(head, angle=70, gap=5, bbox=(156, 90, 228, 152))
+    p.ink(head)
+    panel("M144,92 L240,92 L226,68 L158,68 Z", "M176,68 L170,92 M192,68 L192,92 M208,68 L214,92 M151,80 L233,80")
+    p.top('<path d="M164,72 L184,72" stroke="#ffffff" stroke-width="3" opacity=".75" stroke-linecap="round"/>')
+    # face
+    p.ink("M166,110 L188,106 M198,106 L220,110", "i", 'stroke-width="3.2"')  # heavy brow
+    p.top(f'<circle cx="178" cy="117" r="4.5" fill="#fff6c4" stroke="{INK}" stroke-width="1"/><circle cx="178" cy="117" r="2" fill="{INK}"/>'
+          f'<circle cx="208" cy="117" r="3.5" fill="#fff6c4" stroke="{INK}" stroke-width="1"/><circle cx="208" cy="117" r="1.6" fill="{INK}"/>')
+    p.ink("M176,138 C186,143 198,143 208,138", "i t")  # contented smile
+    p.ink("M180,134 l0,8 M188,136 l0,8 M196,136 l0,8 M204,134 l0,8", "i t")
+    p.ink("M164,100 L182,96 M168,95 l2,6 M174,94 l2,6 M180,93 l2,6", "i t")  # forehead stitches
+    p.save("solarstein.svg")
+
+
 if __name__ == "__main__":
     gelycanthrope()
     lanternmaw()
@@ -1023,3 +1165,4 @@ if __name__ == "__main__":
     kilnweaver()
     pyrehydra()
     tissuhotep()
+    solarstein()

@@ -178,7 +178,7 @@ const THEMES = [
   { key: "ghost", from: "banshee", kw: ["ghost", "spirit", "wraith", "specter", "spectre", "phantom", "poltergeist", "banshee", "haunt", "soul", "shade"] },
   { key: "vampire", from: "vampire-spawn", kw: ["vampire", "bat", "blood", "nosferatu", "leech", "dracula"] },
   { key: "undead", from: "mummy", kw: ["zombie", "skeleton", "mummy", "ghoul", "corpse", "bone", "lich", "undead", "grave", "tomb", "death", "rot", "skull"] },
-  { key: "construct", from: "clay-golem", over: { cr: 5, ab: [19, 9, 17, 3, 8, 1], typeTag: "construct" }, kw: ["golem", "robot", "clock", "clockwork", "automaton", "machine", "armor", "statue", "gear", "steam", "iron", "steel", "metal", "stone", "gargoyle", "mech"] },
+  { key: "construct", from: "clay-golem", over: { cr: 5, ab: [19, 9, 17, 3, 8, 1], typeTag: "assembled" }, kw: ["golem", "frankenstein", "solar", "panel", "battery", "cyborg", "android", "rust", "robot", "clock", "clockwork", "automaton", "machine", "armor", "statue", "gear", "steam", "iron", "steel", "metal", "stone", "gargoyle", "mech"] },
   { key: "fire", from: "phoenix", kw: ["fire", "flame", "ember", "lava", "magma", "inferno", "sun", "torch", "volcano", "cinder", "burning", "blaze", "salamander", "phoenix", "firebird", "pyro"] },
   { key: "ice", own: "ice", kw: ["ice", "frost", "snow", "glacier", "yeti", "winter", "cold", "frozen", "polar", "blizzard"] },
   { key: "storm", own: "storm", kw: ["storm", "thunder", "lightning", "cloud", "wind", "tempest", "sky", "tornado", "hurricane"] },
