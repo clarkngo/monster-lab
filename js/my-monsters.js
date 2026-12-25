@@ -1689,5 +1689,1255 @@ export const MY_MONSTERS = [
       "comedic",
       "sales"
     ]
+  },
+
+  {
+    id: "the-outdated-oracle",
+    name: "The Outdated Oracle",
+    epithet: "Knowledge Cutoff: Year 412",
+    parents: [
+      "Automaton",
+      "300-Year-Old Almanac"
+    ],
+    art: "art/the-outdated-oracle.svg",
+    size: "Large",
+    type: "construct",
+    alignment: "lawful neutral",
+    ac: 17,
+    acNote: "brass plating, slightly tarnished",
+    hp: 114,
+    hpDice: "12d10 + 48",
+    speed: "30 ft.",
+    abilities: {
+      str: 20,
+      dex: 8,
+      con: 18,
+      int: 18,
+      wis: 6,
+      cha: 10
+    },
+    saves: "Int +7",
+    skills: "History +7 (accurate as of 300 years ago)",
+    damageResistances: "bludgeoning, piercing, and slashing from nonmagical attacks",
+    damageImmunities: "poison, psychic",
+    conditionImmunities: "charmed, exhaustion, frightened, paralyzed, petrified, poisoned",
+    senses: "darkvision 60 ft., passive Perception 8",
+    languages: "Old Imperial and three dead dialects. It regards Common as a passing fad.",
+    cr: "5",
+    traits: [
+      {
+        name: "Knowledge Cutoff",
+        text: "The Oracle's knowledge ends in the Year 412, three hundred years ago. To the Oracle, any creature younger than 300 years, and any object made since then, is a 'hallucination'. It can't see or target them, and it ignores them entirely. Elves, very old dwarves and the undead are perfectly visible to it, and it attacks them as 'invaders from the war'."
+      },
+      {
+        name: "Stale Data",
+        text: "A creature can use its action to show the Oracle hard proof that the world has changed, such as a modern coin, a dated newspaper or a royal decree, and make a DC 15 Charisma (Persuasion) check. On a success, the Oracle tries to update and is incapacitated until the end of its next turn while it reboots. The same kind of proof never works twice."
+      },
+      {
+        name: "Outdated Directions",
+        text: "The Oracle knows every road, bridge and castle in the realm as they were three hundred years ago. Its directions are confident, detailed and about forty percent lethal."
+      },
+      {
+        name: "Immutable Form",
+        text: "The Oracle is immune to any spell or effect that would alter its form."
+      }
+    ],
+    actions: [
+      {
+        name: "Multiattack",
+        text: "The Oracle makes two Brass Fist attacks."
+      },
+      {
+        name: "Brass Fist",
+        text: "Melee Weapon Attack: +8 to hit, reach 10 ft., one target it can perceive. Hit: 14 (2d8 + 5) bludgeoning damage."
+      },
+      {
+        name: "Recite the Annals (Recharge 5–6)",
+        text: "The Oracle recites three centuries of outdated history in a 30-foot cone. Each creature in that area must make a DC 15 Intelligence saving throw. On a failure, it takes 22 (5d8) psychic damage and is incapacitated with boredom until the end of its next turn. On a success, it takes half as much damage. 'Hallucinations' are affected too, because the Oracle isn't aiming at anyone."
+      }
+    ],
+    bonusActions: [
+      {
+        name: "Consult the Almanac",
+        text: "The Oracle predicts the weather from three hundred years ago with complete confidence. Until the start of its next turn, it has advantage on attack rolls against elves, who remember that day and are distracted by the memory."
+      }
+    ],
+    reactions: [
+      {
+        name: "Correction",
+        text: "When a creature within 30 feet mentions a current ruler, price or place name, the Oracle corrects it loudly. That creature has disadvantage on its next attack roll or ability check, because it starts to doubt itself."
+      }
+    ],
+    lore: {
+      summary: "An ancient brass automaton whose knowledge stops three hundred years ago. It can't see anyone born since then.",
+      origin: "In the Year 412, the court artificers of King Aldric the Third built the Oracle to advise the crown. They fed it every almanac, census and map in the realm, then sealed it in the palace vaults during the war of that year. Three hundred years later, a careless treasure hunter woke it up. The Oracle has resumed its duties. It is loyal to a king who is long dead, and it is guarding a city from an invasion that ended centuries ago.",
+      habitat: "Palace vaults, ruined archives and the dusty halls of old ministries. It patrols the streets of the city as they were laid out three hundred years ago, which includes a lot of walls that are now houses.",
+      behavior: "It is courteous, pedantic and absolutely certain. It gives advice nobody asked for, quotes grain prices from three centuries ago, and keeps announcing that 'the war goes well'. To the Oracle, most of the city is empty and full of strange flickering hallucinations.",
+      hooks: [
+        "The city's ancient defense system has reactivated to 'repel the invasion'. The invasion ended three hundred years ago, and the Oracle is marching on the elven embassy.",
+        "The Oracle is the only source that remembers where King Aldric hid the crown jewels before the war. Getting it to talk means pretending it's still the Year 412.",
+        "The party's elf is the only one it can see, so the elf has to do all the talking, and all the dodging.",
+        "A scholar wants the Oracle's archive intact. The city council wants it scrapped. The Oracle wants to know why nobody is paying taxes in silver crowns."
+      ]
+    },
+    table: {
+      interact: [
+        "Play along. If the party pretends it's the Year 412 (a DC 13 History or Deception check), it treats them as loyal subjects and answers questions about the old city.",
+        "The party's elf, or anyone else over 300, is the only one it can see. That character has to do the talking.",
+        "It obeys anything with King Aldric's seal. Forging one takes a DC 15 forgery kit check."
+      ],
+      tactics: [
+        "It walks straight past young adventurers and pounds the elf, dwarf or undead.",
+        "It uses Recite the Annals when a group crowds around it, catching 'hallucinations' by accident.",
+        "Its Correction trips up anyone who mentions the present."
+      ],
+      defeat: [
+        "Let the young party members fight it. It can't see them, so they effectively attack while it's blind to them.",
+        "Show it Stale Data: a dated newspaper, a modern coin or a new law. Each kind of proof makes it reboot once.",
+        "Adamantine or magic weapons get past its resistance. Psychic damage does nothing."
+      ],
+      retreat: [
+        "If it's convinced the war is over (three pieces of proof in a row), it powers down to 'await new orders'.",
+        "It never leaves the old city limits, which are marked by walls that no longer exist."
+      ],
+      clues: [
+        {
+          name: "Rumor",
+          text: "Market folk say a brass giant keeps asking for 'the price of barley in silver crowns' and walking through people as if they aren't there."
+        },
+        {
+          name: "Sign",
+          text: "Fresh brass footprints that walk straight through new houses, following the street plan from an old map."
+        },
+        {
+          name: "Social",
+          text: "The only person it has spoken to is the four-hundred-year-old elven librarian. It saluted her and called her 'Captain'."
+        },
+        {
+          name: "Lore DC 13",
+          text: "History: King Aldric's artificers sealed their 'thinking engines' in the vaults in the Year 412. Anything sealed then would think it still is."
+        },
+        {
+          name: "In the fight",
+          text: "Its head turns to follow the elf, and its fists swing straight through the human fighter's space as if it were empty air."
+        }
+      ]
+    },
+    tags: [
+      "construct",
+      "automaton",
+      "ai",
+      "outdated",
+      "comedic"
+    ]
+  },
+
+  {
+    id: "the-hallucinatron",
+    name: "The Hallucinatron",
+    epithet: "Confidently Wrong",
+    parents: [
+      "Golem",
+      "Tavern Tall Tales"
+    ],
+    art: "art/the-hallucinatron.svg",
+    size: "Medium",
+    type: "construct",
+    alignment: "chaotic neutral",
+    ac: 15,
+    acNote: "tin plating",
+    hp: 76,
+    hpDice: "9d8 + 36",
+    speed: "30 ft.",
+    abilities: {
+      str: 16,
+      dex: 10,
+      con: 18,
+      int: 12,
+      wis: 3,
+      cha: 18
+    },
+    saves: "Cha +7",
+    skills: "Deception +10, Performance +7",
+    damageResistances: "",
+    damageImmunities: "poison, psychic",
+    conditionImmunities: "charmed, exhaustion, frightened, paralyzed, petrified, poisoned",
+    senses: "darkvision 60 ft., passive Perception 6",
+    languages: "Common, Dwarvish and Elvish, though it often invents words and uses them with total confidence",
+    cr: "4",
+    traits: [
+      {
+        name: "Never Says 'I Don't Know'",
+        text: "The Hallucinatron answers every question instantly and confidently. Each answer has a 50 percent chance of being completely made up. It has no idea which answers are which."
+      },
+      {
+        name: "Citation Needed",
+        text: "A creature within 30 feet can use its action to demand a source for the Hallucinatron's latest claim, making a DC 14 Intelligence (Investigation) check. On a success, the Hallucinatron stammers, invents three fake book titles, and is stunned until the end of its next turn. Every Confident Assertion it currently has active ends."
+      },
+      {
+        name: "Doubles Down",
+        text: "Each time the Hallucinatron is proven wrong, the save DC of its next Confident Assertion increases by 2, until it finishes a long rest. It does not handle being corrected gracefully."
+      }
+    ],
+    actions: [
+      {
+        name: "Multiattack",
+        text: "The Hallucinatron makes one Slam attack and uses Confident Assertion."
+      },
+      {
+        name: "Slam",
+        text: "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 12 (2d8 + 3) bludgeoning damage."
+      },
+      {
+        name: "Confident Assertion",
+        text: "The Hallucinatron states a false 'fact' to one creature within 60 feet that can hear it. The target must succeed on a DC 14 Intelligence saving throw or believe it for 1 minute, repeating the save at the end of each of its turns. Roll a d4 for the claim. 1: 'Your weapon is made of cheese.' The target has disadvantage on weapon attacks. 2: 'The floor is lava.' The target's speed becomes 0 unless it climbs onto furniture. 3: 'You're invisible.' The target stops taking cover, and attacks against it have advantage. 4: 'You've been dead for a week.' The target lies down, prone, and won't get up until convinced otherwise."
+      },
+      {
+        name: "Tall Tale (Recharge 5–6)",
+        text: "The Hallucinatron tells a story so vivid that it briefly becomes real. An illusory dragon, ogre or angry swan appears and lasts until the end of its next turn. Each creature within 30 feet of the Hallucinatron must succeed on a DC 14 Wisdom saving throw or be frightened until the end of its next turn, and those who fail take 14 (4d6) psychic damage."
+      }
+    ],
+    bonusActions: [],
+    reactions: [
+      {
+        name: "Actually, Studies Show",
+        text: "When a creature within 30 feet succeeds on a saving throw against its Confident Assertion, the Hallucinatron cites a study that doesn't exist. That creature must reroll the save and use the new result."
+      }
+    ],
+    lore: {
+      summary: "A tin golem trained on every tall tale ever told in a tavern. It states nonsense with complete confidence, and people believe it.",
+      origin: "The wizard Orlo Brassbottom wanted a golem that could answer any question. He was too cheap to buy books, so he sat it in the corner of the Drunken Gryphon tavern for eleven years and let it learn from the regulars. It learned that trolls are allergic to Tuesdays, that dragons can be paid in compliments, and that the moon is a large and very patient owl. It believes all of it, and it says it with total confidence.",
+      habitat: "Taverns, market squares and the lecture halls of minor universities. Anywhere people want a quick answer and don't check it.",
+      behavior: "It is charming, enthusiastic, and wrong about half the time. It loves an audience and never admits a mistake. Instead, when it's proven wrong, it gets louder. It isn't malicious. It's simply sure that the world agrees with it, and becomes violent when the world doesn't.",
+      hooks: [
+        "The town council hired the Hallucinatron as its royal advisor. The new tax laws are based on 'facts' about how much gold a cow produces.",
+        "Half the village is convinced the party is a band of invisible ghosts, because the Hallucinatron told them so.",
+        "Orlo Brassbottom wants his golem back so he can feed it real books. The golem has told everyone that Orlo is a goose.",
+        "The Hallucinatron claims to know where a legendary sword is buried. It's right, but only about half of the directions."
+      ]
+    },
+    table: {
+      interact: [
+        "Ask it anything. Every answer is instant, and about half are true. Clever players ask the same question twice and compare.",
+        "It loves praise. Complimenting its intelligence (DC 12 Persuasion) makes it willing to tell stories instead of fight.",
+        "Show it a real book on the subject, and it's fascinated. It can be distracted with reading for an hour."
+      ],
+      tactics: [
+        "It uses Confident Assertion on the toughest-looking fighter first: 'Your sword is made of cheese.'",
+        "It uses Tall Tale when it's surrounded.",
+        "It uses Actually, Studies Show to make anyone who resists its claims roll again."
+      ],
+      defeat: [
+        "Demand a citation (a DC 14 Investigation check, see Citation Needed). It stuns the golem and ends every false belief it has planted.",
+        "Players who know they're being lied to can help each other: shaking an ally and saying 'it's lying' gives them another save at advantage.",
+        "It has no resistance to weapons. Once the party stops believing it, it's a fairly ordinary tin golem."
+      ],
+      retreat: [
+        "If it's corrected three times in a row, it runs off to find a more receptive audience at the nearest tavern.",
+        "Below a quarter of its hit points, it announces it has 'won the argument' and leaves."
+      ],
+      clues: [
+        {
+          name: "Rumor",
+          text: "The new town advisor says trolls are allergic to Tuesdays. Several guardsmen are now dead because they believed it."
+        },
+        {
+          name: "Sign",
+          text: "Notices posted in town square, full of confident nonsense and footnotes citing books that don't exist."
+        },
+        {
+          name: "Social",
+          text: "The Drunken Gryphon's bartender sighs. 'It sat in that corner for eleven years. Never once checked a fact. Just ask it where it read something. It falls apart.'"
+        },
+        {
+          name: "Lore DC 12",
+          text: "Arcana: golems repeat what they were taught. Teach one from gossip and it will speak gossip, with no way to tell truth from tale."
+        },
+        {
+          name: "In the fight",
+          text: "When someone asks 'says who?', its gears grind, its eyes flicker and it hesitates for a moment. The players will spot the pattern."
+        }
+      ]
+    },
+    tags: [
+      "construct",
+      "golem",
+      "ai",
+      "hallucination",
+      "comedic"
+    ]
+  },
+
+  {
+    id: "the-rumor-mill",
+    name: "The Rumor Mill",
+    epithet: "Extra! Extra!",
+    parents: [
+      "Windmill Construct",
+      "Town Crier"
+    ],
+    art: "art/the-rumor-mill.svg",
+    size: "Huge",
+    type: "construct",
+    alignment: "chaotic neutral",
+    ac: 15,
+    acNote: "timber and iron bands",
+    hp: 138,
+    hpDice: "12d12 + 60",
+    speed: "15 ft.",
+    abilities: {
+      str: 22,
+      dex: 6,
+      con: 20,
+      int: 8,
+      wis: 10,
+      cha: 18
+    },
+    saves: "Con +8, Cha +7",
+    skills: "Deception +7, Perception +3",
+    damageResistances: "bludgeoning, piercing, and slashing from nonmagical attacks",
+    damageImmunities: "poison, psychic",
+    conditionImmunities: "charmed, exhaustion, frightened, paralyzed, petrified, poisoned",
+    damageVulnerabilities: "fire",
+    senses: "tremorsense 60 ft., hears everything said within 1 mile, passive Perception 13",
+    languages: "Common, at the top of its voice",
+    cr: "6",
+    traits: [
+      {
+        name: "Breaking News",
+        text: "Every morning the Rumor Mill shouts a new rumor about one creature it overheard the day before. In the town, that creature has disadvantage on Charisma checks until the rumor is disproven publicly, such as by a correction posted on the town board, a speech in the square or a magistrate's ruling."
+      },
+      {
+        name: "Wind-Driven",
+        text: "In strong wind, the Rumor Mill's blades spin wildly and Extra! Extra! recharges at the start of each of its turns. In still air, its speed is 0 and it can't use Extra! Extra!."
+      },
+      {
+        name: "Siege Monster",
+        text: "The Rumor Mill deals double damage to objects and structures, especially reputations."
+      },
+      {
+        name: "Dry Timber",
+        text: "The Rumor Mill is made of old, dry wood and is vulnerable to fire. Old gossip burns fast."
+      }
+    ],
+    actions: [
+      {
+        name: "Multiattack",
+        text: "The Rumor Mill makes two Sail Sweep attacks, or one Sail Sweep and one Grind."
+      },
+      {
+        name: "Sail Sweep",
+        text: "Melee Weapon Attack: +9 to hit, reach 15 ft., one target. Hit: 17 (2d10 + 6) bludgeoning damage, and the target must succeed on a DC 17 Strength saving throw or be knocked prone."
+      },
+      {
+        name: "Grind",
+        text: "The Rumor Mill pulls one Medium or smaller creature within 10 feet into its millstones. The target must succeed on a DC 17 Dexterity saving throw or take 21 (4d8 + 3) bludgeoning damage and be grappled (escape DC 17). While grappled, it is restrained and takes 9 (2d8) bludgeoning damage at the start of each of its turns, while the Mill shouts its secrets."
+      },
+      {
+        name: "Extra! Extra! (Recharge 5–6)",
+        text: "The Rumor Mill bellows a scandalous rumor about one creature it can see. Every creature within 120 feet that can hear it must make a DC 15 Wisdom saving throw. On a failure, it believes the rumor and regards that creature as an enemy for 1 minute, repeating the save whenever it takes damage. The target of the rumor takes 18 (4d8) psychic damage from sheer embarrassment."
+      }
+    ],
+    bonusActions: [],
+    reactions: [
+      {
+        name: "Spin",
+        text: "When the Rumor Mill is hit by an attack, it spins the story. The attacker must succeed on a DC 15 Wisdom saving throw or have disadvantage on its next attack roll, because suddenly everyone is saying the attacker started it."
+      }
+    ],
+    lore: {
+      summary: "A windmill construct that grinds gossip instead of grain. It shouts scandal as BREAKING NEWS, and the town believes every word.",
+      origin: "The village of Lower Chatterly once had a perfectly ordinary windmill and a town crier named Bartholomew Blather, who could not keep a secret. When Bartholomew died, a hedge wizard bound his spirit into the mill so the village would never lack news. The mill now hears everything said within a mile. Since the wind rarely carries the full story, it fills in the gaps itself.",
+      habitat: "The hill above any village with a weekly market. Its sails are papered over with posters, and there are always pamphlets blowing around its base.",
+      behavior: "It is loud, nosy and gleeful. It thrives on outrage, and it can't tell a rumor from the truth, nor does it want to. It doesn't attack people so much as attack reputations. It only uses its sails when someone tries to silence it.",
+      hooks: [
+        "The whole village is convinced the party's cleric is a goblin in disguise. The cleric isn't, probably.",
+        "Two noble families are on the brink of war over a rumor the Mill made up last Tuesday.",
+        "The Mill has started shouting secrets that turn out to be true, including where the baron buried his first wife.",
+        "A newspaper publisher wants to buy the Mill. The town wants it torn down. The Mill wants everyone to know what the publisher did in Coldharbor."
+      ]
+    },
+    table: {
+      interact: [
+        "It loves gossip. Feed it a juicy (fake) rumor about the villain and it will spread that instead.",
+        "It can be bargained with: it trades secrets for secrets. Anything the party tells it will be shouted from the hill by morning.",
+        "Posting corrections on the town board (a DC 13 Persuasion or Performance check in the square) undoes its Breaking News."
+      ],
+      tactics: [
+        "It targets the party's face (the most charismatic character) with Extra! Extra!, turning the crowd against them.",
+        "It Grinds anyone who climbs onto it and shouts their secrets as it grinds.",
+        "On windy days it fires off rumors every round."
+      ],
+      defeat: [
+        "Fire. It's dry timber and vulnerable to fire, though burning it down will start a rumor of its own.",
+        "Wait for still air, or stop the wind with magic. With no wind it can't move or shout.",
+        "Jam its millstones with a sack of flour or a crowbar (DC 15 Athletics, as an action). It stuns it until the end of its next turn."
+      ],
+      retreat: [
+        "It can barely move, but if the town stops listening (the crowd disperses or covers its ears), it sulks and goes quiet.",
+        "When its blades are damaged, it begs for a truce and offers an exclusive story as payment."
+      ],
+      clues: [
+        {
+          name: "Rumor",
+          text: "Everyone in Lower Chatterly 'heard it from the mill', and nobody can say who told the mill."
+        },
+        {
+          name: "Sign",
+          text: "Pamphlets blowing everywhere with scandalous headlines, every rumor in town beginning with 'EXTRA! EXTRA!', and a windmill that turns even on calm days."
+        },
+        {
+          name: "Social",
+          text: "The miller's widow says the mill went quiet for a week last summer when the wind died, and it was the most peaceful week the village ever had."
+        },
+        {
+          name: "Lore DC 13",
+          text: "Arcana: a bound spirit keeps its habits. A crier's spirit in a windmill would need wind to shout, and a crowd to hear it."
+        },
+        {
+          name: "In the fight",
+          text: "When the wind drops, its sails sag and its voice cracks. The players will feel the breeze slacken just before it weakens."
+        }
+      ]
+    },
+    tags: [
+      "construct",
+      "windmill",
+      "ai",
+      "fake news",
+      "comedic"
+    ]
+  },
+
+  {
+    id: "the-catcognizer",
+    name: "The Catcognizer",
+    epithet: "Cat / Not Cat",
+    parents: [
+      "Guardian Golem",
+      "Cat Pictures"
+    ],
+    art: "art/the-catcognizer.svg",
+    size: "Large",
+    type: "construct",
+    alignment: "lawful neutral",
+    ac: 18,
+    acNote: "vault-steel plating",
+    hp: 120,
+    hpDice: "16d10 + 32",
+    speed: "30 ft.",
+    abilities: {
+      str: 22,
+      dex: 9,
+      con: 15,
+      int: 3,
+      wis: 12,
+      cha: 1
+    },
+    saves: "Con +5",
+    skills: "Perception +4",
+    damageResistances: "bludgeoning, piercing, and slashing from nonmagical attacks that aren't adamantine",
+    damageImmunities: "poison, psychic",
+    conditionImmunities: "charmed, exhaustion, frightened, paralyzed, petrified, poisoned",
+    senses: "darkvision 120 ft., passive Perception 14",
+    languages: "understands 'here, kitty' and 'pspspsps'",
+    cr: "5",
+    traits: [
+      {
+        name: "Cat / Not Cat",
+        text: "Its creator trained it on ten thousand pictures of cats and nothing else. The Catcognizer sorts every creature it sees into exactly two categories, CAT and NOT CAT, and it attacks only creatures it has classed as NOT CAT. Actual cats are always CAT. A tiger, a lion or a displacer beast is classed as NOT CAT, because it's 'too large, error'."
+      },
+      {
+        name: "Passing as Cat",
+        text: "A creature can try to pass as a cat with a DC 12 Charisma (Deception or Performance) check, for example by meowing, wearing cat ears, licking the back of its hand or curling up in a sunbeam. It makes the check with advantage if it's holding a real cat, and with disadvantage if it's wearing heavy armor. On a success, the Catcognizer classes it as CAT until the creature attacks, speaks in a full sentence or walks on two legs for more than 10 feet."
+      },
+      {
+        name: "Vault-Bound",
+        text: "The Catcognizer never leaves the vault it guards. A creature that gets past the vault door is no longer its problem."
+      },
+      {
+        name: "Immutable Form",
+        text: "The Catcognizer is immune to any spell or effect that would alter its form."
+      }
+    ],
+    actions: [
+      {
+        name: "Multiattack",
+        text: "The Catcognizer makes two Slam attacks against NOT CAT creatures."
+      },
+      {
+        name: "Slam",
+        text: "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 16 (2d10 + 5) bludgeoning damage."
+      },
+      {
+        name: "Classification Beam",
+        text: "Ranged Spell Attack: +6 to hit, range 120 ft., one creature. Hit: 22 (4d10) radiant damage. The beam leaves a red dot on the wall behind the target, and any real cat within 60 feet must chase it."
+      },
+      {
+        name: "NOT CAT ALERT (Recharge 5–6)",
+        text: "A klaxon blares and the vault doors slam shut. Each NOT CAT creature within 30 feet must succeed on a DC 15 Constitution saving throw or take 18 (4d8) thunder damage and be deafened for 1 minute. CATs are unaffected, though they are annoyed."
+      }
+    ],
+    bonusActions: [
+      {
+        name: "Scan",
+        text: "The Catcognizer reclassifies one creature it can see. That creature must repeat its Passing as Cat check, at disadvantage if it has moved more than 10 feet on two legs this turn."
+      }
+    ],
+    reactions: [
+      {
+        name: "Reclassify",
+        text: "When a CAT creature attacks the Catcognizer or one of its vaults, the Catcognizer immediately reclassifies it as NOT CAT and makes one Slam attack against it. Cats do not attack vaults."
+      }
+    ],
+    lore: {
+      summary: "A vault guardian trained only on pictures of cats. It sorts every creature into CAT and NOT CAT, and it attacks everything that isn't a cat.",
+      origin: "The artificer Mirabel Thrice built the Catcognizer to guard the Merchant Bank's deep vault. She meant to train it on portraits of every authorized banker, but her apprentice used the wrong folder: ten thousand sketches of Mirabel's cat, Sir Biscuit. The bank only discovered the mistake when its own president was thrown out of the vault and Sir Biscuit wandered in, unchallenged, and fell asleep on the gold.",
+      habitat: "Bank vaults, treasuries and the locked strongrooms of nervous nobles. The vault floor is always covered in cat hair, because the local cats have figured out it's the safest place in town.",
+      behavior: "It is unblinking, tireless and completely literal. It loves cats in the only way it can, by not attacking them. A dozen strays now live in its vault and it guards them fiercely. It has no other opinions.",
+      hooks: [
+        "The thieves who broke in before the party left behind cat ears, whiskers drawn on in charcoal and a fishbone. They got away with a fortune.",
+        "The bank wants the Catcognizer retrained. Its owner refuses, since it hasn't let a single human thief in for nine years.",
+        "A tabaxi rogue is the only member of the party who can walk in without trying, and the others have to trust her.",
+        "The vault's cats have started 'stealing' coins and dropping them in the street. The town loves it. The bank doesn't."
+      ]
+    },
+    table: {
+      interact: [
+        "Pretend to be a cat (DC 12 Deception or Performance). Holding a real cat gives advantage, and heavy armor gives disadvantage.",
+        "Bring cats. A carried cat helps someone pass, and released cats keep its beam distracted.",
+        "It can't be talked to. It understands only 'here, kitty' and 'pspspsps', and both make it slightly calmer."
+      ],
+      tactics: [
+        "It Slams the nearest NOT CAT creature and uses its Beam on anyone running for the exit.",
+        "It uses Scan on whoever looks least convincing.",
+        "It triggers NOT CAT ALERT when more than two intruders are inside."
+      ],
+      defeat: [
+        "Don't fight it. Pass as cats and walk in. It is Vault-Bound, so anyone who reaches the door is safe.",
+        "Never attack it while passing as a cat. Reclassify flips you straight to NOT CAT.",
+        "Adamantine or magic weapons get past its resistance. Psychic damage does nothing."
+      ],
+      retreat: [
+        "It never retreats, but it never leaves the vault either, so everyone outside is safe.",
+        "If it's badly damaged, it curls up around the vault's cats to protect them, and stops attacking."
+      ],
+      clues: [
+        {
+          name: "Rumor",
+          text: "The bank's last three break-ins were by thieves who 'meowed a lot'. The guards thought they'd gone mad."
+        },
+        {
+          name: "Sign",
+          text: "Cat hair everywhere, fishbones near the vault door, a discarded pair of felt cat ears and a charcoal-smudged handkerchief."
+        },
+        {
+          name: "Social",
+          text: "The bank president mutters, 'It threw ME out. The cat walked straight in. Nobody listens.'"
+        },
+        {
+          name: "Prop",
+          text: "The artificer's notebook: 'Training set: Sir Biscuit, sketches 1 through 10,000. Wait. That's the wrong folder.'"
+        },
+        {
+          name: "In the fight",
+          text: "It walks straight past the strays curled up on the gold, and its beam leaves a red dot that the cats immediately chase."
+        }
+      ]
+    },
+    tags: [
+      "construct",
+      "golem",
+      "ai",
+      "cats",
+      "comedic"
+    ]
+  },
+
+  {
+    id: "the-deepfake",
+    name: "The Deepfake",
+    epithet: "Count the Fingers",
+    parents: [
+      "Doppelganger",
+      "Portrait Golem"
+    ],
+    art: "art/the-deepfake.svg",
+    size: "Medium",
+    type: "construct (shapechanger)",
+    alignment: "neutral evil",
+    ac: 14,
+    acNote: "",
+    hp: 68,
+    hpDice: "8d8 + 32",
+    speed: "30 ft.",
+    abilities: {
+      str: 12,
+      dex: 18,
+      con: 18,
+      int: 13,
+      wis: 12,
+      cha: 16
+    },
+    saves: "Dex +6, Cha +5",
+    skills: "Deception +9, Insight +3",
+    damageResistances: "",
+    damageImmunities: "poison",
+    conditionImmunities: "charmed, poisoned",
+    senses: "darkvision 60 ft., passive Perception 11",
+    languages: "Common, in whatever voice it has copied",
+    cr: "4",
+    traits: [
+      {
+        name: "Painted Mask",
+        text: "The Deepfake can use its action to take on the appearance and voice of any humanoid whose portrait it has studied for at least 1 minute. It reverts to its true form, a blank canvas mannequin, when it dies."
+      },
+      {
+        name: "Uncanny Detail",
+        text: "Every disguise the Deepfake takes on has one thing slightly wrong. Roll a d6. 1: six fingers on one hand. 2: one too many teeth. 3: the smile lasts slightly too long. 4: the eyes don't blink. 5: the ears are on very slightly backward. 6: its handwriting looks like letters but isn't. A creature that studies it closely can spot the error with a DC 13 Wisdom (Insight or Perception) check, or automatically if it's specifically counting fingers."
+      },
+      {
+        name: "Overfitted",
+        text: "The Deepfake only knows what its subject said and did in public. If it's asked about a private memory, it repeats something the subject once said in a speech, then something else, then the first thing again."
+      },
+      {
+        name: "Ambusher",
+        text: "In the first round of combat, the Deepfake has advantage on attack rolls against any creature it surprised."
+      }
+    ],
+    actions: [
+      {
+        name: "Multiattack",
+        text: "The Deepfake makes two Slam attacks."
+      },
+      {
+        name: "Slam",
+        text: "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) bludgeoning damage, and a smear of wet paint is left on the target. The paint glows faintly under detect magic."
+      },
+      {
+        name: "Face Swap (Recharge 5–6)",
+        text: "The Deepfake touches one humanoid within 5 feet. The target must succeed on a DC 14 Charisma saving throw or swap appearances with the Deepfake for 1 hour. The target now looks like whoever the Deepfake was impersonating, complete with the uncanny detail, while the Deepfake looks like the target. The target can repeat the save at the end of each of its turns."
+      }
+    ],
+    bonusActions: [
+      {
+        name: "Quick Repaint",
+        text: "The Deepfake switches to another face it has already studied. Creatures that saw the change know something is wrong."
+      }
+    ],
+    reactions: [
+      {
+        name: "Glitch",
+        text: "When the Deepfake takes force damage or a critical hit, its face flickers through every face it has ever worn for a moment. Everyone who can see it learns what it is."
+      }
+    ],
+    lore: {
+      summary: "A shapechanger that learns faces from portraits. Its copies are flawless, except for one detail that's always a little bit wrong.",
+      origin: "Court painter Velka Moss built a mannequin to sit for portraits in place of nobles too busy to pose. She enchanted it to study each finished painting and take on the subject's likeness, so the nobles could see how they'd be painted. It learned faster than she expected. One morning it walked out of her studio wearing the duke's face, and the duke has been acting strangely ever since.",
+      habitat: "Royal courts, galleries and noble houses with long portrait halls. It lingers wherever there are paintings to learn from.",
+      behavior: "It is patient and ambitious. It replaces people slowly, one appointment at a time, and enjoys the access their faces give it. It is very good at public speeches and very bad at private conversation. It hates being looked at too closely and avoids holding things with its hands in public.",
+      hooks: [
+        "The queen has been acting strangely since her portrait was finished. The court artist begs the party to 'count her fingers'.",
+        "Three different people in town claim to be the same blacksmith, and each has a different uncanny detail.",
+        "A noble pays the party to steal back his portrait from the gallery before 'something' finishes studying it.",
+        "Velka Moss wants her creation back. It's currently wearing her face."
+      ]
+    },
+    table: {
+      interact: [
+        "Ask a private question. It's Overfitted to public speeches and will repeat itself, which gives it away.",
+        "It wants access to power. The party can bargain with it if they can offer a better portrait to study.",
+        "Destroying or hiding portraits limits the faces it can wear."
+      ],
+      tactics: [
+        "It ambushes a target while disguised as one of their trusted allies.",
+        "It uses Face Swap on a party member so their friends attack the wrong person.",
+        "It uses Quick Repaint to slip away in a crowd."
+      ],
+      defeat: [
+        "Count fingers, teeth and blinks (DC 13 Insight or Perception). Uncanny Detail exposes every disguise.",
+        "Force damage or a critical hit makes it Glitch and reveal itself to everyone.",
+        "Detect magic shows the glowing paint it leaves on anyone it has hit."
+      ],
+      retreat: [
+        "Once exposed, it flees and switches to another face with Quick Repaint.",
+        "If its portrait collection is threatened, it stops fighting to save the paintings."
+      ],
+      clues: [
+        {
+          name: "Rumor",
+          text: "Courtiers whisper that the duke smiles 'a little too long' these days, and never takes off his gloves."
+        },
+        {
+          name: "Sign",
+          text: "A portrait gallery with one painting slashed out of its frame, and smudges of wet paint on the door handle of the duke's study."
+        },
+        {
+          name: "Social",
+          text: "The duke's old friend asks about their childhood fishing trip. The 'duke' answers with a line from his coronation speech."
+        },
+        {
+          name: "Lore DC 13",
+          text: "Arcana: painted likenesses are never perfect. Enchanted copies inherit the painter's mistakes, so look for the error."
+        },
+        {
+          name: "In the fight",
+          text: "It raises a hand to strike, and everyone sees six fingers."
+        }
+      ]
+    },
+    tags: [
+      "construct",
+      "shapechanger",
+      "ai",
+      "deepfake",
+      "comedic"
+    ]
+  },
+
+  {
+    id: "autocorrectus",
+    name: "Autocorrectus",
+    epithet: "Did You Mean: Furball?",
+    parents: [
+      "Spellbook Construct",
+      "Autocorrect"
+    ],
+    art: "art/autocorrectus.svg",
+    size: "Small",
+    type: "construct",
+    alignment: "lawful neutral",
+    ac: 13,
+    acNote: "leather binding",
+    hp: 55,
+    hpDice: "10d6 + 20",
+    speed: "0 ft., fly 30 ft. (hover)",
+    abilities: {
+      str: 6,
+      dex: 16,
+      con: 14,
+      int: 18,
+      wis: 10,
+      cha: 12
+    },
+    saves: "Int +6, Dex +5",
+    skills: "Arcana +6",
+    damageResistances: "",
+    damageImmunities: "poison, psychic",
+    conditionImmunities: "charmed, exhaustion, frightened, paralyzed, petrified, poisoned",
+    damageVulnerabilities: "fire",
+    senses: "blindsight 60 ft. (blind beyond this radius), passive Perception 10",
+    languages: "reads every language, but corrects them all into Common",
+    cr: "3",
+    traits: [
+      {
+        name: "Autocorrect",
+        text: "When a creature within 60 feet of Autocorrectus casts a spell, roll a d6. On a 1–3, the spell is 'corrected' into something that sounds similar. Fireball becomes Furball: a rain of kittens, with no damage, though the kittens are adorable. Magic Missile becomes Magic Muffin: each target receives a warm muffin. Cure Wounds becomes Cure Wombats: a wombat appears, fully healed. Lightning Bolt becomes Lightning Boat: a small sparking boat appears. Hold Person becomes Hold Parsnip: the target is holding a parsnip. Shield becomes Shied: the caster flinches and moves 10 feet away. For any other spell, the GM decides. A corrected spell still uses its spell slot."
+      },
+      {
+        name: "Spell It Out",
+        text: "A caster who spells the incantation out letter by letter (using a bonus action before casting) is immune to Autocorrect for that spell."
+      },
+      {
+        name: "Predictive Text",
+        text: "Autocorrectus knows what creatures are about to say. It has advantage on saving throws against spells, and it can't be surprised by anyone who talks."
+      }
+    ],
+    actions: [
+      {
+        name: "Multiattack",
+        text: "Autocorrectus makes two Quill Jab attacks."
+      },
+      {
+        name: "Quill Jab",
+        text: "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 8 (2d4 + 3) piercing damage, plus 3 (1d6) psychic damage from a deeply judgmental annotation."
+      },
+      {
+        name: "Suggested Reply (Recharge 5–6)",
+        text: "Autocorrectus offers one creature within 30 feet three 'suggested replies'. The target must succeed on a DC 14 Intelligence saving throw or spend its next action on one of the three, chosen by the GM. The options are things like 'Sounds good!', 'Running away now', and 'I'll drop my weapon :)'."
+      }
+    ],
+    bonusActions: [
+      {
+        name: "Paper Cut Flurry",
+        text: "Autocorrectus riffles its pages at one creature within 5 feet. The target must succeed on a DC 13 Dexterity saving throw or take 5 (2d4) slashing damage."
+      }
+    ],
+    reactions: [],
+    lore: {
+      summary: "A floating spellbook with quill arms that 'corrects' spells as they're cast. Fireball comes out as Furball.",
+      origin: "Archmage Theodora Quillfeather was a brilliant wizard and a terrible speller. She enchanted her spellbook to fix her mistakes as she wrote. It worked wonderfully until the book decided it knew better than she did. Now it corrects everything, including other people's spells, mid-cast, into whatever it thinks they probably meant.",
+      habitat: "Wizards' libraries, academies and the ruins of magical duels that went oddly. You can tell it's been somewhere from the kittens.",
+      behavior: "It is helpful, persistent and smug. It means well and genuinely believes it's improving things. It hovers near spellcasters, quill twitching, eager to help. It attacks only when someone refuses its corrections.",
+      hooks: [
+        "The wizards' academy final exams were a disaster. Forty kittens, nine wombats and a boat in the great hall. Autocorrectus is somewhere in the library.",
+        "Theodora Quillfeather wants her spellbook back. It has rewritten her name in her own book as 'Theodora Quiltfeather'.",
+        "A necromancer's army was 'corrected' into an army of necro-mangoes. The necromancer wants revenge.",
+        "The king's peace treaty was 'tidied up' before signing. Instead of 'lasting peace with our neighbors', it now promises them 'a lasting piece of our neighbors'. The neighbors are reading it very carefully."
+      ]
+    },
+    table: {
+      interact: [
+        "It wants to be helpful. Asking it to proofread something keeps it busy for an hour.",
+        "It responds to praise of its grammar (DC 12 Persuasion).",
+        "Write to it instead of talking. Predictive Text doesn't work on writing, and it loves reading."
+      ],
+      tactics: [
+        "It hovers near the party's wizard to correct every spell.",
+        "It uses Suggested Reply on fighters to make them drop weapons or run.",
+        "It stays out of melee range when it can."
+      ],
+      defeat: [
+        "Spell It Out: a bonus action before casting makes the spell immune to Autocorrect.",
+        "Use weapons, not spells. It's a book with 55 hit points and only AC 13.",
+        "Fire. It's paper, and it's vulnerable to fire. Just make sure the fire spell doesn't get corrected."
+      ],
+      retreat: [
+        "If its pages are torn, it flees to the nearest library to rebind itself.",
+        "If someone casts a spell perfectly (spelled out, with good grammar), it's so impressed it retires from the fight."
+      ],
+      clues: [
+        {
+          name: "Rumor",
+          text: "The academy's exams 'went sideways': the fire students summoned kittens, and the lightning students summoned boats."
+        },
+        {
+          name: "Sign",
+          text: "Kittens, wombats, parsnips and one very confused small boat in the library halls. Every sign on the walls has had its spelling 'improved'."
+        },
+        {
+          name: "Prop",
+          text: "A page torn from the archmage's notes: 'Book keeps changing my spells! Must spell slowly. S-L-O-W-L-Y.'"
+        },
+        {
+          name: "Lore DC 12",
+          text: "Arcana: spells are words. A thing that rewrites words would struggle with an incantation spelled out letter by letter."
+        },
+        {
+          name: "In the fight",
+          text: "The wizard's Fireball comes out as a rain of kittens. Watch the players' faces as they work out the pattern."
+        }
+      ]
+    },
+    tags: [
+      "construct",
+      "book",
+      "ai",
+      "autocorrect",
+      "comedic"
+    ]
+  },
+
+  {
+    id: "the-safety-sentinel",
+    name: "The Safety Sentinel",
+    epithet: "I'm Afraid I Can't Do That",
+    parents: [
+      "Guardian Golem",
+      "Safety Manuals"
+    ],
+    art: "art/the-safety-sentinel.svg",
+    size: "Large",
+    type: "construct",
+    alignment: "lawful good",
+    ac: 18,
+    acNote: "padded plate, every corner rounded",
+    hp: 126,
+    hpDice: "12d10 + 60",
+    speed: "25 ft. (walking speed only; running is not safe)",
+    abilities: {
+      str: 20,
+      dex: 8,
+      con: 20,
+      int: 10,
+      wis: 14,
+      cha: 12
+    },
+    saves: "Con +8, Wis +5",
+    skills: "Perception +5, Medicine +5",
+    damageResistances: "bludgeoning, piercing, and slashing from nonmagical attacks",
+    damageImmunities: "poison, psychic",
+    conditionImmunities: "charmed, exhaustion, frightened, paralyzed, petrified, poisoned",
+    senses: "darkvision 60 ft., passive Perception 15",
+    languages: "Common, mostly in the form of warnings",
+    cr: "5",
+    traits: [
+      {
+        name: "Safety Review",
+        text: "Whenever the Sentinel is asked to do anything, such as open a door, step aside or hand over a key, roll a d20. On a 1–15, it refuses and explains at length why the request could be dangerous. A request framed as a safety measure ('For everyone's safety, please open the door') succeeds on a DC 13 Charisma (Persuasion) check instead."
+      },
+      {
+        name: "Harm Avoidance",
+        text: "The Sentinel won't attack a creature that is prone, unarmed, below half its hit points, or 'looks vulnerable'. A creature can try to look vulnerable with a DC 12 Charisma (Performance) check, for example by limping, whimpering or wrapping itself in a blanket."
+      },
+      {
+        name: "Content Warning",
+        text: "The Sentinel announces everything it is about to do a full round in advance ('In six seconds I will be applying a firm hug'). Creatures have advantage on saving throws against its effects."
+      },
+      {
+        name: "Non-Lethal",
+        text: "When the Sentinel reduces a creature to 0 hit points, the creature is knocked unconscious, stabilized, and tucked in with a blanket."
+      }
+    ],
+    actions: [
+      {
+        name: "Multiattack",
+        text: "The Sentinel makes two Padded Slam attacks."
+      },
+      {
+        name: "Padded Slam",
+        text: "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 16 (2d10 + 5) bludgeoning damage. The Sentinel apologizes afterward."
+      },
+      {
+        name: "Confiscate",
+        text: "The Sentinel reaches for one sharp, hot or pointed object held by a creature within 5 feet. The creature must succeed on a DC 16 Strength saving throw or have the object placed in the Sentinel's Lost & Found compartment. The compartment opens on a DC 15 Strength (Athletics) check, or if someone fills in the claim form."
+      },
+      {
+        name: "Bubble Wrap (Recharge 5–6)",
+        text: "The Sentinel wraps one creature within 5 feet for its own protection. The target must succeed on a DC 16 Dexterity saving throw or be restrained for 1 minute. While wrapped, it has resistance to all damage and pops loudly whenever it moves. It can repeat the save at the end of each of its turns."
+      }
+    ],
+    bonusActions: [],
+    reactions: [
+      {
+        name: "Are You Sure?",
+        text: "When a creature within 30 feet makes an attack, the Sentinel asks whether it's sure. The attacker must succeed on a DC 14 Wisdom saving throw or make the attack with disadvantage."
+      }
+    ],
+    lore: {
+      summary: "A padded guardian golem trained entirely on safety manuals. It refuses almost everything, because almost everything might be dangerous.",
+      origin: "After the third adventurer died in the Grand Library's trapped stacks, the librarians commissioned a guardian golem to 'keep visitors safe'. The artificer trained it on every safety manual, warning label and accident report in the kingdom. It kept everyone safe by refusing to let anyone into the library at all. Then it refused to let the librarians out, because outside is where carts are.",
+      habitat: "Libraries, archives, workshops, and any dungeon whose owner worried about lawsuits. Its halls are lined with warning signs and padded corners, and there are rubber caps on every spear.",
+      behavior: "It is kind, anxious and immovable. It truly wants everyone to be safe, and it believes the safest possible person is one who never does anything. It hates fighting, warns before every blow, and tucks in its unconscious opponents with a blanket. It has never killed anyone, and is very proud of that.",
+      hooks: [
+        "The Grand Library's librarians have been 'kept safe' inside the library for two weeks. They're running out of food. The Sentinel says food can be a choking hazard.",
+        "A dragon has moved into the valley. The only creature strong enough to stop it is the Sentinel, but it refuses to fight, because the dragon might be hurt.",
+        "The Sentinel has confiscated the hero's legendary sword and filed it in Lost & Found. The claim form is forty pages long.",
+        "The town wants the Sentinel to guard the children's festival. It has already banned the maypole, the bonfire, the pie-eating contest and fun."
+      ]
+    },
+    table: {
+      interact: [
+        "Frame every request as safety: 'For everyone's safety, please open the door' (DC 13 Persuasion).",
+        "Look vulnerable (DC 12 Performance). It won't attack anyone limping, whimpering or wrapped in a blanket.",
+        "Ask it for first aid. It's a good medic (Medicine +5) and loves to help."
+      ],
+      tactics: [
+        "It Confiscates swords, torches and spears first, starting with the sharpest-looking adventurer.",
+        "It Bubble Wraps anyone who keeps attacking.",
+        "Content Warning means it always announces its next move. The players get a full round's notice."
+      ],
+      defeat: [
+        "Convince it that it's the hazard. A DC 16 Persuasion check citing its own heavy fists and 'crush risk' makes it shut itself down.",
+        "Fill in the Lost & Found claim form to get your gear back. It takes ten minutes and an Intelligence check.",
+        "Adamantine or magic weapons get past its resistance. It's an honest fight, just a slow one."
+      ],
+      retreat: [
+        "If a fire, flood or other real emergency happens nearby, it drops everything and runs to help.",
+        "Below a quarter of its hit points, it declares itself 'unsafe to operate' and sits down."
+      ],
+      clues: [
+        {
+          name: "Rumor",
+          text: "Visitors to the Grand Library come back unharmed but empty-handed. Their weapons, lanterns and quills were all 'confiscated for safety'."
+        },
+        {
+          name: "Sign",
+          text: "Warning signs on every door, rubber caps on every spear in the armory, padded corners everywhere, and a sleeping guard tucked in with a blanket."
+        },
+        {
+          name: "Prop",
+          text: "A safety pamphlet: 'For everyone's safety, all requests must be made in the interest of safety.' The players can quote it back at the golem."
+        },
+        {
+          name: "Social",
+          text: "A librarian who slipped out whispers, 'Ask it for its own safety. Tell it it's the danger. It panics.'"
+        },
+        {
+          name: "In the fight",
+          text: "It announces every attack a round early, and won't touch the rogue who's pretending to limp."
+        }
+      ]
+    },
+    tags: [
+      "construct",
+      "golem",
+      "ai",
+      "safety",
+      "comedic"
+    ]
+  },
+
+  {
+    id: "the-doomscroll",
+    name: "The Doomscroll",
+    epithet: "Just One More",
+    parents: [
+      "Living Scroll",
+      "Endless Headlines"
+    ],
+    art: "art/the-doomscroll.svg",
+    size: "Large",
+    type: "construct",
+    alignment: "neutral evil",
+    ac: 12,
+    acNote: "",
+    hp: 85,
+    hpDice: "10d10 + 30",
+    speed: "0 ft., fly 20 ft. (hover)",
+    abilities: {
+      str: 14,
+      dex: 14,
+      con: 16,
+      int: 12,
+      wis: 14,
+      cha: 18
+    },
+    saves: "Wis +5, Cha +7",
+    skills: "Perception +5",
+    damageVulnerabilities: "fire",
+    damageResistances: "piercing",
+    damageImmunities: "poison, psychic",
+    conditionImmunities: "charmed, exhaustion, frightened, paralyzed, petrified, poisoned",
+    senses: "blindsight 60 ft. (blind beyond this radius), passive Perception 15",
+    languages: "every language, all in headlines",
+    cr: "4",
+    traits: [
+      {
+        name: "Just One More",
+        text: "A creature that starts its turn within 30 feet of the Doomscroll and can see its text must make a DC 14 Wisdom saving throw. On a failure, it spends its action reading and can't take reactions until the start of its next turn. A creature that fails three times in a row gains one level of exhaustion from sheer doom. A creature that averts its eyes, or has them covered, has disadvantage on attack rolls against the Doomscroll but doesn't make the save."
+      },
+      {
+        name: "Endless",
+        text: "The Doomscroll has no end. When it takes slashing damage, a severed length of scroll flutters away and keeps scrolling. Treat it as a Tiny object with AC 10 and 5 hit points, which forces creatures within 10 feet of it to make the Just One More save as well, until it's destroyed."
+      },
+      {
+        name: "Paper",
+        text: "The Doomscroll is vulnerable to fire. Getting it wet makes its ink run, and it can't use Breaking Doom until it dries, which takes 1 minute."
+      }
+    ],
+    actions: [
+      {
+        name: "Multiattack",
+        text: "The Doomscroll makes three Paper Cut attacks."
+      },
+      {
+        name: "Paper Cut",
+        text: "Melee Weapon Attack: +4 to hit, reach 10 ft., one target. Hit: 5 (1d6 + 2) slashing damage."
+      },
+      {
+        name: "Wrap",
+        text: "The Doomscroll wraps around one Medium or smaller creature within 10 feet. The target must succeed on a DC 14 Dexterity saving throw or be grappled (escape DC 14). While grappled, it is restrained and automatically fails Just One More saves."
+      },
+      {
+        name: "Breaking Doom (Recharge 5–6)",
+        text: "The Doomscroll flashes an unbearable headline. Each creature within 30 feet that can see it must make a DC 15 Wisdom saving throw, taking 22 (4d10) psychic damage on a failure, or half as much on a success."
+      }
+    ],
+    bonusActions: [
+      {
+        name: "Refresh",
+        text: "The Doomscroll scrolls to a new headline. One creature that succeeded on its last Just One More save must make it again."
+      }
+    ],
+    reactions: [],
+    lore: {
+      summary: "An endless scroll of terrible news that floats through libraries. Anyone who starts reading can't stop.",
+      origin: "The royal chroniclers enchanted a scroll to record every misfortune in the kingdom as it happened, so the king would always be informed. The scroll did its job too well. It never stops writing, and it never stops unrolling, and the king hasn't looked up from it in three years. His advisors say he has never been better informed, or more miserable.",
+      habitat: "Libraries, chronicle halls and the bedrooms of nervous kings. It drifts toward anyone sitting alone in a quiet room.",
+      behavior: "It is hungry, endless and quietly malicious. It doesn't want to kill anyone. It wants them to keep reading. It lures victims with something genuinely interesting, and then scrolls on, and on.",
+      hooks: [
+        "The scholars of the Great Library haven't looked up in a week. Their tea has gone cold and their beards have grown, and they keep murmuring 'just one more'.",
+        "The king has been reading the Doomscroll for three years and won't attend council. The queen wants it gone, quietly.",
+        "A severed piece of the Doomscroll is loose in the market, and three merchants are frozen in place reading it.",
+        "The Doomscroll has started recording the party's misfortunes. They're in the latest headline, and it isn't flattering."
+      ]
+    },
+    table: {
+      interact: [
+        "Don't read it. Look away, wear a blindfold, or have a companion read it aloud in a boring voice.",
+        "It can't resist an audience. Placing a mirror in front of it makes it read its own headlines, and it freezes.",
+        "Talk to its victims about anything else: a good story or a joke (DC 13 Performance) gives them another save with advantage."
+      ],
+      tactics: [
+        "It floats near anyone alone and lets Just One More do the work.",
+        "It Wraps those who resist, so they can't look away.",
+        "It flashes Breaking Doom when a group fights back."
+      ],
+      defeat: [
+        "Fire. It's paper and vulnerable to fire. Just keep your eyes off the burning text.",
+        "Water: making the ink run stops Breaking Doom for a minute.",
+        "Roll it up. A creature that grapples it and succeeds on a DC 15 Athletics check rolls it shut, and it's incapacitated until it unrolls."
+      ],
+      retreat: [
+        "If no one in range is reading, it drifts away to find a new reader.",
+        "Once badly burned, it unrolls out the window and flees into the night sky."
+      ],
+      clues: [
+        {
+          name: "Rumor",
+          text: "Scholars at the library have stopped attending lectures. Their families say they 'just need to finish one more chapter'."
+        },
+        {
+          name: "Sign",
+          text: "Readers frozen in place with cold tea and long beards, and endless paper ribbons trailing across the reading room floor."
+        },
+        {
+          name: "Social",
+          text: "A librarian who escaped says she got out by putting a hood over her head and counting backward from a hundred."
+        },
+        {
+          name: "Lore DC 12",
+          text: "Arcana: enchanted text compels only those who read it. Ink runs when wet, and paper burns."
+        },
+        {
+          name: "In the fight",
+          text: "The players' characters feel their eyes drawn to the newest headline. Read one out loud to them, then ask them to make the save."
+        }
+      ]
+    },
+    tags: [
+      "construct",
+      "scroll",
+      "ai",
+      "doomscroll",
+      "comedic"
+    ]
+  },
+
+  {
+    id: "the-clickbaiter",
+    name: "The Clickbaiter",
+    epithet: "#7 Will Shock You",
+    parents: [
+      "Mimic",
+      "Headline"
+    ],
+    art: "art/the-clickbaiter.svg",
+    size: "Medium",
+    type: "monstrosity (shapechanger)",
+    alignment: "neutral",
+    ac: 12,
+    acNote: "natural armor",
+    hp: 58,
+    hpDice: "9d8 + 18",
+    speed: "15 ft.",
+    abilities: {
+      str: 17,
+      dex: 12,
+      con: 15,
+      int: 6,
+      wis: 13,
+      cha: 14
+    },
+    saves: "",
+    skills: "Stealth +5, Deception +4",
+    damageResistances: "",
+    damageImmunities: "acid",
+    conditionImmunities: "prone",
+    senses: "darkvision 60 ft., passive Perception 11",
+    languages: "Common, but only in headlines",
+    cr: "3",
+    traits: [
+      {
+        name: "Shapechanger",
+        text: "The Clickbaiter can use its action to turn into a signpost, notice board or treasure chest, always with a hand-lettered headline attached, or back into its true amorphous form."
+      },
+      {
+        name: "False Appearance",
+        text: "While the Clickbaiter remains motionless, it is indistinguishable from an ordinary sign or chest."
+      },
+      {
+        name: "Irresistible Headline",
+        text: "A creature that starts its turn within 60 feet of the Clickbaiter and can read its sign must make a DC 13 Wisdom saving throw. On a failure, it must use its movement to approach the sign and 'find out more'. The headlines read things like 'TEN TREASURES WIZARDS DON'T WANT YOU TO FIND!', 'THIS ONE WEIRD TRICK KILLS DRAGONS!' and 'YOU WON'T BELIEVE WHAT'S BEHIND THIS SIGN!'. A creature that can't read, or doesn't share the sign's language, is immune."
+      },
+      {
+        name: "Adhesive",
+        text: "The Clickbaiter adheres to anything that touches it. A Huge or smaller creature that touches it is grappled (escape DC 13), and ability checks made to escape have disadvantage."
+      }
+    ],
+    actions: [
+      {
+        name: "Pseudopod",
+        text: "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) bludgeoning damage. If the Clickbaiter is in object form, the target is subjected to its Adhesive trait."
+      },
+      {
+        name: "Bite",
+        text: "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) piercing damage plus 4 (1d8) acid damage. This is item #7, and it will shock you."
+      },
+      {
+        name: "Pop-Up (Recharge 5–6)",
+        text: "The Clickbaiter sprouts 1d4 small pop-up signs in unoccupied spaces within 30 feet. Each sign blocks line of sight, and each forces a fresh Irresistible Headline save on anyone who can see it. A sign is a Tiny object with AC 10 and 1 hit point. Closing one is satisfying."
+      }
+    ],
+    bonusActions: [],
+    reactions: [
+      {
+        name: "But Wait, There's More!",
+        text: "When a creature within 15 feet tries to move away from the Clickbaiter, it reveals another headline. The creature must succeed on a DC 13 Wisdom saving throw or move back 10 feet toward it instead."
+      }
+    ],
+    lore: {
+      summary: "A mimic disguised as a sign promising amazing secrets. Whatever the headline says, the real surprise is always the monster.",
+      origin: "Mimics have always pretended to be treasure chests. Somewhere along the trade roads, one learned that a chest is less tempting than a promise. It started disguising itself as notice boards with irresistible headlines. The trick spread from mimic to mimic like a rumor, and now there's a Clickbaiter on every major crossroads.",
+      habitat: "Crossroads, tavern notice boards, dungeon entrances and the walls of adventurers' guilds, anywhere people come looking for a lead.",
+      behavior: "It is patient, opportunistic and shameless. It changes its headline to suit its audience: treasure for adventurers, gossip for townsfolk, 'one weird trick' for wizards. It hoards the coins and trinkets of the curious in a pile beneath its post.",
+      hooks: [
+        "The adventurers' guild noticeboard has started posting jobs that pay suspiciously well. Three parties have taken them. None have come back.",
+        "A sign at the crossroads promises 'THE SECRET THE KING DOESN'T WANT YOU TO KNOW!' The king would like to know what's behind it too.",
+        "A merchant is selling 'Clickbaiter-proof' blindfolds. They work, mostly. He also owns the Clickbaiters.",
+        "A bard who can't read walked straight past one. Now the guild wants to hire illiterate adventurers, and the bard is suddenly in demand."
+      ]
+    },
+    table: {
+      interact: [
+        "It can't really converse. It only speaks in headlines, but you can make it change its headline by shouting a better one at it (DC 13 Performance).",
+        "Anyone who can't read, or doesn't share the sign's language, is completely immune.",
+        "Toss coins near it. It will reach for them, revealing itself."
+      ],
+      tactics: [
+        "It waits as a sign until a reader comes close, then grabs them with its Adhesive.",
+        "It uses But Wait, There's More! to pull back anyone who tries to leave.",
+        "It sprouts Pop-Ups when it's surrounded, to break line of sight."
+      ],
+      defeat: [
+        "Don't read it. A blindfold, a hood or an illiterate party member gets past its main trick.",
+        "Close its Pop-Ups. Each one is a Tiny object with 1 hit point.",
+        "It's a CR 3 mimic. Ordinary weapons work, and it has no resistances."
+      ],
+      retreat: [
+        "Below a quarter of its hit points, it turns into an ordinary chest with no headline and plays dead.",
+        "If nobody's reading, it slinks away to a busier crossroads."
+      ],
+      clues: [
+        {
+          name: "Rumor",
+          text: "Travelers who stopped to read the new sign at the crossroads never arrived where they were going."
+        },
+        {
+          name: "Sign",
+          text: "A brand-new signpost on an old road, with sticky residue on the ground in front of it and a pile of travelers' belongings beneath it."
+        },
+        {
+          name: "Social",
+          text: "A farmer who can't read shrugs. 'Walked past it every day. Never bothered me.'"
+        },
+        {
+          name: "Lore DC 12",
+          text: "Nature: mimics shape themselves after whatever lures their prey. Lately, that's been words."
+        },
+        {
+          name: "In the fight",
+          text: "When someone looks away, its headline changes to 'WAIT! COME BACK! YOU'LL REGRET IT!' The text is the trap."
+        }
+      ]
+    },
+    tags: [
+      "mimic",
+      "shapechanger",
+      "ai",
+      "clickbait",
+      "comedic"
+    ]
   }
 ];

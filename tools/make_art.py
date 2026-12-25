@@ -2205,6 +2205,696 @@ def the_timeshare_ship():
     p.save("the-timeshare-ship.svg")
 
 
+
+# --- shared AI-construct bits ------------------------------------------------------
+from xml.sax.saxutils import escape as _xesc
+BRASS, TIN = "#c9a24a", "#b8c0c6"
+
+
+def T(p, x, y, txt, size=12, color=INK, font="Georgia, serif", italic=False, bold=False, anchor="middle", rot=0):
+    """Text in the top layer."""
+    st = ' font-style="italic"' if italic else ""
+    wt = ' font-weight="bold"' if bold else ""
+    tr = f' transform="rotate({rot} {x} {y})"' if rot else ""
+    p.top(f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-family="{font}" font-size="{size}" fill="{color}"{st}{wt}{tr}>{_xesc(txt)}</text>')
+
+
+HAND = "IM Fell English, Georgia, serif"
+
+
+def rivets(p, pts, r=2.2):
+    p.top("".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#8a6a2a" stroke="{INK}" stroke-width=".5"/>' for (x, y) in pts))
+
+
+def cobweb(p, cx, cy, sx, sy, r=60):
+    """Corner cobweb radiating from (cx, cy) into the quadrant given by signs sx, sy."""
+    import math as _m
+    d = []
+    for k in range(5):
+        a = _m.radians(k * 22.5)
+        d.append(f"M{cx},{cy} L{cx + sx * r * _m.cos(a):.0f},{cy + sy * r * _m.sin(a):.0f}")
+    for rr in (18, 34, 50):
+        pts = [(cx + sx * rr * _m.cos(_m.radians(k * 22.5)), cy + sy * rr * _m.sin(_m.radians(k * 22.5))) for k in range(5)]
+        d.append("M" + " Q".join(f"{(pts[i][0] + pts[i + 1][0]) / 2 + sx * 0:.0f},{(pts[i][1] + pts[i + 1][1]) / 2:.0f} {pts[i + 1][0]:.0f},{pts[i + 1][1]:.0f}" if i else f"{pts[0][0]:.0f},{pts[0][1]:.0f}" for i in range(len(pts) - 1)))
+    bg_lines(p, " ".join(d), 0.45, 0.8)
+
+
+# =============================================================================
+# 21. The Outdated Oracle — automaton + 300-year-old almanac
+# =============================================================================
+def the_outdated_oracle():
+    p = Plate(22)
+    p.wash("M0,0 L400,0 L400,320 L0,320 Z", "#8f8676", 0.5)
+    bricks = []
+    for row, y in enumerate(range(28, 320, 30)):
+        bricks.append(f"M0,{y} L400,{y}")
+        for x in range(0 if row % 2 else 32, 400, 64):
+            bricks.append(f"M{x},{y - 30} L{x},{y}")
+    bg_lines(p, " ".join(bricks), 0.16)
+    p.wash("M0,320 L400,320 L400,400 L0,400 Z", "#6a5e50", 0.6)
+    bg_lines(p, "M0,320 L400,320", 0.5)
+    cobweb(p, 0, 0, 1, 1, 80)
+    cobweb(p, 400, 320, -1, -1, 60)
+    # the calendar on the wall
+    cal = "M306,40 L372,40 L372,118 L306,118 Z"
+    p.wash(cal, "#efe3c0", 0.97)
+    p.wash("M306,40 L372,40 L372,58 L306,58 Z", "#8a1f2a", 0.9)
+    p.ink(cal + " M306,58 L372,58", "i t")
+    T(p, 339, 53, "YEAR", 9, "#fffbe8", bold=True)
+    T(p, 339, 96, "412", 30, INK, bold=True)
+    T(p, 339, 112, "(probably)", 7, INK, font=HAND, italic=True)
+    p.ink("M314,40 l0,-6 M364,40 l0,-6", "i t")
+
+    # the 'hallucination': a modern adventurer it can't see, drawn in dotted outline
+    p.top('<g opacity=".55" fill="none" stroke="#2b1d14" stroke-width="1.4" stroke-dasharray="3 3">'
+          '<circle cx="338" cy="212" r="13"/><path d="M322,232 L354,232 L358,292 L318,292 Z M326,292 L324,340 M350,292 L352,340 M354,240 L376,214"/></g>')
+    T(p, 338, 190, "?", 18, INK, font=HAND, bold=True)
+
+    # legs and feet
+    for leg, foot in (("M138,296 L136,360 L164,360 L166,296 Z", "M124,358 L168,358 L170,376 L120,376 Z"),
+                      ("M196,296 L198,360 L226,360 L224,296 Z", "M194,358 L238,358 L242,376 L192,376 Z")):
+        p.wash(leg, BRASS, 0.9)
+        p.hatch(leg, angle=90, gap=5, bbox=(118, 294, 244, 378))
+        p.ink(leg)
+        p.wash(foot, "#8a6a2a", 0.95)
+        p.ink(foot)
+    # torso
+    tor = "M116,170 L246,170 L238,300 L124,300 Z"
+    p.wash(tor, BRASS, 0.93)
+    p.hatch(tor, angle=60, gap=6, bbox=(114, 168, 248, 302))
+    p.ink(tor)
+    rivets(p, [(126, 180), (236, 180), (130, 290), (232, 290)])
+    dial = p.circle(181, 214, 22)
+    p.wash(dial, "#efe3c0", 0.97)
+    p.ink(dial)
+    p.ink("M181,214 L181,198 M181,214 L192,220", "i", 'stroke-width="2"')
+    p.ink(" ".join(f"M{181 + 18 * math.cos(math.radians(a)):.1f},{214 + 18 * math.sin(math.radians(a)):.1f} L{181 + 21 * math.cos(math.radians(a)):.1f},{214 + 21 * math.sin(math.radians(a)):.1f}" for a in range(0, 360, 30)), "i t")
+    drawer = "M150,252 L212,252 L212,276 L150,276 Z"
+    p.wash(drawer, "#8a6a2a", 0.9)
+    p.ink(drawer, "i t")
+    T(p, 181, 268, "ALMANAC", 8.5, "#fffbe8", bold=True)
+    # arms: one raised in proclamation, one holding the open almanac
+    d, _ = p.tube([(240, 182), (282, 150), (296, 102)], 26, 18)
+    p.wash(d, BRASS, 0.92)
+    p.ink(d)
+    p.ink("M296,96 L298,76 M290,96 L286,86 M302,96 L306,88", "i", 'stroke-width="5" stroke="#8a6a2a"')
+    p.ink("M296,96 L298,76 M290,96 L286,86 M302,96 L306,88", "i t")
+    d, _ = p.tube([(122, 182), (88, 214), (96, 250)], 26, 18)
+    p.wash(d, BRASS, 0.92)
+    p.ink(d)
+    book = "M50,236 L96,228 L142,236 L142,268 L96,262 L50,268 Z"
+    p.wash(book, "#efe3c0", 0.97)
+    p.ink(book + " M96,228 L96,262", "i t")
+    p.ink(" ".join(f"M{56},{242 + k * 6} L{90},{238 + k * 6} M{102},{238 + k * 6} L{136},{242 + k * 6}" for k in range(4)), "i t", 'opacity=".5"')
+    p.ink("M50,236 C40,240 36,256 50,268", "i t", 'opacity=".6"')  # cobweb on the book
+    # head: dome with a monocle-eye and a speaking horn
+    neck = "M168,152 L194,152 L194,172 L168,172 Z"
+    p.wash(neck, "#8a6a2a", 0.95)
+    p.ink(neck, "i t")
+    head = "M142,152 C142,104 220,104 220,152 Z"
+    p.wash(head, BRASS, 0.95)
+    p.hatch(head, angle=45, gap=6, bbox=(140, 100, 222, 154))
+    p.ink(head)
+    p.wash(p.circle(181, 132, 13), "#f6d77a", 0.95)
+    p.ink(p.circle(181, 132, 13), "i")
+    p.top(f'<circle cx="181" cy="132" r="5" fill="{INK}"/><circle cx="183" cy="130" r="1.6" fill="#ffffff"/>')
+    horn = "M206,112 L232,84 C240,76 252,84 246,92 L214,120 Z"
+    p.wash(horn, "#8a6a2a", 0.95)
+    p.ink(horn)
+    p.ink("M246,90 l10,-10 M250,98 l14,-4 M240,82 l4,-14", "i t")
+    p.ink("M146,152 C140,140 132,140 128,152 M216,104 C226,96 236,98 240,92", "i t", 'opacity=".5"')  # cobwebs
+    T(p, 106, 50, "Long live King Aldric", 20, INK, font=HAND, italic=True, rot=-4)
+    T(p, 106, 74, "the Third!", 20, INK, font=HAND, italic=True, rot=-4)
+    p.save("the-outdated-oracle.svg")
+
+
+# =============================================================================
+# 22. The Hallucinatron — golem + tavern tall tales
+# =============================================================================
+def the_hallucinatron():
+    p = Plate(23)
+    rng = p.rng
+    p.wash("M0,0 L400,0 L400,320 L0,320 Z", "#8a6a48", 0.45)
+    bg_lines(p, " ".join(f"M{x},0 L{x},320" for x in range(0, 400, 40)), 0.2)
+    p.wash("M0,320 L400,320 L400,400 L0,400 Z", "#5a4030", 0.6)
+    bg_lines(p, "M0,320 L400,320 M0,356 L400,356", 0.4)
+    # barrel and mug at left
+    barrel = "M24,270 C20,300 20,340 24,370 L84,370 C88,340 88,300 84,270 Z"
+    p.wash(barrel, "wood", 0.9)
+    p.ink(barrel + " M22,300 L86,300 M22,340 L86,340", "i t")
+    mug = "M40,246 L66,246 L64,270 L42,270 Z"
+    p.wash(mug, "#b08a50", 0.95)
+    p.wash("M38,246 C38,236 68,236 68,246 Z", "#ffffff", 0.95)
+    p.ink(mug + " M66,250 C76,250 76,264 65,264", "i t")
+
+    # tin golem storyteller, arms flung wide
+    for leg, foot in (("M168,300 L164,366 L186,366 L188,300 Z", "M156,364 L190,364 L190,378 L150,378 Z"),
+                      ("M212,300 L214,366 L236,366 L232,300 Z", "M210,364 L244,364 L250,378 L210,378 Z")):
+        p.wash(leg, TIN, 0.92)
+        p.ink(leg)
+        p.wash(foot, "#7a8288", 0.95)
+        p.ink(foot)
+    tor = "M156,186 L244,186 L238,304 L162,304 Z"
+    p.wash(tor, TIN, 0.94)
+    p.hatch(tor, angle=60, gap=6, bbox=(154, 184, 246, 306))
+    p.ink(tor)
+    grill = "M178,214 L222,214 L222,252 L178,252 Z"
+    p.wash(grill, "#5a6268", 0.9)
+    p.ink(grill + " " + " ".join(f"M{182 + k * 7},216 L{182 + k * 7},250" for k in range(6)), "i t")
+    rivets(p, [(164, 194), (236, 194), (168, 296), (232, 296)])
+    for pts in ([(160, 198), (118, 176), (84, 142)], [(240, 198), (282, 178), (318, 148)]):
+        d, _ = p.tube(pts, 20, 15)
+        p.wash(d, TIN, 0.92)
+        p.ink(d)
+        hx, hy = pts[-1]
+        p.wash(p.circle(hx, hy, 9), "#7a8288", 0.95)
+        p.ink(p.circle(hx, hy, 9), "i t")
+    head = "M164,118 L236,118 L234,180 L166,180 Z"
+    p.wash(head, TIN, 0.95)
+    p.ink(head)
+    p.top(f'<circle cx="185" cy="144" r="10" fill="#fff6c4" stroke="{INK}" stroke-width="1.2"/><circle cx="185" cy="144" r="4" fill="{INK}"/>'
+          f'<circle cx="215" cy="144" r="10" fill="#fff6c4" stroke="{INK}" stroke-width="1.2"/><circle cx="215" cy="144" r="4" fill="{INK}"/>'
+          f'<path d="M180,162 L220,162 L216,174 L184,174 Z" fill="#3a3a3a" stroke="{INK}" stroke-width="1"/>'
+          f'<path d="M186,162 l0,12 M193,162 l0,12 M200,162 l0,12 M207,162 l0,12 M214,162 l0,12" stroke="#b8c0c6" stroke-width="1"/>')
+    # bard's cap with a feather
+    cap = "M156,122 C160,96 228,92 244,118 C220,112 180,112 156,122 Z"
+    p.wash(cap, "#4f7a3a", 0.95)
+    p.ink(cap)
+    feather = "M226,104 C250,70 286,60 300,52 C290,74 262,96 232,112 Z"
+    p.wash(feather, "#c8453a", 0.92)
+    p.ink(feather + " M232,110 C256,86 278,70 298,54", "i t")
+
+    # its 'facts', floating around it
+    bub = "M30,22 L250,22 C262,22 262,70 250,70 L120,70 L100,92 L104,70 L30,70 C18,70 18,22 30,22 Z"
+    p.wash(bub, "#fffbe8", 0.97)
+    p.ink(bub, "i t")
+    T(p, 140, 44, "Trolls are allergic", 15, INK, font=HAND, italic=True)
+    T(p, 140, 62, "to Tuesdays.", 15, INK, font=HAND, italic=True)
+    T(p, 330, 92, "(Source: trust me)", 10, "#fffbe8", font=HAND, italic=True, rot=-6)
+    # cheese sword
+    p.top(f'<g transform="rotate(-30 340 200)"><path d="M318,194 L370,194 L376,200 L370,206 L318,206 Z" fill="#f2d56a" stroke="{INK}" stroke-width="1.2"/>'
+          f'<circle cx="334" cy="199" r="2" fill="#d4ad48"/><circle cx="350" cy="202" r="2.4" fill="#d4ad48"/><circle cx="362" cy="198" r="1.6" fill="#d4ad48"/>'
+          f'<path d="M314,188 L318,188 L318,212 L314,212 Z M300,198 L314,198 L314,202 L300,202 Z" fill="#8a6a2a" stroke="{INK}" stroke-width="1"/></g>')
+    # a fish with wings
+    p.top(f'<g transform="translate(300 264)"><path d="M0,0 C10,-12 34,-12 44,0 C34,12 10,12 0,0 Z M44,0 L56,-10 L56,10 Z" fill="#9fc7d8" stroke="{INK}" stroke-width="1.2"/>'
+          f'<path d="M16,-6 C14,-26 30,-30 34,-20 C30,-14 24,-10 22,-6 Z" fill="#ffffff" stroke="{INK}" stroke-width="1"/><circle cx="10" cy="-2" r="1.8" fill="{INK}"/></g>')
+    # the moon is an owl
+    p.top(f'<g transform="translate(110 222)"><circle r="20" fill="#f4ecd0" stroke="{INK}" stroke-width="1.2"/>'
+          f'<circle cx="-7" cy="-3" r="5" fill="#fffbe8" stroke="{INK}" stroke-width="1"/><circle cx="7" cy="-3" r="5" fill="#fffbe8" stroke="{INK}" stroke-width="1"/>'
+          f'<circle cx="-7" cy="-3" r="2" fill="{INK}"/><circle cx="7" cy="-3" r="2" fill="{INK}"/><path d="M-3,4 L0,9 L3,4 Z" fill="#d4a23a"/>'
+          f'<path d="M-14,-16 L-10,-24 L-6,-17 M14,-16 L10,-24 L6,-17" fill="none" stroke="{INK}" stroke-width="1"/></g>')
+    for (x, y) in [(96, 190), (128, 196), (284, 232), (330, 236), (350, 170)]:
+        p.top(f'<path d="M{x},{y} l3,-6 l3,6 l6,3 l-6,3 l-3,6 l-3,-6 l-6,-3 Z" fill="#fff6c4" opacity=".9"/>')
+    p.save("the-hallucinatron.svg")
+
+
+# =============================================================================
+# 23. The Rumor Mill — windmill construct + town crier
+# =============================================================================
+def the_rumor_mill():
+    p = Plate(24)
+    rng = p.rng
+    p.wash("M0,0 L400,0 L400,300 L0,300 Z", "#a9c6d0", 0.45)
+    bg_lines(p, "M300,40 c20,-6 40,6 60,0 M20,110 c24,-8 48,8 72,0 M250,250 c20,-6 40,6 60,0", 0.4)
+    hill = "M0,330 C100,290 260,270 400,300 L400,400 L0,400 Z"
+    p.wash(hill, "moss", 0.65)
+    p.ink("M0,330 C100,290 260,270 400,300", "i t")
+    # the village below, at the left
+    for (x, y, w, h, c) in [(12, 330, 40, 34, "#d9b88a"), (56, 322, 36, 30, "#c8a070"), (20, 362, 46, 30, "#e0c49a"), (70, 356, 40, 32, "#d9b88a")]:
+        house = f"M{x},{y} L{x + w},{y} L{x + w},{y + h} L{x},{y + h} Z"
+        roof = f"M{x - 4},{y} L{x + w / 2},{y - 18} L{x + w + 4},{y} Z"
+        p.wash(house, c, 0.95)
+        p.wash(roof, "ox", 0.9)
+        p.ink(house + " " + roof, "i t")
+        p.ink(f"M{x + w / 2 - 4},{y + h} L{x + w / 2 - 4},{y + h - 12} L{x + w / 2 + 4},{y + h - 12} L{x + w / 2 + 4},{y + h}", "i t")
+    # the mill tower with a face
+    tower = "M196,370 L214,150 L274,150 L292,370 Z"
+    p.wash(tower, "wood", 0.92)
+    p.hatch(tower, angle=88, gap=6, bbox=(194, 148, 294, 372))
+    p.ink(tower)
+    capd = "M204,154 C210,108 278,108 284,154 Z"
+    p.wash(capd, "#5a3a24", 0.95)
+    p.ink(capd)
+    p.top(f'<ellipse cx="228" cy="252" rx="9" ry="12" fill="#fff6c4" stroke="{INK}" stroke-width="1.4"/><circle cx="230" cy="254" r="4" fill="{INK}"/>'
+          f'<ellipse cx="262" cy="252" rx="9" ry="12" fill="#fff6c4" stroke="{INK}" stroke-width="1.4"/><circle cx="260" cy="254" r="4" fill="{INK}"/>'
+          f'<path d="M218,236 L238,242 M272,236 L252,242" stroke="{INK}" stroke-width="2.4"/>'
+          f'<path d="M226,306 C226,278 266,278 266,306 L266,344 L226,344 Z" fill="#2a1a14" stroke="{INK}" stroke-width="1.4"/>')
+    # brass megaphone shouting at the village
+    horn = "M218,300 L140,256 C128,250 120,286 132,288 L214,320 Z"
+    p.wash(horn, BRASS, 0.95)
+    p.ink(horn)
+    p.ink("M132,264 C126,270 126,280 132,286", "i t")
+    p.ink("M116,250 l-14,-10 M112,272 l-18,0 M116,294 l-14,10", "i t")
+    # newspaper sails
+    hub = (244, 128)
+    for k, (ang, head) in enumerate([(-45, "EXTRA!"), (45, "SCANDAL"), (135, "SHOCKING"), (225, "GOSSIP")]):
+        p.top(f'<g transform="rotate({ang} {hub[0]} {hub[1]})">'
+              f'<path d="M{hub[0]},{hub[1] - 4} L{hub[0] + 130},{hub[1] - 4} L{hub[0] + 130},{hub[1] + 4} L{hub[0]},{hub[1] + 4} Z" fill="#5a3a24" stroke="{INK}" stroke-width="1"/>'
+              f'<path d="M{hub[0] + 30},{hub[1] - 26} L{hub[0] + 128},{hub[1] - 22} L{hub[0] + 126},{hub[1] + 24} L{hub[0] + 32},{hub[1] + 26} Z" fill="#f6f1e6" stroke="{INK}" stroke-width="1.3"/>'
+              f'<text x="{hub[0] + 79}" y="{hub[1] - 8 if not 90 < ang < 270 else hub[1] + 18}" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="13" fill="#8a1f2a"'
+              + (f' transform="rotate(180 {hub[0] + 79} {hub[1] + 13})"' if 90 < ang < 270 else "") + f'>{head}</text>'
+              + "".join(f'<path d="M{hub[0] + 38},{hub[1] + 2 + j * 6} L{hub[0] + 120},{hub[1] + 2 + j * 6}" stroke="{INK}" stroke-width=".8" opacity=".5"/>' for j in range(4))
+              + '</g>')
+    p.top(f'<circle cx="{hub[0]}" cy="{hub[1]}" r="9" fill="#8a6a2a" stroke="{INK}" stroke-width="1.4"/>')
+    # pamphlets fluttering over the village
+    for (x, y, r, t) in [(60, 200, -14, "EXTRA!"), (120, 150, 10, "!!"), (36, 270, 8, "LIES?"), (150, 300, -10, "EXTRA!")]:
+        p.top(f'<g transform="rotate({r} {x} {y})"><rect x="{x - 20}" y="{y - 12}" width="40" height="26" fill="#f6f1e6" stroke="{INK}" stroke-width="1"/>'
+              f'<text x="{x}" y="{y + 2}" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8" fill="#8a1f2a">{t}</text>'
+              f'<path d="M{x - 14},{y + 7} L{x + 14},{y + 7}" stroke="{INK}" stroke-width=".7" opacity=".5"/></g>')
+    p.save("the-rumor-mill.svg")
+
+
+
+def kitten(x, y, s=1.0, color="#e08a3a", rot=0):
+    """A small cat face (top-layer SVG group)."""
+    return (f'<g transform="translate({x} {y}) rotate({rot}) scale({s})">'
+            f'<path d="M-12,-4 L-12,-18 L-4,-10 L4,-10 L12,-18 L12,-4 C12,8 -12,8 -12,-4 Z" fill="{color}" stroke="{INK}" stroke-width="1.2"/>'
+            f'<circle cx="-5" cy="-3" r="1.8" fill="{INK}"/><circle cx="5" cy="-3" r="1.8" fill="{INK}"/>'
+            f'<path d="M-2,1 L0,3 L2,1 M-12,0 l-6,-2 M-12,3 l-6,1 M12,0 l6,-2 M12,3 l6,1" fill="none" stroke="{INK}" stroke-width=".8"/></g>')
+
+
+def bbox_label(p, x0, y0, x1, y1, label, color):
+    p.top(f'<path d="M{x0},{y0} L{x1},{y0} L{x1},{y1} L{x0},{y1} Z" fill="none" stroke="{color}" stroke-width="2" stroke-dasharray="6 3"/>'
+          f'<rect x="{x0}" y="{y0 - 14}" width="{len(label) * 6.6 + 8:.0f}" height="14" fill="{color}"/>'
+          f'<text x="{x0 + 4}" y="{y0 - 3}" font-family="Georgia, serif" font-weight="bold" font-size="10" fill="#ffffff">{_xesc(label)}</text>')
+
+
+# =============================================================================
+# 24. The Catcognizer — guardian golem + cat pictures
+# =============================================================================
+def the_catcognizer():
+    p = Plate(25)
+    steel = "#8a929a"
+    p.wash("M0,0 L400,0 L400,320 L0,320 Z", "#4a4e56", 0.55)
+    bg_lines(p, " ".join(f"M{x},0 L{x},320" for x in range(0, 400, 50)) + " M0,160 L400,160", 0.18)
+    # vault door at the back
+    p.wash(p.circle(320, 130, 70), "#6a7078", 0.9)
+    p.wash(p.circle(320, 130, 50), "#5a6068", 0.9)
+    bg_lines(p, p.circle(320, 130, 70) + " " + p.circle(320, 130, 50) + " " + " ".join(f"M{320 + 18 * math.cos(math.radians(a)):.0f},{130 + 18 * math.sin(math.radians(a)):.0f} L{320 + 44 * math.cos(math.radians(a)):.0f},{130 + 44 * math.sin(math.radians(a)):.0f}" for a in range(0, 360, 60)), 0.6, 1.4)
+    p.wash("M0,320 L400,320 L400,400 L0,400 Z", "#3a3e44", 0.6)
+    # gold pile with a sleeping cat on top
+    gold = "M290,400 C300,350 330,330 352,330 C376,330 396,350 400,370 L400,400 Z"
+    p.wash(gold, "ochre", 0.95)
+    p.ink(gold, "i t")
+    p.top("".join(f'<ellipse cx="{x}" cy="{y}" rx="6" ry="3" fill="#f2c94a" stroke="{INK}" stroke-width=".6"/>' for (x, y) in [(310, 380), (330, 362), (352, 352), (372, 366), (390, 384), (342, 386), (318, 396)]))
+    p.top(f'<path d="M332,332 C332,316 372,316 374,332 Z" fill="#7a7a7a" stroke="{INK}" stroke-width="1.2"/>' + kitten(366, 328, 0.8, "#7a7a7a", 10)
+          + f'<path d="M334,330 C322,330 320,320 328,318" fill="none" stroke="{INK}" stroke-width="2"/>'
+          + f'<text x="380" y="304" font-family="{HAND}" font-style="italic" font-size="11" fill="#fffbe8">z</text>')
+
+    # the golem: a boxy steel guardian with one big lens
+    for leg, foot in (("M78,300 L74,362 L104,362 L106,300 Z", "M62,360 L108,360 L110,378 L58,378 Z"),
+                      ("M146,300 L148,362 L178,362 L174,300 Z", "M144,360 L190,360 L196,378 L144,378 Z")):
+        p.wash(leg, steel, 0.92)
+        p.ink(leg)
+        p.wash(foot, "#5a6068", 0.95)
+        p.ink(foot)
+    tor = "M50,150 L206,150 L200,304 L56,304 Z"
+    p.wash(tor, steel, 0.94)
+    p.hatch(tor, angle=60, gap=6, bbox=(48, 148, 208, 306))
+    p.ink(tor)
+    rivets(p, [(60, 160), (196, 160), (64, 294), (192, 294)])
+    plate_ = "M84,236 L172,236 L172,270 L84,270 Z"
+    p.wash(plate_, "#e8e2c8", 0.95)
+    p.ink(plate_, "i t")
+    T(p, 128, 251, "TRAINING DATA:", 7.5, INK, bold=True)
+    T(p, 128, 264, "10,000 CATS", 9, "#8a1f2a", bold=True)
+    for pts in ([(56, 170), (30, 220), (40, 282)], [(200, 170), (224, 214), (214, 270)]):
+        d, _ = p.tube(pts, 26, 20)
+        p.wash(d, steel, 0.92)
+        p.ink(d)
+    head = "M74,70 L182,70 L182,150 L74,150 Z"
+    p.wash(head, steel, 0.95)
+    p.ink(head)
+    p.wash(p.circle(128, 110, 28), "#2a2e34", 0.95)
+    p.ink(p.circle(128, 110, 28))
+    p.top(f'<circle cx="128" cy="110" r="16" fill="#c8453a" stroke="{INK}" stroke-width="1"/><circle cx="128" cy="110" r="7" fill="#ffb0a0"/><circle cx="122" cy="104" r="3" fill="#ffffff" opacity=".8"/>')
+    p.ink("M92,70 L92,56 M164,70 L164,56", "i t")
+    p.top('<circle cx="92" cy="54" r="4" fill="#c8453a"/><circle cx="164" cy="54" r="4" fill="#4a9a5a"/>')
+    # the scanning beam
+    p.top('<path d="M150,118 L296,250 L232,350 Z" fill="#c8453a" opacity=".16"/>')
+
+    # the rogue passing as a cat
+    cloak = "M236,300 C230,270 250,250 270,250 C292,250 304,272 300,300 L304,350 L232,350 Z"
+    p.wash(cloak, "#3f4a3a", 0.95)
+    p.ink(cloak)
+    p.wash(p.circle(268, 262, 18), "#e3bf98", 0.97)
+    p.ink(p.circle(268, 262, 18))
+    p.top(f'<path d="M252,252 L254,232 L264,246 Z M272,246 L284,232 L286,252 Z" fill="#2b2b2b" stroke="{INK}" stroke-width="1"/>'
+          f'<path d="M258,268 l-14,-2 M258,272 l-14,2 M278,268 l14,-2 M278,272 l14,2" stroke="{INK}" stroke-width="1"/>'
+          f'<circle cx="262" cy="260" r="2" fill="{INK}"/><circle cx="274" cy="260" r="2" fill="{INK}"/>'
+          f'<path d="M264,270 q4,4 8,0" fill="none" stroke="{INK}" stroke-width="1"/>'
+          f'<ellipse cx="248" cy="350" rx="10" ry="6" fill="#e3bf98" stroke="{INK}" stroke-width="1"/><ellipse cx="290" cy="350" rx="10" ry="6" fill="#e3bf98" stroke="{INK}" stroke-width="1"/>')
+    T(p, 318, 276, "meow.", 13, "#fffbe8", font=HAND, italic=True)
+    bbox_label(p, 226, 226, 312, 362, "CAT 61%", "#4a9a5a")
+    bbox_label(p, 326, 312, 384, 340, "CAT 99%", "#4a9a5a")
+    p.save("the-catcognizer.svg")
+
+
+# =============================================================================
+# 25. The Deepfake — doppelganger + portrait golem
+# =============================================================================
+def the_deepfake():
+    p = Plate(26)
+    gown = "#5a3a6a"
+    p.wash("M0,0 L400,0 L400,330 L0,330 Z", "#3f5a4a", 0.5)
+    bg_lines(p, " ".join(f"M{x},0 L{x},330" for x in range(0, 400, 28)), 0.12)
+    p.wash("M0,330 L400,330 L400,400 L0,400 Z", "#6a4a34", 0.6)
+    bg_lines(p, "M0,330 L400,330", 0.5)
+    # the portrait she learned from
+    frame = "M24,40 L176,40 L176,232 L24,232 Z"
+    p.wash(frame, "ochre", 0.95)
+    p.wash("M36,52 L164,52 L164,220 L36,220 Z", "#2f3a4a", 0.95)
+    p.wash("M54,220 C54,170 146,170 146,220 Z", gown, 0.95)
+    p.wash(p.circle(100, 130, 28), "#efd6b8", 0.97)
+    p.wash("M76,104 L84,84 L92,98 L100,80 L108,98 L116,84 L124,104 Z", "#e6c25a", 0.97)
+    p.ink(frame + " M36,52 L164,52 L164,220 L36,220 Z", "i t")
+    p.ink(p.circle(100, 130, 28) + " M76,104 L84,84 L92,98 L100,80 L108,98 L116,84 L124,104", "i t")
+    p.ink("M90,128 a2,2 0 1,0 .1,0 M110,128 a2,2 0 1,0 .1,0 M92,142 q8,5 16,0", "i t")
+    p.ink("M26,236 L174,236", "i t")
+    T(p, 100, 250, "Her Majesty, Queen Ysolde", 9, "#fffbe8", font=HAND, italic=True)
+
+    # the Deepfake, wearing the queen
+    body = "M214,190 C206,250 196,310 186,380 L344,380 C334,310 324,250 316,190 Z"
+    p.wash(body, gown, 0.95)
+    p.hatch(body, angle=75, gap=6, bbox=(184, 188, 346, 382))
+    p.ink(body)
+    p.wash("M232,186 L298,186 L292,220 L238,220 Z", "#efe6d0", 0.95)
+    p.ink("M232,186 L298,186 L292,220 L238,220 Z", "i t")
+    # wet paint dripping from the hem
+    p.top('<path d="M206,378 C204,390 210,394 208,400 M262,380 C264,388 258,394 262,400 M316,378 C318,388 314,392 316,398" fill="none" stroke="#5a3a6a" stroke-width="3" stroke-linecap="round"/>')
+    # raised waving hand: count the fingers
+    d, _ = p.tube([(306, 206), (338, 180), (348, 140)], 20, 16)
+    p.wash(d, gown, 0.95)
+    p.ink(d)
+    palm = "M334,136 C332,120 364,118 364,136 L362,150 L336,150 Z"
+    p.wash(palm, "#efd6b8", 0.97)
+    p.ink(palm)
+    for k, (dx, h) in enumerate([(-14, 18), (-8, 26), (-2, 30), (4, 28), (10, 24), (16, 16)]):
+        fx = 349 + dx
+        p.wash(f"M{fx - 2.6},{136} L{fx - 2.6},{136 - h} C{fx - 2.6},{136 - h - 4} {fx + 2.6},{136 - h - 4} {fx + 2.6},{136 - h} L{fx + 2.6},{136} Z", "#efd6b8", 0.97)
+        p.ink(f"M{fx - 2.6},{136} L{fx - 2.6},{136 - h} C{fx - 2.6},{136 - h - 4} {fx + 2.6},{136 - h - 4} {fx + 2.6},{136 - h} L{fx + 2.6},{136}", "i t")
+    T(p, 340, 90, "1, 2, 3, 4, 5... 6?", 11, "#fffbe8", font=HAND, italic=True, rot=-8)
+    # head, with a too-wide smile and glitch slices
+    head = p.circle(265, 152, 30)
+    p.wash(head, "#efd6b8", 0.97)
+    p.ink(head)
+    p.wash("M235,124 L245,98 L255,116 L265,94 L275,116 L285,98 L295,124 Z", "#e6c25a", 0.97)
+    p.ink("M235,124 L245,98 L255,116 L265,94 L275,116 L285,98 L295,124 Z", "i t")
+    p.top(f'<circle cx="254" cy="148" r="3.4" fill="{INK}"/><circle cx="276" cy="148" r="3.4" fill="{INK}"/>'
+          f'<circle cx="255" cy="147" r="1" fill="#ffffff"/><circle cx="277" cy="147" r="1" fill="#ffffff"/>'
+          f'<path d="M244,162 C252,174 278,174 286,162 C278,168 252,168 244,162 Z" fill="#ffffff" stroke="{INK}" stroke-width="1.1"/>'
+          + "".join(f'<path d="M{x},163.5 l0,5" stroke="{INK}" stroke-width=".5"/>' for x in range(248, 284, 3))
+          + '<rect x="232" y="140" width="64" height="5" fill="#ff4fa0" opacity=".35" transform="translate(5 0)"/>'
+          + '<rect x="232" y="166" width="64" height="4" fill="#4fd0ff" opacity=".4" transform="translate(-6 0)"/>'
+          + '<rect x="240" y="128" width="50" height="3" fill="#4fd0ff" opacity=".35"/>')
+    # palette and brush on the floor
+    pal = "M60,360 C60,340 120,336 132,352 C140,366 120,378 96,378 C72,378 60,372 60,360 Z"
+    p.wash(pal, "#c8a070", 0.95)
+    p.ink(pal)
+    p.top('<circle cx="80" cy="356" r="5" fill="#5a3a6a"/><circle cx="98" cy="350" r="5" fill="#efd6b8"/><circle cx="114" cy="356" r="5" fill="#e6c25a"/><circle cx="104" cy="368" r="4" fill="#4fd0ff"/>')
+    p.ink("M136,374 L176,340", "i", 'stroke-width="3" stroke="#8a6a48"')
+    p.save("the-deepfake.svg")
+
+
+# =============================================================================
+# 26. Autocorrectus — spellbook construct + autocorrect
+# =============================================================================
+def autocorrectus():
+    p = Plate(27)
+    rng = p.rng
+    p.wash("M0,0 L400,0 L400,330 L0,330 Z", "#6a4a34", 0.45)
+    for row, y in enumerate((20, 110, 200, 290)):
+        bg_lines(p, f"M0,{y + 80} L400,{y + 80}", 0.5, 2)
+        x = rng.uniform(0, 10)
+        while x < 400:
+            w = rng.uniform(10, 18)
+            h = rng.uniform(56, 76)
+            col = rng.choice(["#8a3b2e", "#3f5a4a", "#2f4f7a", "#b08a50", "#5a3a6a"])
+            p.wash(f"M{x:.0f},{y + 80 - h:.0f} L{x + w:.0f},{y + 80 - h:.0f} L{x + w:.0f},{y + 80} L{x:.0f},{y + 80} Z", col, 0.55)
+            x += w + 1.5
+    p.wash("M0,330 L400,330 L400,400 L0,400 Z", "#5a4030", 0.6)
+    p.wash("M0,0 L400,0 L400,400 L0,400 Z", "#efe6c8", 0.25)  # haze so the shelves stay in the background
+
+    # a fireball from off-panel that has turned into falling kittens
+    p.top('<path d="M0,40 C40,30 80,40 110,60" fill="none" stroke="#e0603a" stroke-width="8" stroke-linecap="round" opacity=".7"/>'
+          '<path d="M0,40 C40,30 80,40 110,60" fill="none" stroke="#f3d36a" stroke-width="3" stroke-linecap="round"/>')
+    p.top(f'<circle cx="118" cy="64" r="14" fill="#f3b03a" stroke="{INK}" stroke-width="1"/>')
+    for (x, y, sc, c, r) in [(160, 90, 0.9, "#e08a3a", -10), (210, 60, 0.8, "#7a7a7a", 12), (250, 104, 1.0, "#f2e6d0", -6), (300, 70, 0.85, "#3a3a3a", 18), (340, 120, 0.9, "#e08a3a", -14), (190, 136, 0.7, "#f2e6d0", 8)]:
+        p.top(kitten(x, y, sc, c, r) + f'<path d="M{x},{y - 22} l0,-10 M{x - 6},{y - 22} l-2,-8 M{x + 6},{y - 22} l2,-8" stroke="{INK}" stroke-width=".8" opacity=".5"/>')
+
+    # the book: open, floating, with brass quill-arms and googly eyes
+    p.top('<ellipse cx="200" cy="318" rx="70" ry="8" fill="#2b1d14" opacity=".2"/>')
+    cover = "M120,196 L200,206 L280,196 L284,272 L200,284 L116,272 Z"
+    p.wash(cover, "#8a1f2a", 0.95)
+    p.ink(cover)
+    pages = "M126,190 L200,202 L274,190 L276,262 L200,274 L124,262 Z"
+    p.wash(pages, "#fbf4e0", 0.98)
+    p.ink(pages + " M200,202 L200,274", "i")
+    p.ink(" ".join(f"M132,{222 + k * 9} L194,{230 + k * 9} M206,{230 + k * 9} L268,{222 + k * 9}" for k in range(4)), "i t", 'opacity=".35"')
+    T(p, 162, 214, "Fireball", 12, INK, rot=6)
+    p.top('<path d="M136,212 L190,218" stroke="#8a1f2a" stroke-width="2"/>')
+    T(p, 238, 216, "Furball", 13, "#2f4f7a", font=HAND, italic=True, bold=True, rot=-6)
+    p.top('<path d="M210,222 q4,3 8,0 t8,0 t8,0 t8,0 t8,0" fill="none" stroke="#c8453a" stroke-width="1.2"/>')
+    p.top(f'<circle cx="178" cy="186" r="11" fill="#ffffff" stroke="{INK}" stroke-width="1.2"/><circle cx="181" cy="189" r="4.6" fill="{INK}"/>'
+          f'<circle cx="222" cy="186" r="11" fill="#ffffff" stroke="{INK}" stroke-width="1.2"/><circle cx="219" cy="183" r="4.6" fill="{INK}"/>')
+    for pts in ([(278, 230), (316, 212), (330, 176)], [(122, 236), (88, 222), (74, 192)]):
+        p.ink(" ".join(f"{'M' if i == 0 else 'L'}{x},{y}" for i, (x, y) in enumerate(pts)), "i", f'stroke="{BRASS}" stroke-width="6"')
+        p.ink(" ".join(f"{'M' if i == 0 else 'L'}{x},{y}" for i, (x, y) in enumerate(pts)), "i t")
+        rivets(p, [pts[1]], 3)
+    quill = "M330,176 C344,150 360,128 370,110 C364,134 352,158 336,180 Z"
+    p.wash(quill, "#f6f1e6", 0.97)
+    p.ink(quill + " M332,180 L326,192", "i t")
+    p.ink("M74,192 L66,176 M74,192 L82,178", "i", 'stroke-width="3" stroke="#8a6a2a"')
+    # the 'did you mean' popup
+    pop = "M248,140 L376,140 L376,168 L262,168 L254,178 L254,168 L248,168 Z"
+    p.wash(pop, "#ffffff", 0.97)
+    p.ink(pop, "i t")
+    T(p, 312, 158, "Did you mean: Furball?", 10, INK, font="Georgia, serif", italic=True)
+    # other corrections on the floor: a wombat and a parsnip
+    wom = "M40,370 C40,346 96,344 100,366 C102,380 44,384 40,370 Z"
+    p.wash(wom, "#8a6a48", 0.95)
+    p.ink(wom)
+    p.top(f'<circle cx="92" cy="358" r="1.8" fill="{INK}"/><path d="M84,348 l4,-6 l3,6 M94,348 l4,-6 l3,6" fill="#8a6a48" stroke="{INK}" stroke-width="1"/><ellipse cx="100" cy="364" rx="3" ry="2" fill="{INK}"/>')
+    T(p, 70, 396, "(Cure Wombats)", 9, INK, font=HAND, italic=True)
+    pars = "M300,372 C312,360 352,360 372,368 C352,376 312,382 300,372 Z"
+    p.wash(pars, "#f2e6c0", 0.97)
+    p.ink(pars + " M300,372 l-10,-8 M300,372 l-12,-2 M300,372 l-8,6", "i t")
+    T(p, 336, 396, "(Hold Parsnip)", 9, INK, font=HAND, italic=True)
+    p.save("autocorrectus.svg")
+
+
+
+# =============================================================================
+# 27. The Safety Sentinel — guardian golem + safety manuals
+# =============================================================================
+def the_safety_sentinel():
+    p = Plate(28)
+    pad = "#f2e6b0"
+    p.wash("M0,0 L400,0 L400,320 L0,320 Z", "#d0c8b4", 0.55)
+    p.wash("M0,320 L400,320 L400,400 L0,400 Z", "#9a9488", 0.6)
+    # hazard stripe along the wall
+    p.wash("M0,296 L400,296 L400,316 L0,316 Z", "#e8c040", 0.9)
+    p.wash(" ".join(f"M{x},316 L{x + 10},296 L{x + 20},296 L{x + 10},316 Z" for x in range(-10, 400, 20)), "#2b2b2b", 0.85)
+    # warning signs on the wall, away from the golem
+    for (x, y, t1, t2) in [(12, 196, "CAUTION", "WALLS"), (322, 96, "NO", "RUNNING")]:
+        p.wash(f"M{x},{y} L{x + 66},{y} L{x + 66},{y + 50} L{x},{y + 50} Z", "#f6f1e6", 0.97)
+        p.wash(f"M{x},{y} L{x + 66},{y} L{x + 66},{y + 14} L{x},{y + 14} Z", "#e8c040", 0.97)
+        bg_lines(p, f"M{x},{y} L{x + 66},{y} L{x + 66},{y + 50} L{x},{y + 50} Z", 0.8, 1.2)
+        T(p, x + 33, y + 11, "WARNING", 7.5, INK, bold=True)
+        T(p, x + 33, y + 30, t1, 10, INK, bold=True)
+        T(p, x + 33, y + 44, t2, 10, INK, bold=True)
+    # wet floor sign and cones
+    wf = "M30,380 L52,322 L74,380 Z"
+    p.wash(wf, "#e8c040", 0.97)
+    p.ink(wf)
+    T(p, 52, 360, "WET", 8, INK, bold=True)
+    T(p, 52, 370, "FLOOR", 6.5, INK, bold=True)
+    for x in (300, 340):
+        cone = f"M{x - 14},384 L{x},344 L{x + 14},384 Z"
+        p.wash(cone, "#e0603a", 0.97)
+        p.ink(cone + f" M{x - 9},370 L{x + 9},370", "i t", 'stroke-width="1.2"')
+        p.top(f'<path d="M{x - 9},370 L{x + 9},370 L{x + 7},364 L{x - 7},364 Z" fill="#ffffff"/>')
+    # lost & found bin with a confiscated sword
+    binp = "M330,262 L392,262 L386,330 L336,330 Z"
+    p.wash(binp, "#4a6a8a", 0.95)
+    p.ink(binp)
+    T(p, 361, 288, "LOST &", 8, "#fffbe8", bold=True)
+    T(p, 361, 299, "FOUND", 8, "#fffbe8", bold=True)
+    p.ink("M352,262 L372,212 M346,240 L364,250", "i", 'stroke-width="3" stroke="#9aa3ab"')
+    p.ink("M352,262 L372,212 M346,240 L364,250", "i t")
+
+    # the padded golem
+    for leg in ("M140,300 C128,300 126,372 146,374 L176,374 C188,372 186,300 176,300 Z",
+                "M214,300 C204,300 202,372 214,374 L246,374 C262,372 260,300 248,300 Z"):
+        p.wash(leg, pad, 0.95)
+        p.ink(leg)
+    body = "M120,150 C100,150 96,300 124,312 L266,312 C294,300 290,150 270,150 Z"
+    p.wash(body, pad, 0.96)
+    p.ink(body)
+    p.ink("M120,200 C160,210 230,210 280,200 M114,250 C160,260 230,260 286,250 M195,152 L195,310", "i t", 'opacity=".5"')
+    p.ink(" ".join(f"M{x},{y} l2,2" for x in range(130, 270, 20) for y in range(170, 300, 25)), "i t", 'opacity=".35"')
+    belt = "M108,276 L282,276 L284,296 L106,296 Z"
+    p.wash(belt, "#e8c040", 0.97)
+    p.wash(" ".join(f"M{x},296 L{x + 8},276 L{x + 16},276 L{x + 8},296 Z" for x in range(108, 280, 16)), "#2b2b2b", 0.85)
+    p.ink(belt, "i t")
+    # arms: holding up a stop sign, and the 'are you sure?' hand
+    for pts in ([(120, 170), (82, 150), (70, 108)], [(272, 176), (300, 204), (318, 230)]):
+        d, _ = p.tube(pts, 30, 26)
+        p.wash(d, pad, 0.95)
+        p.ink(d)
+    p.ink("M70,108 L70,64", "i", 'stroke-width="3"')
+    stop = " ".join([])
+    oct_ = "M58,24 L82,24 L96,38 L96,62 L82,76 L58,76 L44,62 L44,38 Z"
+    p.wash(oct_, "#c8453a", 0.97)
+    p.ink(oct_)
+    T(p, 70, 55, "STOP", 12, "#ffffff", bold=True)
+    p.wash(p.circle(70, 104, 13), pad, 0.97)
+    p.ink(p.circle(70, 104, 13), "i t")
+    p.wash(p.circle(320, 234, 13), pad, 0.97)
+    p.ink(p.circle(320, 234, 13), "i t")
+    # head: a round padded helmet with a visor and a beacon
+    head = "M150,146 C146,90 246,90 242,146 Z"
+    p.wash(head, pad, 0.97)
+    p.ink(head)
+    visor = "M162,112 C176,104 216,104 230,112 L228,136 C212,140 180,140 164,136 Z"
+    p.wash(visor, "#2f4f7a", 0.95)
+    p.ink(visor)
+    p.top(f'<ellipse cx="182" cy="122" rx="5" ry="7" fill="#9fd6ff"/><ellipse cx="210" cy="122" rx="5" ry="7" fill="#9fd6ff"/>'
+          f'<path d="M182,130 C190,136 202,136 210,130" fill="none" stroke="#9fd6ff" stroke-width="2"/>'
+          f'<circle cx="196" cy="84" r="22" fill="url(#firehalo)"/><path d="M188,92 L188,80 C188,72 204,72 204,80 L204,92 Z" fill="#f3b03a" stroke="{INK}" stroke-width="1.2"/>')
+    bub = "M222,10 L392,10 C400,10 400,56 392,56 L270,56 L252,74 L258,56 L222,56 C214,56 214,10 222,10 Z"
+    p.wash(bub, "#fffbe8", 0.97)
+    p.ink(bub, "i t")
+    T(p, 306, 30, "I can't open that door.", 12, INK, font=HAND, italic=True)
+    T(p, 306, 48, "Doors can be dangerous.", 12, INK, font=HAND, italic=True)
+    p.save("the-safety-sentinel.svg")
+
+
+# =============================================================================
+# 28. The Doomscroll — living scroll + endless headlines
+# =============================================================================
+def the_doomscroll():
+    p = Plate(29)
+    rng = p.rng
+    paper = "#f3ead2"
+    p.wash("M0,0 L400,0 L400,400 L0,400 Z", "#2e2a30", 0.6)
+    for y in (90, 190, 290):
+        bg_lines(p, f"M0,{y} L400,{y}", 0.5, 2)
+        x = rng.uniform(0, 8)
+        while x < 400:
+            w, h = rng.uniform(9, 16), rng.uniform(50, 70)
+            p.wash(f"M{x:.0f},{y - h:.0f} L{x + w:.0f},{y - h:.0f} L{x + w:.0f},{y} L{x:.0f},{y} Z", rng.choice(["#5a3a3a", "#3a4a5a", "#4a4a3a"]), 0.6)
+            x += w + 1.5
+    p.wash("M0,330 L400,330 L400,400 L0,400 Z", "#3a3030", 0.7)
+    p.top('<ellipse cx="250" cy="200" rx="150" ry="190" fill="url(#ghosthalo)" opacity=".55"/>')
+
+    # the endless scroll: hanging from a roller, pooling across the floor toward the reader
+    sc = "M200,46 L320,46 C318,120 326,200 318,290 C312,330 280,346 230,348 L80,352 L80,330 L226,326 C262,322 286,308 290,280 C298,200 292,120 296,64 L200,64 Z"
+    sheet = "M200,46 L320,46 L318,300 C316,330 290,344 250,346 L70,352 L72,330 L240,324 C272,320 290,306 292,280 L294,64 L200,64 Z"
+    main = "M206,50 L314,50 L312,300 L206,300 Z"
+    p.wash(main, paper, 0.97)
+    p.hatch(main, angle=0, gap=9, bbox=(206, 50, 314, 300))
+    p.ink(main)
+    tail = "M206,300 L312,300 C308,330 286,346 250,348 L60,352 L62,332 L236,326 C200,322 206,312 206,300 Z"
+    p.wash(tail, paper, 0.97)
+    p.ink(tail)
+    roller = "M192,36 L328,36 L328,52 L192,52 Z"
+    p.wash(roller, "#6a4a30", 0.97)
+    p.ink(roller)
+    p.wash(p.circle(190, 44, 9) + " " + p.circle(330, 44, 9), "ochre", 0.97)
+    p.ink(p.circle(190, 44, 9) + " " + p.circle(330, 44, 9), "i t")
+    heads = [("DOOM", 20, 84), ("WORSE", 17, 128), ("EVEN WORSE", 13, 168), ("ALSO, TAXES", 12, 206), ("WORST YET", 15, 244), ("MORE DOOM", 13, 282)]
+    for (t, sz, y) in heads:
+        T(p, 260, y, t, sz, "#8a1f2a", bold=True)
+        p.top(f'<path d="M218,{y + 8} L302,{y + 8}" stroke="{INK}" stroke-width=".7" opacity=".45"/>')
+    T(p, 150, 344, "…and then it got worse…", 9, INK, font=HAND, italic=True)
+    # two eyes peeping out of the paper
+    p.top(f'<ellipse cx="236" cy="58" rx="6" ry="4" fill="#fff6c4" stroke="{INK}" stroke-width=".8"/><circle cx="236" cy="58" r="2" fill="{INK}"/>'
+          f'<ellipse cx="288" cy="58" rx="6" ry="4" fill="#fff6c4" stroke="{INK}" stroke-width=".8"/><circle cx="288" cy="58" r="2" fill="{INK}"/>')
+
+    # the hunched scholar, lit by the glow, who cannot look away
+    stool = "M60,330 L120,330 L116,340 L64,340 Z M68,340 L64,380 M112,340 L116,380"
+    p.ink(stool, "i t")
+    robe = "M58,332 C46,300 56,248 92,236 C122,236 136,262 132,300 L126,334 Z"
+    p.wash(robe, "#4a5a7a", 0.95)
+    p.hatch(robe, angle=70, gap=5, bbox=(46, 234, 138, 336))
+    p.ink(robe)
+    face = p.circle(126, 234, 16)
+    p.wash(face, "#e8e0c0", 0.97)
+    p.ink(face)
+    beard = "M118,240 C110,270 120,300 134,320 C140,296 146,268 138,244 Z"
+    p.wash(beard, "#efefef", 0.97)
+    p.ink(beard, "i t")
+    p.top(f'<circle cx="132" cy="230" r="2" fill="{INK}"/><circle cx="133" cy="229" r=".8" fill="#ffffff"/>'
+          '<path d="M128,222 l8,0" stroke="#2b1d14" stroke-width="1.4"/>')
+    hat = "M104,224 L116,190 L146,222 Z"
+    p.wash(hat, "#4a5a7a", 0.97)
+    p.ink(hat, "i t")
+    p.ink("M116,190 C108,182 98,184 92,176 M116,190 C110,178 118,170 112,162", "i t", 'opacity=".5"')
+    d, _ = p.tube([(110, 266), (140, 290), (168, 316)], 12, 10)
+    p.wash(d, "#4a5a7a", 0.95)
+    p.ink(d)
+    # cold tea
+    cup = "M28,374 L48,374 L46,392 L30,392 Z"
+    p.wash(cup, "#f6f1e6", 0.97)
+    p.ink(cup + " M48,378 C56,378 56,388 47,388", "i t")
+    T(p, 40, 366, "(cold)", 8, "#fffbe8", font=HAND, italic=True)
+    T(p, 92, 196, "just one more…", 12, "#fffbe8", font=HAND, italic=True, rot=-6)
+    p.save("the-doomscroll.svg")
+
+
+# =============================================================================
+# 29. The Clickbaiter — mimic + headline
+# =============================================================================
+def the_clickbaiter():
+    p = Plate(30)
+    rng = p.rng
+    p.wash("M0,0 L400,0 L400,280 L0,280 Z", "#c8d8c0", 0.45)
+    for (x, h, w) in [(20, 220, 60), (90, 180, 50), (330, 230, 64), (385, 170, 44)]:
+        tree = " ".join(f"M{x - w * (1 - k * 0.24):.0f},{290 - k * h * 0.26:.0f} L{x},{290 - k * h * 0.26 - h * 0.38:.0f} L{x + w * (1 - k * 0.24):.0f},{290 - k * h * 0.26:.0f} Z" for k in range(3))
+        p.wash(tree, "#3f5a3a", 0.75)
+    ground = "M0,280 C140,270 260,270 400,282 L400,400 L0,400 Z"
+    p.wash(ground, "moss", 0.62)
+    p.wash("M150,400 C170,350 190,310 196,280 L216,280 C220,310 250,350 280,400 Z", "#c8a878", 0.75)
+    # pile of belongings under the sign
+    p.wash("M120,350 C126,336 150,334 158,346 Z", "#8a929a", 0.95)
+    p.ink("M120,350 C126,336 150,334 158,346 Z M118,350 L160,350", "i t")
+    boot = "M238,356 L250,356 L252,338 L262,338 L262,360 L238,362 Z"
+    p.wash(boot, "#5a3a24", 0.95)
+    p.ink(boot, "i t")
+    p.top("".join(f'<ellipse cx="{x}" cy="{y}" rx="5" ry="2.6" fill="#f2c94a" stroke="{INK}" stroke-width=".6"/>' for (x, y) in [(172, 362), (184, 366), (198, 360), (216, 366), (206, 372)]))
+    # sticky residue
+    p.wash("M150,334 C180,326 236,326 262,334 C236,340 180,342 150,334 Z", "#9fc77a", 0.5)
+
+    # the post and the sign-mimic
+    post = "M198,170 L214,170 L216,336 L196,336 Z"
+    p.wash(post, "wood", 0.95)
+    p.hatch(post, angle=88, gap=4, bbox=(194, 168, 218, 338))
+    p.ink(post)
+    board = "M64,40 L348,30 L352,188 L60,198 Z"
+    p.wash(board, "#e8d4a0", 0.97)
+    p.hatch(board, angle=2, gap=14, bbox=(58, 28, 354, 200))
+    p.ink(board)
+    T(p, 206, 72, "10 TREASURES WIZARDS", 18, INK, bold=True, rot=-2)
+    T(p, 206, 98, "DON'T WANT YOU TO FIND!", 18, INK, bold=True, rot=-2)
+    T(p, 206, 140, "#7 WILL SHOCK YOU!", 22, "#c8453a", bold=True, rot=-2)
+    # teeth along the bottom edge, a tongue, and eyes peeking over the top
+    teeth = "M66,196 " + " ".join(f"L{70 + k * 14:.0f},{208 - (k % 2) * 0 + 6:.0f} L{77 + k * 14:.0f},{196 - k * 0.5:.0f}" for k in range(20))
+    p.top(f'<path d="{teeth}" fill="#fffbe8" stroke="{INK}" stroke-width="1.2" stroke-linejoin="round"/>')
+    p.top(f'<path d="M150,200 C146,236 178,252 186,224 C190,214 180,204 176,200 Z" fill="#d9707a" stroke="{INK}" stroke-width="1.2"/>'
+          f'<path d="M166,206 C166,218 168,230 170,236" fill="none" stroke="{INK}" stroke-width=".8" opacity=".6"/>')
+    for x in (100, 312):
+        p.top(f'<ellipse cx="{x}" cy="36" rx="12" ry="9" fill="#fff6c4" stroke="{INK}" stroke-width="1.2"/><circle cx="{x + 2}" cy="38" r="4.4" fill="{INK}"/>'
+              f'<path d="M{x - 13},30 C{x - 6},22 {x + 6},22 {x + 13},30" fill="none" stroke="{INK}" stroke-width="1.6"/>')
+    # pop-up mini signs
+    for (x, y, r, t1, t2) in [(42, 250, -8, "ONE WEIRD", "TRICK!"), (330, 236, 7, "YOU WON'T", "BELIEVE IT!"), (300, 300, -5, "LOOK", "HERE →")]:
+        p.top(f'<g transform="rotate({r} {x} {y})"><rect x="{x - 40}" y="{y - 18}" width="80" height="36" fill="#fff6c4" stroke="{INK}" stroke-width="1.2"/>'
+              f'<rect x="{x + 26}" y="{y - 18}" width="14" height="10" fill="#c8453a"/><text x="{x + 33}" y="{y - 10}" text-anchor="middle" font-family="Georgia, serif" font-size="8" fill="#ffffff">×</text>'
+              f'<text x="{x - 6}" y="{y - 1}" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="#2b1d14">{_xesc(t1)}</text>'
+              f'<text x="{x - 6}" y="{y + 11}" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="#c8453a">{_xesc(t2)}</text></g>')
+    p.save("the-clickbaiter.svg")
+
+
 if __name__ == "__main__":
     gelycanthrope()
     lanternmaw()
@@ -2226,3 +2916,12 @@ if __name__ == "__main__":
     the_brain_snob()
     the_brainstormer()
     the_timeshare_ship()
+    the_outdated_oracle()
+    the_hallucinatron()
+    the_rumor_mill()
+    the_catcognizer()
+    the_deepfake()
+    autocorrectus()
+    the_safety_sentinel()
+    the_doomscroll()
+    the_clickbaiter()
