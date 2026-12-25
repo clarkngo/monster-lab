@@ -105,6 +105,49 @@ export const BESTIARY = [
         "The original werewolf's family wants the skull back for a proper burial. It is floating inside the creature."
       ]
     },
+    table: {
+      "interact": [
+        "It can't be talked to. It understands Common but has no mind left for bargaining. Fresh meat is the only thing it pays attention to.",
+        "It can be lured. Throw raw meat (or a bleeding goat) down a corridor and it will follow the scent, because it Tastes the Air.",
+        "Its last victim may still be inside the jelly, alive and cursed. Getting them out is often the real goal of the adventure."
+      ],
+      "tactics": [
+        "Indoors, it waits motionless as a cube in a corridor and Engulfs whoever walks into it.",
+        "Under moonlight it becomes a hound: it pounces with Swallowing Pounce and Bites the bleeding first.",
+        "It uses Quiver against the hardest hitter, and it ruins nonmagical weapons with acid."
+      ],
+      "defeat": [
+        "Silvered weapons get past its resistance, and Silver Curdling halves its speed and stops it changing shape.",
+        "Fight it indoors or under cloud cover. Without moonlight it can't take its fast hound form.",
+        "Probe corridors with a 10-foot pole, flour or thrown pebbles. A transparent cube can't ambush someone who checks first."
+      ],
+      "retreat": [
+        "Badly hurt, it slides down the nearest drain or well and seals itself in the flooded cellars.",
+        "At dawn it collapses back into a cube and stops chasing, wherever it is."
+      ],
+      "clues": [
+        {
+          "name": "Rumor",
+          "text": "Shepherds on the moors find sheep picked to clean, white bones after every full moon, with no blood anywhere."
+        },
+        {
+          "name": "Sign",
+          "text": "A slick, shining trail across the grass leading to a well, wolf prints that look half-melted, and a gargling howl at night."
+        },
+        {
+          "name": "Lore DC 13",
+          "text": "Arcana or Nature: lycanthropes fear silver. An ooze that is also a lycanthrope probably curdles at its touch."
+        },
+        {
+          "name": "Social",
+          "text": "The village blacksmith has been asked to silver everything in sight, and has run out of silver."
+        },
+        {
+          "name": "In the fight",
+          "text": "A silvered blade makes the jelly turn cloudy and lumpy around the wound, and it slows down noticeably."
+        }
+      ]
+    },
     tags: ["ooze", "curse", "moon", "dungeon"]
   },
 
@@ -192,6 +235,49 @@ export const BESTIARY = [
         "A ferry captain wants the lanternmaw caught alive. Fen-dwellers believe a captured wisp-light can guide a boat through any fog."
       ]
     },
+    table: {
+      "interact": [
+        "It mimics voices but isn't a conversationalist. It will repeat a person's own words back in their dead friend's voice to lure them closer.",
+        "It loves shiny things and hoards brass and coins. A dropped purse can distract it, or bait it into a trap.",
+        "Leave it alone and it stays on its post. Plenty of travelers just walk past without touching the lantern."
+      ],
+      "tactics": [
+        "It waits as an ordinary lantern on a post until someone grabs the handle, then sticks fast and bites.",
+        "Beckoning Glow and stolen voices pull the party toward the fen, one at a time.",
+        "When it's outnumbered it uses Snuff, then fights invisibly in the dark."
+      ],
+      "defeat": [
+        "Don't touch the handle. Knock it off its hook with a pole or an arrow first, then fight it.",
+        "Bring your own light. It can't hide in darkness that isn't dark.",
+        "Keep the party together. It feeds on despair, and anyone dropping near it heals it."
+      ],
+      "retreat": [
+        "Below half hit points it Snuffs its light and drifts away over the marsh.",
+        "If its hoard of buckles and coins is threatened, it stops fighting to defend the hoard."
+      ],
+      "clues": [
+        {
+          "name": "Rumor",
+          "text": "Ferrymen say that a lantern on the old signpost is lit every night, but nobody lights it."
+        },
+        {
+          "name": "Sign",
+          "text": "Brass buckles and old coins half-buried in the mud beneath a signpost, and fresh boot prints that stop there and don't go any further."
+        },
+        {
+          "name": "Social",
+          "text": "A grieving widow says she heard her drowned husband calling her name from the fen. She hasn't gone, yet."
+        },
+        {
+          "name": "Lore DC 12",
+          "text": "Arcana: will-o'-wisps feed on despair. A thing that eats hope would want its victims frightened and alone."
+        },
+        {
+          "name": "In the fight",
+          "text": "Its flame turns sickly green whenever someone falls. It's getting stronger, and that's the signal to keep everyone standing."
+        }
+      ]
+    },
     tags: ["mimic", "lure", "swamp", "light"]
   },
 
@@ -276,6 +362,49 @@ export const BESTIARY = [
         "The Honeyed Dead has left her tomb for the first time in a thousand years. Her queen bee is dying, and she is following the swarm to a new hive. It is heading for the city."
       ]
     },
+    table: {
+      "interact": [
+        "It isn't malicious. It guards its tomb and hive. Visitors who take nothing and leave the bees alone can walk out.",
+        "Return any stolen honeycomb and it will let the thief go. Gold can be taken more safely than honey.",
+        "Smoke calms its bees, and a beekeeper's knowledge (a DC 14 Nature or Animal Handling check) can make it pause."
+      ],
+      "tactics": [
+        "It Exhales the Hive at clustered intruders and Stinging Slams anyone carrying comb.",
+        "Swarm Cloak makes it hard to hit, because the bees intercept blows.",
+        "At half hit points its chest bursts and a second enemy, the swarm, joins the fight."
+      ],
+      "defeat": [
+        "Fire is its weakness (it's vulnerable). Expect melting honey to slick the ground, so watch your footing.",
+        "Smoke the hive first. A smoky room makes the bees sluggish and less able to shield it.",
+        "Be ready for the swarm at half hit points. Area damage handles it best."
+      ],
+      "retreat": [
+        "It never leaves its tomb, but it stops pursuing anyone who is outside the tomb and carrying no honey.",
+        "If its hive is moved somewhere safe and sealed, it rests again."
+      ],
+      "clues": [
+        {
+          "name": "Rumor",
+          "text": "Tomb robbers whisper that the gold in the sweet-smelling tomb is safe to take, but the honey isn't."
+        },
+        {
+          "name": "Sign",
+          "text": "Wild bees nesting in carved reliefs, air that smells of warm wax, and a robber's corpse, untouched, with a honeycomb still clutched in his hand."
+        },
+        {
+          "name": "Lore DC 13",
+          "text": "History: the old priest-kings were buried with their hives so the bees could carry their prayers. The wax seals would melt in fire."
+        },
+        {
+          "name": "Prop",
+          "text": "A beekeeper's smoker found in a dead robber's pack, unused. If only he'd lit it."
+        },
+        {
+          "name": "In the fight",
+          "text": "When the torches come close, its wrappings drip honey and the bees around it thin out."
+        }
+      ]
+    },
     tags: ["undead", "swarm", "tomb", "desert"]
   },
 
@@ -356,6 +485,49 @@ export const BESTIARY = [
         "A noble pays to retrieve a statue of her missing son from a salt garden. The statue's cheeks are still wet.",
         "Salt from the mourngaze's statues is a key component in a resurrection ritual. Each statue holds a person who could be brought back.",
         "The banshee's spirit still lingers in the veil. If someone finishes her mourning, both monster and spirit might find rest."
+      ]
+    },
+    table: {
+      "interact": [
+        "It won't attack anyone who is openly grieving. Kneeling at a grave, weeping or saying a eulogy keeps it calm.",
+        "It understands Elvish. Speaking gently about loss can get the party through its garden.",
+        "It sets its salt statues out like guests at a table. Taking a seat among them and joining its mourning can earn its trust."
+      ],
+      "tactics": [
+        "It uses Grieving Gaze on everyone within 30 feet each turn, turning them to salt.",
+        "It saves Keening Wail for when the party bunches up.",
+        "It uses its Veil to move through the frontline to reach anyone looking away."
+      ],
+      "defeat": [
+        "Fight with eyes averted, or blindfolded, to avoid the gaze.",
+        "Show it its reflection: a mirror or polished shield incapacitates it with grief.",
+        "It doesn't resist radiant or fire damage, and in the open it's vulnerable to ranged attacks from beyond 30 feet."
+      ],
+      "retreat": [
+        "If it sees a funeral or real mourning, it stops and joins in.",
+        "Badly wounded, it retreats to sit among its salt statues and keen."
+      ],
+      "clues": [
+        {
+          "name": "Rumor",
+          "text": "The old cemetery has new statues every month, all of them weeping, all of them made of salt."
+        },
+        {
+          "name": "Sign",
+          "text": "Salt crystals growing around the gravestones, rain that tastes of tears, and a bouquet left by a mourner who walked away unharmed."
+        },
+        {
+          "name": "Social",
+          "text": "The gravedigger mentions he's safe because he always 'keeps his head down and his heart heavy'."
+        },
+        {
+          "name": "Lore DC 14",
+          "text": "Nature: a basilisk's gaze can be turned back on itself with a mirror. A banshee's grief can be turned too."
+        },
+        {
+          "name": "In the fight",
+          "text": "It catches its reflection in a puddle or a shield, and freezes for a heartbeat."
+        }
       ]
     },
     tags: ["gaze", "grief", "graveyard", "petrify"]
@@ -458,6 +630,49 @@ export const BESTIARY = [
         "The druids who made the owlbark want its acorns, which hatch into fledgling owlbarks. The adult won't let anyone near them."
       ]
     },
+    table: {
+      "interact": [
+        "It's an animal-minded guardian. It understands Sylvan, so a druid or a ranger can calm it with a DC 15 Animal Handling check.",
+        "Its birds are its family. Anyone who helps protect the nests, against woodcutters or a fire, earns safe passage through its grove.",
+        "Respect the grove: no axes and no fire, and it may just watch the party walk through."
+      ],
+      "tactics": [
+        "It waits as a mossy stump, then charges with Rootcrush when the party enters its clearing.",
+        "It grapples with Root Claws and uses Deepwood Hoot to scatter the frightened.",
+        "Attacks on its birds trigger Shelter the Nest. It hits back hard."
+      ],
+      "defeat": [
+        "Fire is its weakness (it's vulnerable). Fire is also a terrible thing to unleash in a forest. Make the players think about the cost.",
+        "Ambush is hard, because its roosting birds give it away (Living Roost). Shooing the birds away first removes that warning.",
+        "In autumn it's frenzied, but it has disadvantage on Wisdom saves, so fear and charm magic works better then."
+      ],
+      "retreat": [
+        "If its nesting birds are in danger, it breaks off to protect them.",
+        "Deep wounds make it hunker down as a stump and wait out the season."
+      ],
+      "clues": [
+        {
+          "name": "Rumor",
+          "text": "Foresters say there's one stump in the grove you never sit on, and it isn't always in the same place."
+        },
+        {
+          "name": "Sign",
+          "text": "Huge claw marks on trees, owl pellets full of bones far too big for any owl, and birds that go silent all at once."
+        },
+        {
+          "name": "Lore DC 14",
+          "text": "Nature: treants burn easily and owlbears guard their young ferociously. Something that is both would fear fire and protect its nest."
+        },
+        {
+          "name": "Social",
+          "text": "A woodcutter lost his axe and his nerve when the stump he was chopping hooted at him."
+        },
+        {
+          "name": "In the fight",
+          "text": "It flinches away from torches and turns its head toward its nest whenever it's threatened."
+        }
+      ]
+    },
     tags: ["forest", "druid", "plant", "territorial"]
   },
 
@@ -556,6 +771,49 @@ export const BESTIARY = [
         "A salvage company is hiring divers for 'a simple retrieval job'. Their last four divers are the reason they need new ones."
       ]
     },
+    table: {
+      "interact": [
+        "It's greedy and patient. It can't talk, but it understands Common and responds to treasure.",
+        "Offer it gold: it will accept coins tossed into its open maw, and may let a salvage crew pass.",
+        "Leave it closed. Most of the danger comes from opening it."
+      ],
+      "tactics": [
+        "It lies still on the seabed or a beach, and Snapping Lid bites the first hand that reaches in.",
+        "It grapples up to four divers with its tentacles, then drags one Into the Hoard.",
+        "Underwater it blinds the party with Ink Cloud and escapes."
+      ],
+      "defeat": [
+        "Prod every chest from a distance with a pole or a thrown rock before opening it.",
+        "Fight it on land at low tide, where its swim speed is useless and it moves only 10 feet a round.",
+        "Ordinary weapons work fine, since it resists only cold. Freeing grappled allies before one gets dragged into its maw often matters more than raw damage."
+      ],
+      "retreat": [
+        "Badly hurt and near water, it uses Ink Cloud and swims away.",
+        "On land, it will drop a grappled creature to save itself if the tide is going out."
+      ],
+      "clues": [
+        {
+          "name": "Rumor",
+          "text": "Salvage divers say there's an easy treasure chest in the wreck. Three crews have gone after it, and none came back."
+        },
+        {
+          "name": "Sign",
+          "text": "A treasure chest suspiciously free of sand while everything else in the wreck is buried, and a trail of suction-cup marks leading to it."
+        },
+        {
+          "name": "Lore DC 12",
+          "text": "Nature: mimics take the shape of whatever their prey wants most. In a shipwreck, that's obvious."
+        },
+        {
+          "name": "Social",
+          "text": "A surviving diver lost an arm 'opening the lid'. He's never going near treasure again."
+        },
+        {
+          "name": "In the fight",
+          "text": "The lid creaks open a crack before it bites, and glinting gold shows through. The gold is real."
+        }
+      ]
+    },
     tags: ["mimic", "sea", "treasure", "tentacles"]
   },
 
@@ -648,6 +906,49 @@ export const BESTIARY = [
         "The kilnweaver has begun sculpting something out of clay in the dark. It has eight legs, and it's almost finished."
       ]
     },
+    table: {
+      "interact": [
+        "It's a construct following its last orders. It can't speak, but it understands its creator's language. Command words written in its workshop might still work.",
+        "Give it sand. If it's supplied with real raw material, it stops treating people as raw material.",
+        "Its creator's journals explain the original commission, which was stained glass for a cathedral. Finishing the job might shut it down."
+      ],
+      "tactics": [
+        "It climbs walls and ceilings, then drops on intruders.",
+        "It traps them with Glass Silk, then Bites the restrained.",
+        "It walks straight through fire, which only heals it."
+      ],
+      "defeat": [
+        "Cold damage causes thermal shock: it drops 2 AC and can't use Glass Silk. Ray of Frost, cold water, or a frost-rune weapon all help.",
+        "Never use fire, because it heals it.",
+        "Adamantine weapons, or magic weapons, get past its resistance."
+      ],
+      "retreat": [
+        "Constructs don't flee, but if its kiln heart is doused, it stops and waits to be relit.",
+        "It won't leave its glassworks. Getting outside the lair ends the chase."
+      ],
+      "clues": [
+        {
+          "name": "Rumor",
+          "text": "Missing villagers have turned up as stained-glass windows in the abandoned glassworks, so the tale goes."
+        },
+        {
+          "name": "Sign",
+          "text": "Webs of colored glass strung between walls, a cracked statue that shattered after rain fell on it, and the smell of a furnace that should be cold."
+        },
+        {
+          "name": "Prop",
+          "text": "The glassblower's journal: 'Never quench it while hot! The last golem cracked like an eggshell.'"
+        },
+        {
+          "name": "Lore DC 14",
+          "text": "Arcana: clay golems absorb what they're built from. A kiln-fired one would drink fire and crack in the cold."
+        },
+        {
+          "name": "In the fight",
+          "text": "Cold makes its glowing cracks hiss and spread. Fire makes them glow brighter and close up."
+        }
+      ]
+    },
     tags: ["construct", "spider", "fire", "workshop"]
   },
 
@@ -735,6 +1036,49 @@ export const BESTIARY = [
         "A new adventuring party plans to kill the pyrehydra the traditional way, with torches. Someone needs to warn them before they make it worse.",
         "A mountain village has survived three harsh winters on the pyrehydra's heat. They feed it a sheep every week, and the pyrehydra has started wanting more.",
         "A cold-forge smith in the north can make frost-steel weapons, but only with a scale taken from the creature's oldest, wisest head."
+      ]
+    },
+    table: {
+      "interact": [
+        "It's a ravenous beast and can't be negotiated with, but its heads argue over food. Throwing a feast between them can set them fighting each other.",
+        "It nests in calderas. Steering it toward a rival monster's territory is a clever way to get rid of it.",
+        "Before its rebirth it falls quiet and still. That is the time to act, or to flee."
+      ],
+      "tactics": [
+        "It opens with Firestorm from the air, then lands and Beaks with every head.",
+        "Molting Flare blinds melee attackers.",
+        "It burns the terrain around it to keep foes at a distance."
+      ],
+      "defeat": [
+        "Cold is its weakness (it's vulnerable). Cold damage also stops burned-out heads from growing back.",
+        "Cut off a head and seal the stump with cold the same round. Otherwise two heads grow back.",
+        "After it dies, douse the pyre with water or cold magic within an hour, or it rises again at dawn with more heads."
+      ],
+      "retreat": [
+        "With only one head left, it flies back to its caldera to burn and be reborn.",
+        "In heavy rain or snow it seeks shelter, and its fire gutters."
+      ],
+      "clues": [
+        {
+          "name": "Rumor",
+          "text": "Old songs say the firebird of the caldera can't truly be killed. It always comes back from its ashes with more heads."
+        },
+        {
+          "name": "Sign",
+          "text": "Black glassy ground, burned villages, and three-, five- or seven-pronged scorch marks where it has landed."
+        },
+        {
+          "name": "Lore DC 15",
+          "text": "Arcana or History: hydras regrow heads unless the wounds are sealed. A firebird's rebirth can be stopped by drowning its pyre."
+        },
+        {
+          "name": "Social",
+          "text": "A survivor of the last town it attacked says 'the snowstorm saved us. It flew off sputtering.'"
+        },
+        {
+          "name": "In the fight",
+          "text": "Frost on a stump makes it hiss and stay dark, with no new heads. The players will see it."
+        }
       ]
     },
     tags: ["fire", "regeneration", "volcano", "many-headed"]
