@@ -782,5 +782,277 @@ export const MY_MONSTERS = [
       ]
     },
     tags: ["werewolf", "lycanthrope", "cheese", "comedic", "food"]
+  },
+
+  {
+    id: "the-grain-dead",
+    name: "The Grain Dead",
+    epithet: "The Gluten Ghoul",
+    parents: ["Zombie", "Vegan"],
+    art: "art/the-grain-dead.svg",
+    size: "Medium",
+    type: "undead",
+    alignment: "neutral",
+    ac: 9,
+    acNote: "flour-caked robes",
+    hp: 60,
+    hpDice: "8d8 + 24",
+    speed: "20 ft. (40 ft. toward fresh bread)",
+    abilities: { str: 16, dex: 6, con: 16, int: 3, wis: 8, cha: 5 },
+    saves: "Wis +1",
+    skills: "",
+    damageResistances: "",
+    damageImmunities: "poison",
+    conditionImmunities: "poisoned",
+    senses: "darkvision 60 ft., carbsense 1 mile, passive Perception 9",
+    languages: "understands Common but can say only 'GRAAAINS'",
+    cr: "2",
+    traits: [
+      {
+        name: "Carbsense",
+        text:
+          "The Grain Dead can smell bread, pastry, porridge, beer or any other grain product within 1 mile, and it knows exactly where each one is. It can't perceive a creature carrying none of these unless that creature attacks it."
+      },
+      {
+        name: "Strictly Plant-Based",
+        text:
+          "The Grain Dead never attacks a creature that isn't carrying a grain product, unless that creature attacks it first. A party that throws away its rations can walk through a horde of Grain Dead untouched, though everyone will be hungry."
+      },
+      {
+        name: "Bread Bait",
+        text:
+          "When a creature throws a loaf of bread (or a similar baked good) to a point within 30 feet of the Grain Dead, the Grain Dead must use its next turn to move to it and eat it. A baguette counts as two loaves."
+      },
+      {
+        name: "Undead Fortitude",
+        text:
+          "If damage reduces the Grain Dead to 0 hit points, it must make a Constitution saving throw with a DC of 5 + the damage taken, unless the damage is radiant or from a critical hit. On a success, it drops to 1 hit point instead."
+      }
+    ],
+    actions: [
+      {
+        name: "Multiattack",
+        text: "The Grain Dead makes two Slam attacks, or one Slam and one Knead."
+      },
+      {
+        name: "Slam",
+        text: "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) bludgeoning damage, and the target is dusted with flour."
+      },
+      {
+        name: "Knead",
+        text:
+          "The Grain Dead grabs one creature within 5 feet and kneads it like dough. The target must succeed on a DC 13 Strength saving throw or take 10 (2d6 + 3) bludgeoning damage and be grappled (escape DC 13). Until the grapple ends, the target is restrained and is being folded."
+      },
+      {
+        name: "Snatch the Bread",
+        text:
+          "The Grain Dead takes one grain product from a creature within 5 feet. If the item is being held, the creature can make a DC 13 Strength saving throw to keep it. On a failed save the Grain Dead eats the item, and it regains 7 (2d6) hit points."
+      }
+    ],
+    bonusActions: [],
+    reactions: [
+      {
+        name: "GRAAAINS",
+        text:
+          "When the Grain Dead smells a grain product it hasn't smelled before, it lets out a long, sorrowful moan. Every other Grain Dead within 1 mile hears it and begins moving toward the source."
+      }
+    ],
+    lore: {
+      summary:
+        "A zombie that moans 'GRAAAINS' and means it. It only wants your bread, though it will push you over to get it.",
+      origin:
+        "The monks of Saint Crumb were a strict order of vegan bakers who ate nothing but bread for four hundred years. Then a necromancer raised the whole monastery graveyard to build himself an army. The corpses rose, sniffed the air, and walked straight past the necromancer into the village bakery. He has been trying to get them to attack something for eleven years.",
+      habitat:
+        "Wheat fields, windmills, granaries and any bakery within walking distance, which for a zombie is any bakery at all.",
+      behavior:
+        "It shambles, moans and smells faintly of toast. It is single-minded rather than malicious. It will push past a crying child to get a croissant, but it will leave the child alone. Hordes gather outside bakeries at dawn, like a queue that never ends.",
+      hooks: [
+        "The village bakery has been under siege for a week. The baker is trapped inside with a four-hundred-year-old sourdough starter, and the horde can smell it.",
+        "The harvest festival is in three days, and the wheat fields are crawling with Grain Dead. The farmers want the party to bring in the crop before the zombies do.",
+        "The necromancer behind it all wants the party's help. If they can teach his army to want brains, he'll pay double. The party could also just let him starve.",
+        "A town that follows a strict no-grain diet is the only place in the province that hasn't been attacked. Its leaders have become smug about it."
+      ]
+    },
+    tags: ["zombie", "undead", "bread", "comedic", "vegan"]
+  },
+
+  {
+    id: "the-brain-snob",
+    name: "The Brain Snob",
+    epithet: "The Discerning Dead",
+    parents: ["Zombie", "Food Critic"],
+    art: "art/the-brain-snob.svg",
+    size: "Medium",
+    type: "undead",
+    alignment: "lawful evil",
+    ac: 12,
+    acNote: "impeccable dinner jacket",
+    hp: 71,
+    hpDice: "11d8 + 22",
+    speed: "25 ft.",
+    abilities: { str: 14, dex: 10, con: 15, int: 16, wis: 14, cha: 15 },
+    saves: "Int +5, Wis +4",
+    skills: "Insight +4, Perception +4, Persuasion +4 (condescending)",
+    damageResistances: "",
+    damageImmunities: "poison",
+    conditionImmunities: "charmed, poisoned",
+    senses: "darkvision 60 ft., passive Perception 14",
+    languages: "Common, Elvish, and a vocabulary of over three hundred words for 'bland'",
+    cr: "3",
+    traits: [
+      {
+        name: "Discerning Palate",
+        text:
+          "The Brain Snob knows the Intelligence score of every creature within 60 feet of it. On each of its turns, it must target the creature with the highest Intelligence it can reach. It considers all other options beneath it."
+      },
+      {
+        name: "Beneath Notice",
+        text:
+          "The Brain Snob ignores any creature with an Intelligence of 8 or lower. It won't attack, grapple or follow such a creature, even when that creature attacks it. Instead, it sighs. These creatures have advantage on attack rolls against it, and disadvantage on Charisma checks for the rest of the day, because they are hurt."
+      },
+      {
+        name: "Undead Fortitude",
+        text:
+          "If damage reduces the Brain Snob to 0 hit points, it must make a Constitution saving throw with a DC of 5 + the damage taken, unless the damage is radiant or from a critical hit. On a success, it drops to 1 hit point instead."
+      }
+    ],
+    actions: [
+      {
+        name: "Multiattack",
+        text: "The Brain Snob makes one Silver Fork attack and one Tasting Bite."
+      },
+      {
+        name: "Silver Fork",
+        text: "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 7 (2d4 + 2) piercing damage. The fork is always the correct one for the course."
+      },
+      {
+        name: "Tasting Bite",
+        text:
+          "Melee Weapon Attack: +4 to hit, reach 5 ft., one creature. Hit: 6 (1d8 + 2) piercing damage plus 7 (2d6) psychic damage. The target's Intelligence score is reduced by 1d4 until it finishes a long rest. The Brain Snob then rates the target out loud, from one to five stars. Nobody has ever received five."
+      },
+      {
+        name: "Scathing Review (Recharge 5–6)",
+        text:
+          "The Brain Snob delivers a devastating critique of every creature of its choice within 30 feet that can hear it. Each target must make a DC 13 Wisdom saving throw. On a failure, it takes 18 (4d8) psychic damage and has disadvantage on Charisma checks for 24 hours, because word gets around. On a success, it takes half as much damage."
+      }
+    ],
+    bonusActions: [
+      {
+        name: "Sniff",
+        text:
+          "The Brain Snob sniffs a creature within 10 feet and announces its tasting notes: its Intelligence score, its strongest skill, and one embarrassing secret, phrased as a wine review."
+      }
+    ],
+    reactions: [
+      {
+        name: "Send It Back",
+        text:
+          "When a creature with Intelligence 9 or higher moves within 5 feet of the Brain Snob, it can make one Silver Fork attack against that creature."
+      }
+    ],
+    lore: {
+      summary:
+        "A zombie with very particular taste. It wants brains, but only good ones, and your barbarian is perfectly safe.",
+      origin:
+        "Lord Aldous Pickering was the most feared restaurant critic in the capital, and his reviews closed more taverns than the plague. He died at a twelve-course banquet after sending back the soup. A necromancer raised him three days later, and Pickering immediately reviewed the necromancer: 'Derivative. Two stars.' He kept his palate, his monocle and his manners, and he is now the most selective eater in the undead world.",
+      habitat:
+        "Libraries, universities, wizards' towers and fine-dining establishments. Anywhere with a high concentration of intellect.",
+      behavior:
+        "He is courteous, aloof and utterly ruthless about quality. He takes small bites and makes notes between them. Other zombies follow him at a respectful distance and eat whatever he rejects. Fighters, barbarians and the occasional bard he dismisses with a wave of his napkin.",
+      hooks: [
+        "The wizards' academy is under siege. The only students who can walk through the horde unharmed are the ones who failed their exams, and they are suddenly very popular.",
+        "The Brain Snob has started publishing a guidebook rating the province's adventurers by flavor. The party has been reviewed, and it isn't flattering.",
+        "A lich invites the Brain Snob to dinner to impress him. The party is on the menu.",
+        "The party's wizard needs to get past the Brain Snob, so the barbarian has to explain the plan to them without the zombie overhearing."
+      ]
+    },
+    tags: ["zombie", "undead", "brains", "comedic", "critic"]
+  },
+
+  {
+    id: "the-brainstormer",
+    name: "The Brainstormer",
+    epithet: "Thought Leader of the Dead",
+    parents: ["Zombie", "Consultant"],
+    art: "art/the-brainstormer.svg",
+    size: "Medium",
+    type: "undead",
+    alignment: "lawful neutral",
+    ac: 11,
+    acNote: "business casual",
+    hp: 52,
+    hpDice: "8d8 + 16",
+    speed: "30 ft.",
+    abilities: { str: 13, dex: 12, con: 14, int: 6, wis: 8, cha: 16 },
+    saves: "Cha +5",
+    skills: "Deception +5, Persuasion +5 (all buzzwords)",
+    damageResistances: "",
+    damageImmunities: "poison",
+    conditionImmunities: "frightened, poisoned",
+    senses: "darkvision 60 ft., passive Perception 9",
+    languages: "Common, spoken entirely in buzzwords",
+    cr: "2",
+    traits: [
+      {
+        name: "BRAINS(TORMING)",
+        text:
+          "The Brainstormer hungers for ideas, not brains. A creature within 30 feet can use its action to pitch it an idea by making a DC 13 Charisma (Performance or Persuasion) check. On a success, the Brainstormer is satisfied: it is charmed by that creature for 1 hour and spends the time writing the idea on sticky notes. On a failure, the Brainstormer says 'Let's circle back on that,' and it has advantage on attack rolls against that creature until the end of its next turn."
+      },
+      {
+        name: "No Bad Ideas",
+        text:
+          "Pitching the same idea twice automatically fails. The Brainstormer remembers every idea it has ever heard, though not one of them has ever been implemented."
+      },
+      {
+        name: "Undead Fortitude",
+        text:
+          "If damage reduces the Brainstormer to 0 hit points, it must make a Constitution saving throw with a DC of 5 + the damage taken, unless the damage is radiant or from a critical hit. On a success, it drops to 1 hit point instead."
+      }
+    ],
+    actions: [
+      {
+        name: "Multiattack",
+        text: "The Brainstormer makes two Slam attacks."
+      },
+      {
+        name: "Slam",
+        text: "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 5 (1d8 + 1) bludgeoning damage, and a sticky note is stuck to the target. It says 'ACTION ITEM'."
+      },
+      {
+        name: "Park It",
+        text:
+          "The Brainstormer points at one creature within 30 feet that it can see and says 'Let's put that in the parking lot.' The target must succeed on a DC 13 Wisdom saving throw or lose concentration on any spell, and it can't cast spells until the end of its next turn."
+      },
+      {
+        name: "Sticky Note Storm (Recharge 5–6)",
+        text:
+          "The Brainstormer flings a blizzard of sticky notes in a 20-foot radius around itself. Each creature in that area must succeed on a DC 13 Dexterity saving throw or be blinded until the end of its next turn. The area becomes lightly obscured for 1 minute, and every note says 'SYNERGY'."
+      }
+    ],
+    bonusActions: [
+      {
+        name: "Yes, And…",
+        text:
+          "The Brainstormer enthusiastically builds on something a creature within 30 feet just said. That creature gains inspiration, which it can use against the Brainstormer."
+      }
+    ],
+    reactions: [],
+    lore: {
+      summary:
+        "A zombie consultant who moans 'BRAINS' but means brainstorming. Feed it an idea and it leaves you alone.",
+      origin:
+        "Brent was a senior consultant at Synergy & Associates, a firm that billed by the hour for meetings about meetings. He died during an all-hands workshop, and nobody noticed for a week. When he got up again, the only thing that had changed was the color of his skin. He still wants to 'pick your brain.' He still hasn't learned what the phrase means.",
+      habitat:
+        "Guild halls, merchant councils, war rooms and any castle with a large table and a whiteboard. He's usually found standing in front of a wall of sticky notes.",
+      behavior:
+        "He is energetic, relentless and never actually decides anything. He shambles from group to group asking 'What if we pivot?' He has never eaten a brain, but he has worn out several.",
+      hooks: [
+        "The evil overlord's marketing department has hired the Brainstormer. The overlord's plans keep getting delayed by workshops, which is the only reason the kingdom is still standing.",
+        "A merchant council has been locked in a single meeting with the Brainstormer for three weeks. The party has to get them out without pitching anything he's already heard.",
+        "The Brainstormer has taken over a goblin warband and reorganized it into 'cross-functional pods.' Its raids are now much more efficient, and the goblins are miserable.",
+        "Synergy & Associates wants Brent back. He still owes them a quarterly report."
+      ]
+    },
+    tags: ["zombie", "undead", "office", "comedic", "meetings"]
   }
 ];

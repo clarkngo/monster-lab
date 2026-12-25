@@ -1817,6 +1817,296 @@ def brie_canthrope():
     p.save("brie-canthrope.svg")
 
 
+
+# --- shared zombie bits ---------------------------------------------------------
+ZSKIN = "#9bb08a"
+
+
+def zombie_head(p, cx, cy, mouth="moan", hair=True):
+    """Lumpy green head: one goggly eye, one droopy, stitches, open mouth."""
+    head = (f"M{cx - 24},{cy} C{cx - 27},{cy - 30} {cx + 27},{cy - 34} {cx + 24},{cy - 2} "
+            f"C{cx + 25},{cy + 22} {cx + 12},{cy + 33} {cx},{cy + 33} C{cx - 14},{cy + 33} {cx - 25},{cy + 20} {cx - 24},{cy} Z")
+    p.wash(head, ZSKIN, 0.97)
+    p.wash(f"M{cx + 6},{cy - 22} C{cx + 14},{cy - 24} {cx + 20},{cy - 18} {cx + 18},{cy - 12} C{cx + 12},{cy - 12} {cx + 6},{cy - 16} {cx + 6},{cy - 22} Z", "#7d9468", 0.9)
+    p.ink(head)
+    # a bite out of one ear
+    p.wash(f"M{cx + 23},{cy - 2} C{cx + 32},{cy - 6} {cx + 34},{cy + 10} {cx + 24},{cy + 12} Z", ZSKIN, 0.97)
+    p.ink(f"M{cx + 23},{cy - 2} C{cx + 32},{cy - 6} {cx + 30},{cy + 2} {cx + 28},{cy + 2} C{cx + 30},{cy + 6} {cx + 30},{cy + 10} {cx + 24},{cy + 12}", "i t")
+    if hair:
+        p.ink(f"M{cx - 10},{cy - 26} c-2,-8 4,-12 2,-18 M{cx - 2},{cy - 28} c2,-6 -2,-10 2,-14 M{cx + 8},{cy - 28} c4,-4 2,-10 6,-12", "i t")
+    p.ink(f"M{cx - 16},{cy - 16} L{cx + 2},{cy - 20} M{cx - 12},{cy - 21} l2,6 M{cx - 6},{cy - 22} l2,6 M{cx},{cy - 23} l2,6", "i t")
+    # eyes: dark sockets, one goggly, one droopy
+    p.top(f'<ellipse cx="{cx - 10}" cy="{cy - 2}" rx="8" ry="7" fill="#5e6e52" opacity=".7"/>'
+          f'<ellipse cx="{cx + 10}" cy="{cy - 1}" rx="7" ry="6" fill="#5e6e52" opacity=".7"/>'
+          f'<circle cx="{cx - 10}" cy="{cy - 3}" r="6" fill="#f2efd8" stroke="{INK}" stroke-width="1"/>'
+          f'<circle cx="{cx - 9}" cy="{cy - 2}" r="1.8" fill="{INK}"/>'
+          f'<circle cx="{cx + 10}" cy="{cy}" r="4.6" fill="#f2efd8" stroke="{INK}" stroke-width="1"/>'
+          f'<path d="M{cx + 5},{cy - 1} L{cx + 15},{cy + 1}" stroke="{INK}" stroke-width="1.6"/>'
+          f'<circle cx="{cx + 11}" cy="{cy + 2}" r="1.5" fill="{INK}"/>')
+    if mouth == "moan":
+        p.top(f'<path d="M{cx - 9},{cy + 14} C{cx - 8},{cy + 30} {cx + 8},{cy + 30} {cx + 9},{cy + 14} C{cx + 4},{cy + 11} {cx - 4},{cy + 11} {cx - 9},{cy + 14} Z" fill="#3a2a2a" stroke="{INK}" stroke-width="1.2"/>'
+              f'<path d="M{cx - 6},{cy + 14} l2,4 l2,-4 M{cx + 2},{cy + 13} l2,5 l2,-5" fill="#e8e2c8" stroke="{INK}" stroke-width=".5"/>')
+    elif mouth == "sneer":
+        p.top(f'<path d="M{cx - 10},{cy + 18} C{cx - 4},{cy + 15} {cx + 4},{cy + 15} {cx + 10},{cy + 13}" fill="none" stroke="{INK}" stroke-width="1.6"/>'
+              f'<path d="M{cx + 6},{cy + 14} l1,3 l2,-3.6" fill="#e8e2c8" stroke="{INK}" stroke-width=".5"/>')
+    else:  # grin
+        p.top(f'<path d="M{cx - 12},{cy + 14} C{cx - 6},{cy + 26} {cx + 6},{cy + 26} {cx + 12},{cy + 14} Z" fill="#3a2a2a" stroke="{INK}" stroke-width="1.2"/>'
+              f'<path d="M{cx - 10},{cy + 15} L{cx + 10},{cy + 15} L{cx + 8},{cy + 19} L{cx - 8},{cy + 19} Z" fill="#e8e2c8" stroke="{INK}" stroke-width=".5"/>')
+
+
+def wheat_head(x, y, h=14):
+    """Path for a wheat ear on a stalk ending at (x, y)."""
+    d = f"M{x},{y + 30} L{x},{y}"
+    for k in range(4):
+        yy = y - k * h / 4
+        d += f" M{x},{yy} q-5,-2 -4,-6 M{x},{yy} q5,-2 4,-6"
+    return d
+
+
+# =============================================================================
+# 17. The Grain Dead — zombie + vegan
+# =============================================================================
+def the_grain_dead():
+    p = Plate(18)
+    rng = p.rng
+    robe, apron = "#7a5a40", "#f3efe4"
+    # dusk sky and a windmill
+    p.wash("M0,0 L400,0 L400,260 L0,260 Z", "#e9b46a", 0.38)
+    p.top('<circle cx="80" cy="200" r="80" fill="url(#firehalo)" opacity=".6"/>')
+    p.wash(p.circle(80, 200, 24), "#f3d36a", 0.9)
+    p.wash("M330,256 L342,150 L364,150 L376,256 Z", "wood", 0.75)
+    p.wash("M338,150 L353,130 L368,150 Z", "#5a3a24", 0.85)
+    bg_lines(p, "M330,256 L342,150 L364,150 L376,256 M353,140 L300,104 M353,140 L392,92 M353,140 L404,184 M353,140 L314,196", 0.6, 1.6)
+    for (a, b) in [((353, 140), (300, 104)), ((353, 140), (392, 92)), ((353, 140), (404, 184)), ((353, 140), (314, 196))]:
+        mx, my = (a[0] + 2 * b[0]) / 3, (a[1] + 2 * b[1]) / 3
+        p.wash(f"M{mx - 6:.0f},{my - 6:.0f} L{b[0] - 4},{b[1] - 4} L{b[0] + 4},{b[1] + 4} L{mx + 6:.0f},{my + 6:.0f} Z", "#efe0c0", 0.8)
+    # crows
+    p.ink("M150,60 q7,-7 14,0 q7,-7 14,0 M200,40 q5,-5 10,0 q5,-5 10,0", "i t")
+    # wheat field (background stalks in the wash layer)
+    p.wash("M0,252 C140,244 260,246 400,256 L400,400 L0,400 Z", "#d9b25a", 0.62)
+    bg_lines(p, " ".join(wheat_head(x + rng.uniform(-3, 3), 256 + rng.uniform(-4, 30), 12) for x in range(6, 400, 13)), 0.35)
+
+    # robe
+    body = "M164,150 L236,150 C250,200 256,270 262,350 L138,350 C144,270 150,200 164,150 Z"
+    p.wash(body, robe, 0.92)
+    p.hatch(body, angle=75, gap=6, bbox=(138, 148, 262, 352))
+    p.ink(body)
+    p.ink("M138,350 l8,-12 l8,12 l8,-10 l10,10 l8,-12 l10,12 l8,-8 l10,8 l8,-12 l10,12 l8,-10 l8,10 l8,-12 l8,12", "i t")  # tattered hem
+    ap = "M172,190 L228,190 L240,330 L160,330 Z"
+    p.wash(ap, apron, 0.95)
+    p.ink(ap)
+    p.wash("M176,232 C190,226 204,240 218,232 C214,248 190,252 176,232 Z M184,286 C198,282 214,296 226,288 C220,304 196,304 184,286 Z", "#e0c89a", 0.8)
+    p.ink("M172,192 L162,154 M228,192 L238,154", "i t")
+    p.ink("M160,240 L240,240", "i", 'stroke="#5a3a24" stroke-width="4"')
+    # a bread basket on the belt
+    bask = "M228,244 L268,244 L262,270 L234,270 Z"
+    p.wash(bask, "#b08a50", 0.95)
+    p.hatch(bask, angle=45, gap=4, bbox=(226, 242, 270, 272))
+    p.ink(bask)
+    for (x, y) in [(238, 240), (252, 238)]:
+        p.wash(f"M{x - 8},{y + 4} C{x - 8},{y - 6} {x + 8},{y - 6} {x + 8},{y + 4} Z", "#c88a40", 0.95)
+        p.ink(f"M{x - 8},{y + 4} C{x - 8},{y - 6} {x + 8},{y - 6} {x + 8},{y + 4} M{x - 3},{y - 2} l2,4 M{x + 2},{y - 2} l2,4", "i t")
+    # arms: one reaching out, one holding a baguette aloft like a trophy
+    for pts in ([(170, 168), (132, 190), (96, 186)], [(230, 166), (266, 140), (282, 98)]):
+        d, _ = p.tube(pts, 22, 16)
+        p.wash(d, robe, 0.92)
+        p.ink(d)
+    p.wash(p.circle(90, 186, 9), ZSKIN, 0.97)
+    p.ink(p.circle(90, 186, 9), "i t")
+    p.ink("M82,180 l-8,-4 M81,186 l-9,0 M82,192 l-8,4", "i", 'stroke-width="3" stroke="#7d9468"')
+    p.ink("M82,180 l-8,-4 M81,186 l-9,0 M82,192 l-8,4", "i t")
+    bag = "M262,108 L320,22 C326,16 334,22 330,28 L276,116 C270,122 258,116 262,108 Z"
+    p.wash(bag, "#c88a40", 0.97)
+    p.ink(bag)
+    p.ink("M280,84 l10,4 M292,66 l10,4 M304,48 l10,4", "i t")
+    p.wash(p.circle(282, 102, 9), ZSKIN, 0.97)
+    p.ink(p.circle(282, 102, 9), "i t")
+    # head
+    p.wash("M188,140 L212,140 L212,156 L188,156 Z", ZSKIN, 0.97)
+    zombie_head(p, 200, 112, "moan")
+    # a monk's tonsure of wheat
+    p.ink(" ".join(wheat_head(x, 82, 8) for x in (188, 200, 212)), "i t", 'stroke="#a07a2a"')
+    # flour puffs
+    for (x, y, r) in [(150, 212, 7), (246, 300, 8), (176, 340, 9)]:
+        p.top(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#ffffff" opacity=".55"/>')
+    # foreground wheat in front of the hem
+    for x in range(-4, 404, 9):
+        y = 360 + rng.uniform(0, 26)
+        p.top(f'<path d="{wheat_head(x + rng.uniform(-3, 3), y, 12)}" fill="none" stroke="#8a6a2a" stroke-width="1.3"/>')
+    p.top('<text x="22" y="74" font-family="IM Fell English, Georgia, serif" font-style="italic" font-size="30" fill="#2b1d14" transform="rotate(-6 22 74)">GRAAAINS…</text>')
+    p.save("the-grain-dead.svg")
+
+
+# =============================================================================
+# 18. The Brain Snob — zombie + food critic
+# =============================================================================
+def the_brain_snob():
+    p = Plate(19)
+    rng = p.rng
+    tux = "#26222a"
+    # burgundy dining room
+    p.wash("M0,0 L400,0 L400,300 L0,300 Z", "#6a2e38", 0.5)
+    bg_lines(p, "M0,210 L400,210 M0,216 L400,216 " + " ".join(f"M{x},216 L{x},300" for x in range(0, 400, 50)), 0.35)
+    # framed portrait of himself, alive, on the wall
+    frame = "M290,40 L366,40 L366,138 L290,138 Z"
+    p.wash(frame, "ochre", 0.9)
+    p.wash("M298,48 L358,48 L358,130 L298,130 Z", "#4a3a3a", 0.9)
+    p.wash("M314,130 C314,98 342,98 342,130 Z", "#d9b48a", 0.95)
+    p.wash(p.circle(328, 84, 12), "#e3bf98", 0.97)
+    p.ink(frame + " M298,48 L358,48 L358,130 L298,130 Z", "i t")
+    p.ink("M322,82 a3,3 0 1,0 0.1,0 M320,92 q8,4 16,0", "i t")
+    # candles
+    for x in (40, 100):
+        p.wash(f"M{x - 4},230 L{x + 4},230 L{x + 4},296 L{x - 4},296 Z", "#f3efe4", 0.95)
+        p.ink(f"M{x - 4},230 L{x + 4},230 L{x + 4},296 L{x - 4},296 Z", "i t")
+        p.top(f'<circle cx="{x}" cy="220" r="14" fill="url(#firehalo)"/><path d="M{x},212 C{x + 5},220 {x + 3},228 {x},228 C{x - 3},228 {x - 5},220 {x},212 Z" fill="#f3b03a"/>')
+
+    # tuxedo torso, behind the table
+    tor = "M140,166 L260,166 C272,210 274,260 270,302 L130,302 C126,260 128,210 140,166 Z"
+    p.wash(tor, tux, 0.95)
+    p.ink(tor)
+    shirt = "M184,166 L216,166 L210,302 L190,302 Z"
+    p.wash(shirt, "#f3efe4", 0.97)
+    p.ink(shirt, "i t")
+    p.ink("M184,166 L176,236 L190,302 M216,166 L224,236 L210,302", "i t")
+    # napkin tucked in the collar
+    nap = "M180,170 L220,170 L200,214 Z"
+    p.wash(nap, "#ffffff", 0.97)
+    p.ink(nap, "i t")
+    p.top(f'<path d="M188,166 L200,172 L212,166 L212,178 L200,172 L188,178 Z" fill="#8a1f2a" stroke="{INK}" stroke-width="1"/>')
+    p.top("".join(f'<circle cx="200" cy="{y}" r="2" fill="{INK}"/>' for y in (232, 254, 276)))
+    # arms: one holding the fork up, one holding the scorecard
+    for pts in ([(146, 180), (112, 214), (104, 174)], [(254, 180), (290, 220), (300, 186)]):
+        d, _ = p.tube(pts, 26, 18)
+        p.wash(d, tux, 0.95)
+        p.ink(d)
+    p.wash("M96,178 L112,178 L114,168 L94,168 Z", "#f3efe4", 0.97)
+    p.ink("M96,178 L112,178 L114,168 L94,168 Z", "i t")
+    p.wash(p.circle(104, 160, 9), ZSKIN, 0.97)
+    p.ink(p.circle(104, 160, 9), "i t")
+    p.ink("M104,150 L100,92 M94,96 L94,80 M100,94 L100,78 M106,94 L106,80 M94,96 C94,102 106,102 106,94", "i", 'stroke="#c3cad0" stroke-width="2.4"')
+    p.ink("M104,150 L100,92 M94,96 L94,80 M100,94 L100,78 M106,94 L106,80", "i t")
+    card = "M286,112 L336,104 L344,170 L294,178 Z"
+    p.wash(card, "#fffbe8", 0.97)
+    p.ink(card)
+    p.wash(p.circle(300, 182, 9), ZSKIN, 0.97)
+    p.ink(p.circle(300, 182, 9), "i t")
+    p.top('<g transform="rotate(-8 314 140)"><text x="315" y="132" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="22" fill="#8a1f2a">1/10</text>'
+          '<text x="315" y="150" text-anchor="middle" font-family="IM Fell English, Georgia, serif" font-style="italic" font-size="9.5" fill="#2b1d14">too simple</text>'
+          '<path d="M296,156 L334,156" stroke="#8a1f2a" stroke-width="1.2"/></g>')
+    # head with monocle
+    p.wash("M188,140 L212,140 L212,170 L188,170 Z", ZSKIN, 0.97)
+    zombie_head(p, 200, 112, "sneer", hair=False)
+    p.ink("M178,88 C186,80 204,80 214,84", "i", 'stroke="#2b2b2b" stroke-width="5"')  # slicked hair
+    p.top(f'<circle cx="190" cy="109" r="9" fill="#ffffff" fill-opacity=".25" stroke="#d4a23a" stroke-width="2"/>'
+          f'<path d="M181,112 C170,130 172,150 180,166" fill="none" stroke="#d4a23a" stroke-width="1"/>'
+          f'<path d="M180,98 L196,96" stroke="{INK}" stroke-width="2"/>')
+
+    # the table
+    table = "M0,300 L400,300 L400,400 L0,400 Z"
+    p.wash(table, "#f3efe4", 0.97)
+    p.ink("M0,300 L400,300", "i")
+    bg_lines(p, "M60,300 C64,340 56,370 62,400 M180,300 C186,340 178,370 184,400 M300,300 C306,340 298,370 304,400", 0.25)
+    # plate, the rejected brain, the cloche
+    p.wash("M130,326 C130,310 270,310 270,326 C270,342 130,342 130,326 Z", "#ffffff", 0.97)
+    p.ink("M130,326 C130,310 270,310 270,326 C270,342 130,342 130,326 Z M150,326 C150,316 250,316 250,326 C250,336 150,336 150,326 Z", "i t")
+    brain = "M174,322 C170,306 186,298 196,304 C202,296 220,298 224,308 C234,310 232,326 222,328 L180,330 C172,330 170,326 174,322 Z"
+    p.wash(brain, "#e0a0a0", 0.97)
+    p.ink(brain, "i t")
+    p.ink("M186,312 c4,-4 8,2 12,-2 M196,322 c4,-6 10,0 14,-4 M206,308 c2,4 8,4 10,0", "i t")
+    p.top('<g transform="rotate(-24 296 294)"><path d="M262,300 C262,266 330,266 330,300 Z" fill="#c3cad0" stroke="#2b1d14" stroke-width="1.6"/>'
+          '<circle cx="296" cy="270" r="4" fill="#c3cad0" stroke="#2b1d14" stroke-width="1.2"/>'
+          '<path d="M256,300 L336,300" stroke="#2b1d14" stroke-width="2"/><path d="M274,286 C276,278 284,274 292,272" stroke="#ffffff" stroke-width="2" fill="none" opacity=".8"/></g>')
+    # a glass of wine
+    p.top('<path d="M38,322 C38,344 66,344 66,322 Z" fill="#8a1f2a" opacity=".85"/>'
+          '<path d="M34,306 C32,350 70,350 68,306 Z M51,346 L51,372 M38,374 L64,374" fill="none" stroke="#2b1d14" stroke-width="1.4"/>')
+    p.top('<text x="200" y="384" text-anchor="middle" font-family="IM Fell English, Georgia, serif" font-style="italic" font-size="18" fill="#2b1d14">“A barbarian? Send it back.”</text>')
+    p.save("the-brain-snob.svg")
+
+
+# =============================================================================
+# 19. The Brainstormer — zombie + consultant
+# =============================================================================
+def the_brainstormer():
+    p = Plate(20)
+    rng = p.rng
+    notes = ["#f6e06a", "#f4a6b8", "#9fd6c8", "#f6c06a"]
+    # office wall and carpet
+    p.wash("M0,0 L400,0 L400,300 L0,300 Z", "#d8d2c0", 0.55)
+    p.wash("M0,300 L400,300 L400,400 L0,400 Z", "#8a8f94", 0.55)
+    bg_lines(p, "M0,300 L400,300", 0.6)
+    # whiteboard (all wash / top so the zombie never gets drawn over)
+    p.wash("M16,36 L244,36 L244,236 L16,236 Z", "#9aa3ab", 0.95)
+    p.wash("M24,44 L236,44 L236,228 L24,228 Z", "#ffffff", 0.97)
+    p.wash("M16,236 L244,236 L244,244 L16,244 Z", "#9aa3ab", 0.95)
+    bg_lines(p, "M16,36 L244,36 L244,244 L16,244 Z M24,44 L236,44 L236,228 L24,228 Z", 0.8, 1.4)
+    p.top('<text x="130" y="82" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="30" fill="#c8453a">BRAINS</text>'
+          '<text x="190" y="78" font-family="IM Fell English, Georgia, serif" font-style="italic" font-size="20" fill="#3a6aa0" transform="rotate(-10 190 78)">torm!</text>'
+          '<path d="M70,90 C110,98 160,98 200,88" stroke="#3a6aa0" stroke-width="2" fill="none"/>'
+          '<path d="M60,120 L96,164 M60,164 L96,120" stroke="#2b1d14" stroke-width="1.2" opacity=".0"/>'
+          '<path d="M128,104 C140,120 150,130 168,140" stroke="#2b1d14" stroke-width="1.4" fill="none" marker-end=""/>'
+          '<path d="M162,134 L168,140 L160,142" stroke="#2b1d14" stroke-width="1.4" fill="none"/>')
+    labels = [("SYNERGY", 46, 108, -6), ("PIVOT?", 168, 144, 5), ("EAT", 40, 170, 4), ("BRAINS", 102, 182, -3), ("Q3", 186, 190, -8), ("LEVERAGE", 92, 130, 3)]
+    for i, (txt, x, y, r) in enumerate(labels):
+        c = notes[i % len(notes)]
+        p.top(f'<g transform="rotate({r} {x + 22} {y + 16})"><rect x="{x}" y="{y}" width="46" height="34" fill="{c}" stroke="#2b1d14" stroke-width=".7"/>'
+              f'<text x="{x + 23}" y="{y + 21}" text-anchor="middle" font-family="Georgia, serif" font-size="{9 if len(txt) > 6 else 10}" fill="#2b1d14">{txt}</text></g>')
+    p.top('<path d="M56,126 L80,178 M86,206 L140,214" stroke="#2b1d14" stroke-width="1" stroke-dasharray="3 3" fill="none"/>')
+    # wilted office plant
+    pot = "M356,340 L386,340 L382,376 L360,376 Z"
+    p.wash(pot, "#b86a3a", 0.95)
+    p.ink(pot)
+    p.ink("M371,340 C370,320 366,310 356,306 M371,340 C374,320 380,314 392,316 M371,340 C371,326 372,316 368,300", "i t", 'stroke="#6a7a3a" stroke-width="2"')
+
+    # the zombie consultant
+    for leg, shoe in (("M272,286 L266,370 L290,370 L294,290 Z", "M258,368 L292,368 L292,380 L254,380 Z"),
+                      ("M304,290 L308,370 L332,370 L326,286 Z", "M306,368 L340,368 L344,380 L306,380 Z")):
+        p.wash(leg, "#4a4e5a", 0.95)
+        p.ink(leg)
+        p.wash(shoe, "#3a2a20", 0.97)
+        p.ink(shoe)
+    shirt = "M260,166 L340,166 C350,210 348,260 342,294 L258,294 C252,260 250,210 260,166 Z"
+    p.wash(shirt, "#a8c4dc", 0.95)
+    p.hatch(shirt, angle=90, gap=7, bbox=(250, 164, 350, 296))
+    p.ink(shirt)
+    p.ink("M258,288 L342,288", "i", 'stroke="#2b2b2b" stroke-width="5"')
+    p.wash("M296,170 L304,170 L308,250 L300,262 L292,250 Z", "#c8453a", 0.95)
+    p.ink("M296,170 L304,170 L308,250 L300,262 L292,250 Z", "i t")
+    p.ink("M280,168 L300,184 L320,168", "i t")
+    # lanyard + badge
+    p.ink("M276,170 L292,236 M324,170 L308,236", "i t", 'stroke="#3a6aa0" stroke-width="2"')
+    badge = "M286,236 L314,236 L314,262 L286,262 Z"
+    p.wash(badge, "#ffffff", 0.97)
+    p.ink(badge, "i t")
+    p.top('<rect x="286" y="236" width="28" height="8" fill="#c8453a"/>'
+          '<text x="300" y="242.5" text-anchor="middle" font-family="Georgia, serif" font-size="5" fill="#ffffff">HELLO</text>'
+          '<text x="300" y="255" text-anchor="middle" font-family="Georgia, serif" font-size="7.5" fill="#2b1d14">BRENT</text>')
+    # arms: one pointing the marker at the board, one on his hip
+    d, _ = p.tube([(264, 180), (238, 160), (256, 120)], 22, 16)
+    p.wash(d, "#a8c4dc", 0.95)
+    p.ink(d)
+    p.wash(p.circle(258, 112, 9), ZSKIN, 0.97)
+    p.ink(p.circle(258, 112, 9), "i t")
+    p.top('<g transform="rotate(-30 252 98)"><rect x="248" y="78" width="8" height="26" rx="2" fill="#3a6aa0" stroke="#2b1d14" stroke-width="1"/><path d="M249,78 L252,72 L255,78 Z" fill="#2b1d14"/></g>')
+    d, _ = p.tube([(336, 180), (362, 222), (338, 262)], 22, 16)
+    p.wash(d, "#a8c4dc", 0.95)
+    p.ink(d)
+    p.wash(p.circle(336, 264, 9), ZSKIN, 0.97)
+    p.ink(p.circle(336, 264, 9), "i t")
+    # head
+    p.wash("M288,140 L312,140 L312,170 L288,170 Z", ZSKIN, 0.97)
+    zombie_head(p, 300, 112, "grin")
+    # sticky notes stuck to him
+    for (txt, x, y, r, c) in [("IDEA!", 280, 70, -12, notes[0]), ("ACTION ITEM", 318, 196, 10, notes[1]), ("CIRCLE BACK", 260, 302, -6, notes[2])]:
+        p.top(f'<g transform="rotate({r} {x + 16} {y + 12})"><rect x="{x}" y="{y}" width="32" height="24" fill="{c}" stroke="#2b1d14" stroke-width=".7"/>'
+              f'<text x="{x + 16}" y="{y + 15}" text-anchor="middle" font-family="Georgia, serif" font-size="{6.5 if len(txt) < 7 else 4.6}" fill="#2b1d14">{txt}</text></g>')
+    # notes fluttering on the floor
+    for _ in range(6):
+        x, y, r = rng.uniform(20, 240), rng.uniform(318, 384), rng.uniform(-40, 40)
+        p.top(f'<rect x="{x:.0f}" y="{y:.0f}" width="16" height="12" fill="{rng.choice(notes)}" stroke="#2b1d14" stroke-width=".6" transform="rotate({r:.0f} {x + 8:.0f} {y + 6:.0f})"/>')
+    p.save("the-brainstormer.svg")
+
+
 if __name__ == "__main__":
     gelycanthrope()
     lanternmaw()
@@ -1834,3 +2124,6 @@ if __name__ == "__main__":
     werewoof()
     gary()
     brie_canthrope()
+    the_grain_dead()
+    the_brain_snob()
+    the_brainstormer()
