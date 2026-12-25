@@ -104,6 +104,29 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.15; margin: 0 0 .4em; }
 .lore li { margin-bottom: .4rem; }
 .lore li::marker { font-family: var(--display); color: var(--rule); }
 
+/* ---------- at the table ---------- */
+.table-guide { margin-top: 2.6rem; padding-top: 1.4rem; border-top: 3px double var(--parch-3); }
+.table-guide h2 { margin: 0; font-size: 1.6rem; }
+.tg-intro { font: italic 1.1rem/1.5 var(--hand); color: var(--ink-soft); margin: .3rem 0 1rem; }
+.tg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.6rem; }
+@media (max-width: 760px) { .tg-grid { grid-template-columns: 1fr; } }
+.tg-card, .tg-clues { background: rgba(253, 241, 220, .55); border: 1px solid var(--parch-3); padding: .7rem 1rem .4rem; box-shadow: var(--shadow); }
+.table-guide h3 {
+  font-size: .95rem; letter-spacing: .1em; text-transform: uppercase; color: var(--rule);
+  border-bottom: 1px solid var(--parch-3); padding-bottom: .2rem; margin: 0 0 .4rem;
+}
+.tg-card ul { margin: .3rem 0 .4rem; padding-left: 1.1rem; }
+.tg-card li { margin-bottom: .4rem; }
+.tg-clues { margin-top: 1rem; }
+.tg-clues .hint { margin: .2rem 0 .5rem; }
+.tg-clues ol { list-style: none; padding: 0; margin: 0 0 .4rem; }
+.tg-clues li { margin-bottom: .5rem; padding-left: .2rem; }
+.tg-clues .stage {
+  display: inline-block; font: 600 .7rem var(--display); letter-spacing: .08em; text-transform: uppercase;
+  color: #fdf1dc; background: var(--verd); padding: .1rem .45rem; margin-right: .35rem; border-radius: 2px; vertical-align: .1em;
+}
+.field-label small { font: italic .85rem var(--hand); text-transform: none; letter-spacing: 0; color: var(--ink-soft); margin-left: .3rem; }
+
 /* ---------- stat block (5e-style) ---------- */
 .statblock {
   font: 16px/1.4 var(--body);

@@ -24,6 +24,18 @@ Drafts you save in the Lab live in your browser only. To put them on the live si
 
 Uploaded art is embedded in the JSON as an image. For big images, move them into `art/` and point the `art` field at the file instead.
 
+## At the Table: running a monster
+
+Each monster page can end with an **At the Table** section for the game master:
+
+- **Talking & Interacting**: ways to handle it without a fight.
+- **How It Fights**: what it does each round.
+- **How to Beat It**: weaknesses the players can discover.
+- **Retreat & Surrender**: what makes it back off or give up.
+- **Clues for Your Players**: hints in the order you'd reveal them. Each clue has a stage, such as Rumor, Sign, Lore DC 12, Social, Prop or In the fight. Give every weakness more than one clue, because players will miss some of them.
+
+You can edit all of these in the editor. In `js/my-monsters.js` they're stored under `table: { interact, tactics, defeat, retreat, clues: [{ name, text }] }`.
+
 ## Understanding free-text creatures
 
 `js/custom.js` matches keywords in a typed name to themes such as dragon, frost, fiend, animated object or beast. When a name matches two themes, the gene pools blend (for example, "Ice Dragon"). If nothing matches, the Lab makes a stable guess. Add keywords or themes there to teach it new creatures.

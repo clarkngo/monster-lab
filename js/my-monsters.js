@@ -99,6 +99,49 @@ export const MY_MONSTERS = [
         "The Honeyed Dead was the queen's rival in life. She has sent a swarm of bees to drag Tissuhotep home for a proper burial, but the bees keep getting stuck."
       ]
     },
+    table: {
+      "interact": [
+        "She can't stand dirt. A character who washes their hands thoroughly in front of her (it takes an action) is spared unless they attack her, and she may even nod approvingly.",
+        "She'll bargain for cleaning supplies. Good soap, a scrubbing brush or a promise to fix the sewer's drainage can buy safe passage, or information about what else lives down there.",
+        "Her trigger is tracked-in filth. Anyone who wipes their boots before entering her lair starts the scene on her good side."
+      ],
+      "tactics": [
+        "She opens with Overpowering Freshness every turn, then Slams whoever is muddiest.",
+        "She uses Cling Wrap on spellcasters first. A wipe over the mouth stops verbal spells.",
+        "She punishes anyone who backs away with Wipe Down, and she uses Fresh Wipe as soon as she's bloodied."
+      ],
+      "defeat": [
+        "Cold damage freezes her stiff: she can't move, and attacks against her have advantage. Ray of Frost or a bucket of ice works wonders.",
+        "Fire won't light her, since she's resistant and always damp. The party has to dry her wipes out first.",
+        "Destroying her isn't enough. The party must fish her wrappings out of the drain and dry them in a forge for an hour, or she re-forms in a sewer within ten days."
+      ],
+      "retreat": [
+        "Below a quarter of her hit points, she slithers into the nearest drain to re-form later, unless every drain nearby is blocked.",
+        "If the lair becomes truly clean (for example after a Prestidigitation cleaning spree), she loses her sense of purpose and stops fighting."
+      ],
+      "clues": [
+        {
+          "name": "Rumor",
+          "text": "Sewer workers say something down there 'cleans you whether you like it or not', and that anyone who washes up first comes back fine."
+        },
+        {
+          "name": "Sign",
+          "text": "Sewer walls scrubbed spotless in a strangely neat path, a lingering smell of cucumber and aloe, and discarded wipes stiff with frost near an ice-merchant's drain."
+        },
+        {
+          "name": "Lore DC 13",
+          "text": "Religion or History: a mummy's wrappings anchor its spirit. A mummy whose wrappings are never dry can't be burned, so it has to be frozen, or dried out first."
+        },
+        {
+          "name": "In the fight",
+          "text": "Frost makes her wrappings visibly stiffen and crackle as she slows. Fire just sizzles off her and steams."
+        },
+        {
+          "name": "Aftermath",
+          "text": "Her wipes twitch and start sliding toward the drain. A quick player can grab them, and an NPC blacksmith mentions how hot the forge runs."
+        }
+      ]
+    },
     tags: ["undead", "sewer", "mummy", "comedic", "urban"]
   },
 
@@ -200,6 +243,49 @@ export const MY_MONSTERS = [
         "Astronomers predict a solar eclipse next week. Nobody knows what Solarstein will do when the sun goes out at noon, but Dr. Voltmeyer's notes contain one underlined word: 'RUN.'",
         "A storm wizard wants to 'fix' the creature with a proper bolt of lightning. Given its Power Surge, this would be a very bad idea.",
         "Its bolts are rusting through. A tinker can replace them, but Solarstein has to hold still for 8 hours, in the dark, and someone has to convince it."
+      ]
+    },
+    table: {
+      "interact": [
+        "It isn't hostile, just protective of its sunlight. Step out of its light and it will usually go back to basking.",
+        "At dusk it shambles toward any light. A lantern can lead it anywhere, including away from a village or into a trap.",
+        "It responds to kindness like a big dog. Polishing its panels counts as friendship."
+      ],
+      "tactics": [
+        "By day it charges, Slams, and opens with Solar Beam down a line of enemies. Then it uses Sunbathe to heal.",
+        "It flashes sunlight back at archers with Glare, so ranged attackers have a hard time.",
+        "At night it is slow and clumsy. It will try to fight next to a fire or lighthouse."
+      ],
+      "defeat": [
+        "Fight it at night, underground, or under cloud cover (Fog Cloud, Darkness or a storm). In darkness it is badly weakened, and after an hour it shuts down entirely.",
+        "Wrench its Rusted Bolts loose: the shoulder bolt costs it an attack, the knee bolt slows it, and the neck bolt removes its reactions. A DC 16 Athletics check does it, or DC 14 with tools.",
+        "Never use radiant damage, because it heals it. Lightning makes it go berserk, which is dangerous, but it can be used to turn it on someone else."
+      ],
+      "retreat": [
+        "If its panels are covered or shaded for more than a round, it panics and lumbers back to open ground.",
+        "When its Backup Battery starts beeping, it heads for the nearest light source and ignores the party."
+      ],
+      "clues": [
+        {
+          "name": "Rumor",
+          "text": "Farmers say there's a 'scarecrow' that turns to face the sun all day and goes completely still at night."
+        },
+        {
+          "name": "Sign",
+          "text": "Fields where every shade tree has been smashed, and a trail of rust flakes and heavy footprints leading toward the lighthouse at sunset."
+        },
+        {
+          "name": "Journal",
+          "text": "Dr. Voltmeyer's notes: 'Eclipse next week. RUN.' and 'Note to self: tighten the neck bolt. It keeps creaking.'"
+        },
+        {
+          "name": "Lore DC 12",
+          "text": "Arcana: sun-glass absorbs light. Holy light would feed it, not hurt it."
+        },
+        {
+          "name": "In the fight",
+          "text": "When a cloud passes over, its chest gauge drops a bar and it sags. Its bolts squeal with every swing, and one looks nearly rusted through."
+        }
       ]
     },
     tags: ["construct", "solar", "flesh golem", "comedic", "sun"]
@@ -305,6 +391,49 @@ export const MY_MONSTERS = [
         "Every autumn he holds a Garlic Festival for the village and pays for everything. The villagers love it. Nobody has noticed that the guest list gets one name shorter each year."
       ]
     },
+    table: {
+      "interact": [
+        "He's courteous, lonely and miserable. He would much rather talk than fight, especially to anyone who says 'bless you'.",
+        "He'll trade information about the local vampire coven for any hope of a cure, such as an antihistamine, a rare herb or a sympathetic healer.",
+        "He can become a reluctant ally against other vampires. His garlic aura burns them."
+      ],
+      "tactics": [
+        "He grapples, then bites, and apologizes the whole time.",
+        "He saves Garlic Breath for clustered enemies, and especially for undead.",
+        "He uses Stifle before an important moment, holding his breath to avoid sneezing on his best attack."
+      ],
+      "defeat": [
+        "Garlic does nothing to him, but sunlight, running water and stakes all work as usual.",
+        "His sneezes switch off his Regeneration that turn. That's the moment to hit hard.",
+        "Holy water or radiant damage also stops his healing."
+      ],
+      "retreat": [
+        "If he's in sunlight or hit by radiant damage, he flees to his manor and sends a formal note of apology.",
+        "If anyone shows real kindness, like offering a handkerchief, he stops fighting altogether."
+      ],
+      "clues": [
+        {
+          "name": "Rumor",
+          "text": "Villagers say the old garlic fields can't be harvested because 'the Count sneezes at anyone who tries'."
+        },
+        {
+          "name": "Sign",
+          "text": "Garlic bulbs sprouting in a ring around a crumbling manor, a constant distant sneezing, and dead vampire bats in the field."
+        },
+        {
+          "name": "Lore DC 12",
+          "text": "Religion: vampires' regeneration stops when they're distracted or burned by holy power. Anything that interrupts him helps."
+        },
+        {
+          "name": "Social",
+          "text": "The innkeeper mentions he once spared her son because the boy said 'bless you'."
+        },
+        {
+          "name": "In the fight",
+          "text": "Right before he sneezes, his eyes water and he inhales sharply, which gives away when his Regeneration is about to fail."
+        }
+      ]
+    },
     tags: ["vampire", "undead", "garlic", "comedic", "allergy"]
   },
 
@@ -408,6 +537,49 @@ export const MY_MONSTERS = [
         "A prankster plans to swap the Count's sunscreen for mayonnaise. The party has to decide whether to stop them or sell tickets."
       ]
     },
+    table: {
+      "interact": [
+        "He's vain. Compliments on his tan, sunglasses or physique buy time, and possibly a favor.",
+        "He's always worried about his sunscreen supply. Anyone who controls the alchemist (or her stock) controls him.",
+        "Offering to 'do his back' is a classic trick. He's suspicious of it, but tempted."
+      ],
+      "tactics": [
+        "He fights in daylight, where nobody expects a vampire, and uses Dazzling Smile to charm a bodyguard.",
+        "He uses Sunscreen Spray to blind attackers and make the ground slippery.",
+        "He spends a turn on Reapply as soon as his coverage drops to Patchy."
+      ],
+      "defeat": [
+        "Wear off his sunscreen. Make him Dash twice in a row so he sweats, get him wet, or shove him into the sea. Once it's Gone, sunlight burns him.",
+        "Aim for the back of his neck. Missed a Spot deals extra radiant damage in sunlight.",
+        "Steal or ruin his last bottle (spiking it with mayonnaise is optional)."
+      ],
+      "retreat": [
+        "When his coverage hits Gone, he sprints for shade, a cave or the nearest cellar.",
+        "If his parasol breaks or his bottle is lost, he abandons the fight to find more sunscreen."
+      ],
+      "clues": [
+        {
+          "name": "Rumor",
+          "text": "Lifeguards say a pale tourist in sunglasses never goes in the water, and never seems to tan."
+        },
+        {
+          "name": "Sign",
+          "text": "Sunbathers who fell asleep on the beach are found drained, with a faint smell of coconut. There are greasy, lotion-slick footprints in the sand."
+        },
+        {
+          "name": "Social",
+          "text": "The alchemist's ledger lists a standing order: 'S.P.F., Count. Sunstone lotion, 40 bottles monthly. Late payer.'"
+        },
+        {
+          "name": "Lore DC 13",
+          "text": "Arcana: sunstone lotion breaks down when wet or sweated off, and nobody can reach the back of their own neck."
+        },
+        {
+          "name": "In the fight",
+          "text": "After he runs, his skin starts to smoke at the edges. A red, sizzling patch on the back of his neck smells like bacon."
+        }
+      ]
+    },
     tags: ["vampire", "undead", "beach", "comedic", "sun"]
   },
 
@@ -501,6 +673,49 @@ export const MY_MONSTERS = [
         "It is halfway through a sentence that will reveal the location of the vampire lord's lair. It started the sentence last Tuesday."
       ]
     },
+    table: {
+      "interact": [
+        "He's gentle and very slow. Holding a conversation takes an evening, but he knows where the vampire lord lives (that sentence started last Tuesday).",
+        "Carrying him to his coffin, 200 yards away, earns his eternal gratitude, though it takes a strong back.",
+        "An invitation inside is a binding promise. Just remember he'll arrive in forty years."
+      ],
+      "tactics": [
+        "He acts only every other round. In between, he finishes what he started.",
+        "He uses Contagious Yawn to make the party drowsy, then starts a Long Bite on whoever falls asleep.",
+        "He hangs from rafters and branches, still as moss, until something sleeps nearby."
+      ],
+      "defeat": [
+        "Stay awake and keep moving. Anyone awake and free can step out of the Long Bite before it lands.",
+        "Hit hard on his off rounds. He can't respond.",
+        "Dawn catches him every single day. His mossy coat only halves the sunlight damage, it doesn't stop it."
+      ],
+      "retreat": [
+        "Technically he's always retreating toward his coffin. He just never gets there.",
+        "If he's hit by sunlight or radiant damage, he lets go of his branch and drops, then lies there, deeply offended."
+      ],
+      "clues": [
+        {
+          "name": "Rumor",
+          "text": "A village elder says one villager has gone missing every decade for two hundred years, always someone who fell asleep outdoors."
+        },
+        {
+          "name": "Sign",
+          "text": "A mossy bundle hangs in the town square. Each day it's in a slightly different spot, and it's moving toward the cemetery."
+        },
+        {
+          "name": "Lore DC 11",
+          "text": "Religion: a vampire's bite needs a helpless victim. Stay awake and free, and it can't feed."
+        },
+        {
+          "name": "Social",
+          "text": "A child mentions the 'moss-man' who said 'Gooood…' last week and hasn't finished the sentence yet."
+        },
+        {
+          "name": "In the fight",
+          "text": "His jaw opens so slowly that the party sees the bite coming a full turn ahead. Make sure they notice."
+        }
+      ]
+    },
     tags: ["vampire", "undead", "sloth", "comedic", "slow"]
   },
 
@@ -588,6 +803,49 @@ export const MY_MONSTERS = [
         "A noblewoman has 'adopted' a stray Pomeranian and refuses to give it back. The mercenary company is about to declare war on her estate.",
         "The captain wants a cure. His soldiers secretly don't, because full-moon nights are the only nights he lets them have a day off.",
         "A rival company has learned his secret and plans to attack on the next full moon. They have not thought through what happens if he bites them."
+      ]
+    },
+    table: {
+      "interact": [
+        "He's a dog, so treats, belly rubs and a ball all work. Getting him to accept them takes a DC 14 Animal Handling check, because his pride is involved.",
+        "His soldiers adore him and will negotiate for his safe return. They'll pay to have him babysat on full-moon nights.",
+        "At dawn he's Captain Fangwell again, a deadly mercenary who remembers everyone who was kind to him."
+      ],
+      "tactics": [
+        "He always attacks the largest creature present, then latches onto its ankle and won't let go.",
+        "He uses Zoomies to trip people and Ferocious Display to stop reactions.",
+        "His yapping means nobody nearby can rest, all night long."
+      ],
+      "defeat": [
+        "Silver hurts him. Nonmagical weapons that aren't silvered don't.",
+        "Pick him up: a DC 14 Dexterity check to grab the fluff. Then put him in a bag, a crate or a hat box.",
+        "The kindest win is to keep him safe and occupied until dawn."
+      ],
+      "retreat": [
+        "He never retreats, because he's fearless (immune to frightened). But a thrown stick or squeaky toy takes priority over combat.",
+        "At dawn he turns back into an embarrassed seven-foot mercenary, who calls a truce immediately."
+      ],
+      "clues": [
+        {
+          "name": "Rumor",
+          "text": "The Iron Jackals always take three nights off around the full moon, and nobody will say why."
+        },
+        {
+          "name": "Sign",
+          "text": "Tiny paw prints leading out of a giant, empty suit of armor. The captain's tent has a little bed inside an upturned helmet."
+        },
+        {
+          "name": "Social",
+          "text": "A drunk soldier mutters, 'Just don't call him cute,' then refuses to explain."
+        },
+        {
+          "name": "Lore DC 12",
+          "text": "Nature: a lycanthrope's curse can thin out if it passes through a smaller creature. A Pomeranian is about as small as they come."
+        },
+        {
+          "name": "In the fight",
+          "text": "His shadow on the wall is a huge wolf, but the thing biting your ankle weighs six pounds. Silver makes him yelp."
+        }
       ]
     },
     tags: ["werewolf", "lycanthrope", "dog", "comedic", "tiny"]
@@ -681,6 +939,49 @@ export const MY_MONSTERS = [
         "Gary has found a serious discrepancy in the local baron's tax records. He has the evidence, but only until dawn, when he'll forget all of it and eat the paperwork.",
         "A werewolf hunter tracks the 'beast of Hollowpine' and finds Gary instead. Gary would like to talk to the hunter about his licensing fees.",
         "The pack wants him cured. Gary is hurt, and he has drafted a twelve-page response."
+      ]
+    },
+    table: {
+      "interact": [
+        "He genuinely wants to help. Ask for his advice and he's yours for an hour. Ask about his gutters and he's yours for the night.",
+        "He can audit anything. He'll spot fraud, forged documents and lies about expenses with his wolf's nose.",
+        "The pack wants him cured. Gary is hurt by this and wants a mediator."
+      ],
+      "tactics": [
+        "He doesn't really fight. He starts conversations with Have You Got a Minute?",
+        "He puts the most dangerous-looking creature to sleep with Pension Pitch.",
+        "He corrects people mid-attempt with Actually…, and the rest of the time he swings a rolled-up ledger."
+      ],
+      "defeat": [
+        "He's a CR 1 middle-aged man in a cardigan. Fighting him is easy and feels terrible.",
+        "Make up an urgent appointment. Leaving politely is always an option.",
+        "Wait for dawn, when he turns back into a perfectly pleasant wolf."
+      ],
+      "retreat": [
+        "If anyone mentions his knees or his back, he sits down for the rest of the scene.",
+        "If he's threatened, he leaves, but he'll write a formal complaint."
+      ],
+      "clues": [
+        {
+          "name": "Rumor",
+          "text": "The Hollowpine wolves have been seen at the village gate on full-moon nights, whining to be let in."
+        },
+        {
+          "name": "Sign",
+          "text": "A neat spreadsheet scratched into the dirt of the clearing, a mug on a stump, and claw-marks reading 'AGENDA'."
+        },
+        {
+          "name": "Social",
+          "text": "The village tax assessor has been missing since last winter. His last report mentions 'an alarmingly attentive wolf'."
+        },
+        {
+          "name": "Lore DC 13",
+          "text": "Nature or Arcana: lycanthropy can pass 'backward' if the bitten creature is magically stronger, which is rare and always awkward."
+        },
+        {
+          "name": "In the fight",
+          "text": "The wolves fight terribly while trying not to make eye contact with him. The real threat is the agenda."
+        }
       ]
     },
     tags: ["werewolf", "reverse lycanthrope", "wolf", "comedic", "middle-aged"]
@@ -781,6 +1082,49 @@ export const MY_MONSTERS = [
         "An astronomer is predicting a 'cheese moon', an unusually yellow full moon. Fennimore has asked the party to tie him up somewhere far from any dairy."
       ]
     },
+    table: {
+      "interact": [
+        "In human form, Fennimore is warm, generous and an expert on cheese. He's a great source of information about the town.",
+        "He'll help anyone who promises to keep whole wheels away from him during festival season.",
+        "Pre-sliced cheese is safe to offer. A whole wheel is the trigger."
+      ],
+      "tactics": [
+        "He always chases the nearest cheese wheel and attacks whatever stands between him and it.",
+        "He uses Snatch on anyone carrying dairy.",
+        "He Howls at the Wheel to scare off rivals for the cheese."
+      ],
+      "defeat": [
+        "Roll a wheel downhill. Lactose Lunacy forces him to chase it, straight into a pit, net or cage.",
+        "Feed him a whole wheel. Food Coma heals him a little, but then he turns human and falls asleep for an hour.",
+        "Silver or a cheese knife can hurt him. Nothing else nonmagical can."
+      ],
+      "retreat": [
+        "If every visible wheel is gone, he slinks off sniffing for the next one.",
+        "Once fed, he turns back into Fennimore and is very embarrassed."
+      ],
+      "clues": [
+        {
+          "name": "Rumor",
+          "text": "The cheesemonger's shop never sells whole wheels, and he always closes on full-moon nights."
+        },
+        {
+          "name": "Sign",
+          "text": "Gnawed rinds and claw marks on dairy carts, and wolf prints that run straight downhill after something round."
+        },
+        {
+          "name": "Social",
+          "text": "The festival committee quietly moved the cheese-rolling to midday 'for safety reasons'."
+        },
+        {
+          "name": "Lore DC 12",
+          "text": "Arcana: a lycanthrope's curse is tied to the moon. If the curse is confused, anything that looks like a full moon might set it off."
+        },
+        {
+          "name": "In the fight",
+          "text": "Every few seconds he looks past the fighters toward the cheese, drooling. Roll it, and he chases."
+        }
+      ]
+    },
     tags: ["werewolf", "lycanthrope", "cheese", "comedic", "food"]
   },
 
@@ -871,6 +1215,49 @@ export const MY_MONSTERS = [
         "The harvest festival is in three days, and the wheat fields are crawling with Grain Dead. The farmers want the party to bring in the crop before the zombies do.",
         "The necromancer behind it all wants the party's help. If they can teach his army to want brains, he'll pay double. The party could also just let him starve.",
         "A town that follows a strict no-grain diet is the only place in the province that hasn't been attacked. Its leaders have become smug about it."
+      ]
+    },
+    table: {
+      "interact": [
+        "It only wants grain. Anyone who drops their bread can walk through a horde untouched.",
+        "The necromancer who raised them would love help turning them into a real army, and he pays well. The party gets to decide whether that's a good idea.",
+        "A sack of flour thrown into a mill buys an hour of quiet as the horde gathers inside."
+      ],
+      "tactics": [
+        "It goes after whoever carries the most grain, and it Snatches the Bread to heal.",
+        "It grapples with Knead, then Slams the restrained target.",
+        "Every new smell of baking triggers its GRAAAINS moan, which calls every other Grain Dead within a mile."
+      ],
+      "defeat": [
+        "Use bread as bait. A thrown loaf costs it a whole turn, and a baguette counts as two.",
+        "Radiant damage or a critical hit gets past Undead Fortitude.",
+        "Burn down the bakery it's besieging. That's a drastic solution with consequences."
+      ],
+      "retreat": [
+        "Once there's no grain within its Carbsense range, it wanders back to the monastery fields.",
+        "At dawn the horde lines up outside the bakery and waits quietly for opening time."
+      ],
+      "clues": [
+        {
+          "name": "Rumor",
+          "text": "The bakery has been barricaded for a week, but 'they only want the bread'."
+        },
+        {
+          "name": "Sign",
+          "text": "Shambling figures in monks' robes dusted with flour, moaning around the mill, while a sheep walks right past them unharmed."
+        },
+        {
+          "name": "Lore DC 11",
+          "text": "Religion: the dead hunger for what they loved in life. The monks of Saint Crumb loved bread."
+        },
+        {
+          "name": "Social",
+          "text": "The town on a no-grain diet brags that it has never been attacked."
+        },
+        {
+          "name": "In the fight",
+          "text": "The zombies turn to follow whoever smells most like a bakery. Someone's rations are giving them away."
+        }
       ]
     },
     tags: ["zombie", "undead", "bread", "comedic", "vegan"]
@@ -966,6 +1353,49 @@ export const MY_MONSTERS = [
         "The party's wizard needs to get past the Brain Snob, so the barbarian has to explain the plan to them without the zombie overhearing."
       ]
     },
+    table: {
+      "interact": [
+        "He's a critic and he loves to talk. Ask him to rate something and he'll be distracted for minutes.",
+        "Flattery fails; he's heard it all. A genuinely clever argument (Intelligence, not Charisma) earns his respect.",
+        "He can be persuaded that a more 'refined' meal is waiting elsewhere, like the lich's dinner party."
+      ],
+      "tactics": [
+        "He goes straight for the highest-Intelligence target he can reach, and he Sniffs first to make sure.",
+        "He delivers Scathing Review to the whole party, then Tasting Bites the wizard.",
+        "Other zombies follow him and eat whatever he rejects."
+      ],
+      "defeat": [
+        "Send in the barbarian. He ignores anyone with Intelligence 8 or lower, and they get advantage against him.",
+        "Protect the wizard behind a wall of fighters he refuses to engage.",
+        "Radiant damage or a critical hit gets past Undead Fortitude."
+      ],
+      "retreat": [
+        "If no one worth eating is left in reach, he dabs his mouth and leaves.",
+        "Below half hit points, he announces the meal is 'beneath my standards' and leaves, sending the bill to the party."
+      ],
+      "clues": [
+        {
+          "name": "Rumor",
+          "text": "Only the professors at the wizards' academy have been attacked. The failing students walk the halls safely."
+        },
+        {
+          "name": "Sign",
+          "text": "Victims are found with a fork-mark and a small card rating them in stars, and the city guards nearby are untouched."
+        },
+        {
+          "name": "Social",
+          "text": "A dim-witted porter shrugs. 'Walked right past me. Called me pedestrian.'"
+        },
+        {
+          "name": "Lore DC 13",
+          "text": "History: Lord Pickering, the critic, never reviewed a tavern without first looking at the patrons' faces and sniffing."
+        },
+        {
+          "name": "In the fight",
+          "text": "He steps around the barbarian with a sigh, toward the wizard. The pattern is obvious."
+        }
+      ]
+    },
     tags: ["zombie", "undead", "brains", "comedic", "critic"]
   },
 
@@ -1053,6 +1483,211 @@ export const MY_MONSTERS = [
         "Synergy & Associates wants Brent back. He still owes them a quarterly report."
       ]
     },
+    table: {
+      "interact": [
+        "Pitch him an idea. A DC 13 Performance or Persuasion check wins an hour of peace, and he'll even help.",
+        "Ideas must be new. He remembers every one he's ever heard, so each player needs their own pitch.",
+        "He can be redirected: 'This is an amazing opportunity for the dragon's marketing team.'"
+      ],
+      "tactics": [
+        "He pressures the loudest voice, making whoever is talking the most pitch something or get Slammed.",
+        "He shuts down spellcasters with Park It.",
+        "He opens with Sticky Note Storm when outnumbered."
+      ],
+      "defeat": [
+        "Win with ideas. Every good pitch charms him, so a party of bards can resolve the encounter without a fight.",
+        "His Yes, And… gives the party inspiration they can use against him.",
+        "Radiant damage or a critical hit gets past Undead Fortitude."
+      ],
+      "retreat": [
+        "If someone says 'let's take this offline', he leaves to schedule a follow-up that never happens.",
+        "Once he has a full board of sticky notes, he leaves to 'socialize them with stakeholders'."
+      ],
+      "clues": [
+        {
+          "name": "Rumor",
+          "text": "A merchant council has been 'in a meeting' for three weeks, and nobody has come out."
+        },
+        {
+          "name": "Sign",
+          "text": "A trail of sticky notes, every one reading SYNERGY, PIVOT or BRAINS, leading to a door with a sign: 'Workshop in progress'."
+        },
+        {
+          "name": "Social",
+          "text": "A rescued clerk says: 'He only lets you leave if you have an idea. I said \"what if lunch\" and he let me go.'"
+        },
+        {
+          "name": "Lore DC 11",
+          "text": "Religion: an undead creature's hunger mirrors its last obsession. What did Brent want most?"
+        },
+        {
+          "name": "In the fight",
+          "text": "He stops mid-swing whenever someone says 'What if…' Let the players hear it."
+        }
+      ]
+    },
     tags: ["zombie", "undead", "office", "comedic", "meetings"]
+  },
+
+  {
+    id: "the-timeshare-ship",
+    name: "The Timeshare Ship",
+    epithet: "No Obligation*",
+    parents: [
+      "Ghost Ship",
+      "Timeshare Salesman"
+    ],
+    art: "art/the-timeshare-ship.svg",
+    size: "Medium",
+    type: "undead (ghost captain bound to his ship)",
+    alignment: "lawful evil",
+    ac: 13,
+    acNote: "a very confident smile",
+    hp: 97,
+    hpDice: "13d8 + 39",
+    speed: "0 ft., fly 40 ft. (hover; can't leave the ship)",
+    abilities: {
+      str: 7,
+      dex: 14,
+      con: 16,
+      int: 15,
+      wis: 12,
+      cha: 20
+    },
+    saves: "Wis +4, Cha +8",
+    skills: "Deception +11, Insight +4, Persuasion +11",
+    damageResistances: "acid, fire, lightning, thunder; bludgeoning, piercing, and slashing from nonmagical attacks",
+    damageImmunities: "cold, necrotic, poison",
+    conditionImmunities: "charmed, exhaustion, frightened, grappled, paralyzed, petrified, poisoned, prone, restrained",
+    senses: "darkvision 60 ft., passive Perception 11",
+    languages: "Common and every language of every port he has ever docked in",
+    cr: "7",
+    traits: [
+      {
+        name: "Captive Audience",
+        text: "The ship's deck, its cabins and the water within 300 feet of it are the presentation area. When a creature tries to leave the area by any means, including swimming, rowing, flying, teleporting or plane shifting, it instead reappears in a seat at the presentation table in the captain's cabin, holding a complimentary drink. A creature can leave freely once it has sat through the full 90-minute presentation, or once it has said 'no' to the captain three times (see Rebuttal)."
+      },
+      {
+        name: "Complimentary Gift",
+        text: "The first time a creature comes aboard, the captain offers it a free gift, such as a seashell necklace, a monogrammed cutlass or a snow globe of the resort. A creature that accepts has disadvantage on saving throws against Hard Sell for as long as it keeps the gift. The gifts can't be thrown away: they turn up again in the creature's pack."
+      },
+      {
+        name: "Binding Contract",
+        text: "A creature that signs the contract is cursed. For the rest of eternity, it must spend one week of every year aboard the ship as a 'valued owner', where it scrubs decks, serves drinks and helps with the presentations. When the week begins, the signer vanishes wherever it is. Remove Curse ends the contract for one creature. The Fine Print ends every contract."
+      },
+      {
+        name: "Fine Print",
+        text: "Every brochure and contract carries a cancellation clause in microscopic ink (clause 47(b)). A creature can use its action to search for it, finding it with a successful DC 15 Intelligence (Investigation) check. Reading the clause aloud aboard the ship cancels every contract signed there. The captain then takes 22 (4d10) psychic damage, is stunned until the end of his next turn, and can't use Captive Audience for 1 hour."
+      },
+      {
+        name: "Incorporeal Movement",
+        text: "The captain can move through other creatures and objects as if they were difficult terrain. He takes 5 (1d10) force damage if he ends his turn inside an object."
+      },
+      {
+        name: "Ghost Crew",
+        text: "Six spectral salespeople handle refreshments, close the doors and applaud on cue. They use specter statistics, but they attack only creatures that are trying to leave."
+      }
+    ],
+    actions: [
+      {
+        name: "Multiattack",
+        text: "The captain uses Hard Sell, then makes one Withering Handshake attack."
+      },
+      {
+        name: "Withering Handshake",
+        text: "Melee Spell Attack: +8 to hit, reach 5 ft., one creature. Hit: 18 (4d8) necrotic damage, and the target must succeed on a DC 16 Constitution saving throw or its hit point maximum is reduced by the same amount until it finishes a long rest. The captain calls this 'sealing the deal'."
+      },
+      {
+        name: "Hard Sell",
+        text: "One creature that can hear the captain within 30 feet must make a DC 16 Wisdom saving throw. On a failure, it is charmed for 1 minute. While charmed in this way, it must use its action each turn to ask questions about the resort, and it moves toward the presentation table. A creature that stays charmed for three consecutive turns signs the contract. The target can repeat the saving throw at the end of each of its turns, ending the effect on a success."
+      },
+      {
+        name: "Limited-Time Offer (Recharge 5–6)",
+        text: "'This offer expires at sundown!' Each creature of the captain's choice within 60 feet that can hear him must make a DC 16 Wisdom saving throw. On a failure, it takes 27 (6d8) psychic damage and must use its reaction to move up to its speed toward the presentation table. On a success, it takes half as much damage and doesn't move."
+      }
+    ],
+    bonusActions: [
+      {
+        name: "Sweeten the Deal",
+        text: "The captain adds a free extra to his offer, such as a second week, a parrot or a kitchen upgrade. One creature currently charmed by Hard Sell has disadvantage on its next saving throw to end the effect."
+      }
+    ],
+    reactions: [
+      {
+        name: "Rebuttal",
+        text: "When a creature says 'no' to the captain, he can immediately make a counter-offer. The creature must succeed on a DC 16 Wisdom saving throw, or its 'no' doesn't count toward the three it needs to leave."
+      },
+      {
+        name: "Let Me Get My Manager (1/Day)",
+        text: "When the captain drops below half his hit points, he sinks into the floorboards. At the start of his next turn he reappears at the presentation table wearing a much nicer hat, with 25 temporary hit points and a fresh pitch."
+      }
+    ],
+    lore: {
+      summary: "A ghost ship that appears out of the fog offering a free cruise. Its crew won't let you leave until you've sat through the pitch for a holiday home at the bottom of the sea.",
+      origin: "Captain Mortimer Gloam was the most ruthless pirate on the Sapphire Coast, until a storm sent him and his crew to the bottom. They found the afterlife was mostly paperwork. Somewhere down there, Gloam discovered that a signed contract is a stronger chain than any anchor. Now the ship rises from the fog every night with its lanterns blazing, offering a 'no-obligation' cruise to the Coral Locker Resort: one week a year, for eternity, at the bottom of the sea.",
+      habitat: "Fog banks off busy ports, shipping lanes at dusk, and any harbor where sailors are tired, broke and curious about a free drink.",
+      behavior: "He is relentlessly friendly, never raises his voice, and never takes no for an answer, at least not the first two times. The crew are former guests who signed. They are cheerful, glassy-eyed and very good at closing doors. The captain will never attack anyone who sits politely through the presentation, but anyone who tries to leave early discovers how persuasive a dead man can be.",
+      hooks: [
+        "Sailors from the port keep vanishing for exactly one week every year. They come back sunburned and refuse to talk about it.",
+        "The party wins a raffle. The prize is a 'free cruise', and the ticket is printed on very old paper that smells of seawater.",
+        "A nobleman signed the contract while drunk. His week starts in three days, during his daughter's wedding, and he'll pay anything to anyone who finds the cancellation clause.",
+        "A rival ghost ship has started selling 'vacation club memberships' along the same coast. The two crews are in a price war, and the harbor is caught in the middle."
+      ]
+    },
+    table: {
+      interact: [
+        "Sit through the full 90-minute presentation and you can leave freely. The gift you'll be pressed to take is cursed.",
+        "Say 'no' firmly three times. Each 'no' must survive his Rebuttal (a DC 16 Wisdom save), so let a stubborn player be the spokesperson.",
+        "Haggle. He respects a hard bargain, and a DC 18 Persuasion counter-offer can get the party a 'free trial week', which means safe passage on his ship to anywhere on the coast."
+      ],
+      tactics: [
+        "He never attacks first. The ghost crew politely blocks the exits while he works the room.",
+        "He uses Hard Sell on the least patient-looking character, and Sweeten the Deal to keep them hooked.",
+        "If the party tries to leave together, he uses Limited-Time Offer to pull everyone back toward the table."
+      ],
+      defeat: [
+        "Find the Fine Print: a DC 15 Investigation check on any brochure. Reading clause 47(b) aloud cancels every contract, deals psychic damage and stuns him.",
+        "Use force damage, radiant damage, or magical weapons to get past his resistances.",
+        "Lay him to rest. His unfinished business is a single honest sale. Find a drowned sailor's ghost who genuinely wants the timeshare, and Gloam can finally move on."
+      ],
+      retreat: [
+        "If half or more of his ghost crew is destroyed, the ship sinks back into the fog to 'restructure the team'.",
+        "Threaten to report him to the Maritime Guild, or to tell the whole port about the fine print, and he'll let the party go with a tight smile."
+      ],
+      clues: [
+        {
+          name: "Rumor",
+          text: "Dockhands say that a free cruise always costs you one week of every year, and that nobody comes back the same."
+        },
+        {
+          name: "Sign",
+          text: "A fog bank glowing with warm lantern light, music drifting over the water, and a banner reading FREE CRUISE! NO OBLIGATION*. Glossy brochures wash up on the beach the next morning."
+        },
+        {
+          name: "Prop",
+          text: "Hand the players a brochure. On the back, in tiny print, is a line: 'Cancellation terms: see clause 47(b).'"
+        },
+        {
+          name: "Lore DC 14",
+          text: "Religion: ghosts are bound by the rules of their own obsession. A ghost who lives by contracts has to honor contracts, including their escape clauses."
+        },
+        {
+          name: "Social",
+          text: "A sunburned sailor in the tavern mutters, 'Never take the free gift. And whatever you do, don't let him shake your hand.'"
+        },
+        {
+          name: "In the fight",
+          text: "Every time someone says 'no', the captain flinches and counts on his fingers. The players will realize he's keeping score."
+        }
+      ]
+    },
+    tags: [
+      "ghost",
+      "pirate",
+      "ship",
+      "undead",
+      "comedic",
+      "sales"
+    ]
   }
 ];

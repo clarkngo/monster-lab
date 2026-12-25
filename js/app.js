@@ -185,6 +185,36 @@ function loreBlock(m) {
   </section>`;
 }
 
+// "At the Table": how to run the monster — talk, tactics, weaknesses, retreat, and clues.
+const TABLE_PARTS = [
+  ["interact", "Talking & Interacting", "Ways to deal with it without a fight."],
+  ["tactics", "How It Fights", "What it does each round, so it plays like itself."],
+  ["defeat", "How to Beat It", "Weaknesses the players can discover and exploit."],
+  ["retreat", "Retreat & Surrender", "What makes it back off, flee, or give up."],
+];
+const STR_LISTS = new Set(["lore.hooks", ...TABLE_PARTS.map(([k]) => `table.${k}`)]);
+
+function tableBlock(m) {
+  const T = m.table || {};
+  const parts = TABLE_PARTS.map(([k, h]) => [h, (T[k] || []).filter(Boolean)]).filter(([, l]) => l.length);
+  const clues = (T.clues || []).filter((c) => c && (c.name || c.text));
+  if (!parts.length && !clues.length) return "";
+  return `
+  <section class="table-guide" aria-labelledby="tg-h">
+    <h2 id="tg-h">At the Table</h2>
+    <p class="tg-intro">How to run ${esc(m.name)}: ways to talk to it, how it fights, how the party can win, and the clues that let them work it out.</p>
+    ${parts.length ? `<div class="tg-grid">${parts.map(([h, l]) => `
+      <div class="tg-card"><h3>${h}</h3><ul>${l.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}
+    </div>` : ""}
+    ${clues.length ? `
+    <div class="tg-clues">
+      <h3>Clues for Your Players</h3>
+      <p class="hint">Drop these early, in roughly this order, and give each weakness more than one clue. Players miss things, so a second or third clue makes sure they can still find it.</p>
+      <ol>${clues.map((c) => `<li><span class="stage">${esc(c.name || "Clue")}</span> ${esc(c.text)}</li>`).join("")}</ol>
+    </div>` : ""}
+  </section>`;
+}
+
 const STATUS_LABEL = { draft: "Draft", edited: "Unpublished edits", published: "Published" };
 
 function monsterPage(m, { back = "", backLabel = "", actions = "" } = {}) {
@@ -202,7 +232,8 @@ function monsterPage(m, { back = "", backLabel = "", actions = "" } = {}) {
         ${loreBlock(m)}
       </div>
       <div>${statblock(m)}</div>
-    </div>`;
+    </div>
+    ${tableBlock(m)}`;
 }
 
 function card(m, href) {
@@ -343,6 +374,9 @@ function renderEditor(id, inProgress = null) {
   const d = clone(strip(existing));
   d._origName = d._origName || existing.name; // remembered across re-renders so a rename can be applied on save
   d.lore = d.lore || {}; d.lore.hooks = d.lore.hooks || [];
+  d.table = d.table || {};
+  for (const [k] of TABLE_PARTS) d.table[k] = d.table[k] || [];
+  d.table.clues = d.table.clues || [];
   d.abilities = d.abilities || { str: 10, dex: 10, con: 10, int: 10, wis: 10, cha: 10 };
   d.parents = d.parents || ["", ""];
   for (const [k] of LIST_FIELDS) d[k] = d[k] || [];
@@ -363,6 +397,13 @@ function renderEditor(id, inProgress = null) {
         </div>`).join("")}
       <button type="button" class="btn small" data-add="${key}">+ Add ${title.replace(/s$/, "").toLowerCase()}</button>
     </fieldset>`;
+
+  const strList = (path, label, add, rows = 2) => `
+    <div class="hooks">
+      <span class="field-label">${label}</span>
+      ${getPath(d, path).map((h, i) => `<div class="hook-row"><textarea data-path="${path}.${i}" rows="${rows}" aria-label="${label} ${i + 1}">${esc(h)}</textarea><button type="button" class="x" data-del="${path}.${i}" aria-label="Remove">×</button></div>`).join("")}
+      <button type="button" class="btn small" data-add="${path}">+ ${add}</button>
+    </div>`;
 
   view.innerHTML = `
     <a class="back" href="#/mine/${encodeURIComponent(d.id)}">← Back without saving</a>
@@ -421,6 +462,20 @@ function renderEditor(id, inProgress = null) {
             <button type="button" class="btn small" data-add="lore.hooks">+ Add hook</button>
           </div>
         </fieldset>
+        <fieldset class="lore"><legend>At the Table</legend>
+          <p class="hint">How to run it: ways to talk to it, its tactics, its weaknesses, what makes it retreat, and the clues that point players toward all of it.</p>
+          ${TABLE_PARTS.map(([k, h, sub]) => strList(`table.${k}`, `${h} <small>${sub}</small>`, "Add note")).join("")}
+          <div class="hooks">
+            <span class="field-label">Clues for your players <small>Stage (Rumor, Sign, Lore DC 12, In the fight…) and what they notice</small></span>
+            ${d.table.clues.map((c, i) => `
+              <div class="feat-row">
+                <input type="text" data-path="table.clues.${i}.name" value="${esc(c.name)}" placeholder="Rumor / Sign / Lore DC 12 / In the fight" aria-label="Clue ${i + 1} stage">
+                <button type="button" class="x" data-del="table.clues.${i}" aria-label="Remove clue">×</button>
+                <textarea data-path="table.clues.${i}.text" rows="2" placeholder="What the players notice…" aria-label="Clue ${i + 1} text">${esc(c.text)}</textarea>
+              </div>`).join("")}
+            <button type="button" class="btn small" data-add="table.clues">+ Add clue</button>
+          </div>
+        </fieldset>
         <fieldset><legend>Tags</legend>
           <label class="field wide"><span>Comma-separated</span><input type="text" id="tags" value="${esc((d.tags || []).filter((t) => t !== "generated").join(", "))}"></label>
         </fieldset>
@@ -447,7 +502,7 @@ function renderEditor(id, inProgress = null) {
     const add = e.target.dataset.add, del = e.target.dataset.del;
     if (!add && !del) return;
     form.querySelectorAll("[data-path]").forEach(sync);
-    if (add) getPath(d, add).push(add === "lore.hooks" ? "" : { name: "", text: "" });
+    if (add) getPath(d, add).push(STR_LISTS.has(add) ? "" : { name: "", text: "" });
     if (del) { const parts = del.split("."); const i = +parts.pop(); getPath(d, parts.join(".")).splice(i, 1); }
     persistDraftState();
   });
@@ -477,6 +532,9 @@ function renderEditor(id, inProgress = null) {
     d.tags = view.querySelector("#tags").value.split(",").map((t) => t.trim()).filter(Boolean);
     for (const [k] of LIST_FIELDS) d[k] = d[k].filter((f) => f.name || f.text);
     d.lore.hooks = d.lore.hooks.filter(Boolean);
+    for (const [k] of TABLE_PARTS) d.table[k] = d.table[k].filter(Boolean);
+    d.table.clues = d.table.clues.filter((c) => c.name || c.text);
+    if (!d.table.clues.length && TABLE_PARTS.every(([k]) => !d.table[k].length)) delete d.table;
     renameEverywhere(d, d._origName, d.name);
     if (d.generated?.name) renameEverywhere(d, d.generated.name, d.name); // the Lab's original name, too
     delete d._origName;

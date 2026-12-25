@@ -2107,6 +2107,104 @@ def the_brainstormer():
     p.save("the-brainstormer.svg")
 
 
+
+# =============================================================================
+# 20. The Timeshare Ship — ghost ship + timeshare salesman
+# =============================================================================
+def the_timeshare_ship():
+    p = Plate(21)
+    rng = p.rng
+    ghost, ghost_d, sail = "#9fd0c6", "#6fa8a0", "#e2f2ec"
+    night_sky(p, 300, 0.55)
+    p.wash(p.circle(54, 54, 20), "#f4ecd0", 0.9)
+    for _ in range(14):
+        p.top(f'<circle cx="{rng.uniform(80, 390):.0f}" cy="{rng.uniform(10, 120):.0f}" r="1.1" fill="#fffbe8" opacity=".8"/>')
+    # sea
+    sea = "M0,292 L400,292 L400,400 L0,400 Z"
+    p.wash(sea, "#2f4f5e", 0.75)
+    bg_lines(p, " ".join(f"M{x},{y} q8,-5 16,0 q8,5 16,0" for (x, y) in [(20, 330), (230, 316), (300, 352), (120, 378), (340, 386), (190, 360)]), 0.45)
+    p.top('<ellipse cx="220" cy="220" rx="190" ry="130" fill="url(#ghosthalo)" opacity=".9"/>')
+
+    # the ghost ship (translucent, so overlapping lines are fine: it's a ghost)
+    hull = "M96,250 L372,244 C366,270 352,292 330,304 L136,306 C118,292 104,272 96,250 Z"
+    p.wash(hull, ghost_d, 0.6)
+    p.hatch(hull, angle=0, gap=7, bbox=(96, 242, 374, 308))
+    p.ink(hull, "i", 'opacity=".8"')
+    p.ink("M96,250 L84,232 L110,250 M372,244 L390,226 L382,250", "i t", 'opacity=".8"')
+    for x in range(150, 340, 34):
+        p.top(f'<circle cx="{x}" cy="276" r="5" fill="#f6d77a" opacity=".9" stroke="{INK}" stroke-width=".8"/>')
+    for mx, top in [(176, 70), (290, 50)]:
+        p.ink(f"M{mx},248 L{mx},{top}", "i", 'stroke-width="3" opacity=".85"')
+        p.ink(f"M{mx - 46},{top + 22} L{mx + 46},{top + 22} M{mx - 40},{top + 104} L{mx + 40},{top + 104}", "i t", 'opacity=".8"')
+        tat = " ".join(f"L{mx + 40 - k * 10},{top + 160 + (6 if k % 2 else -4)}" for k in range(9))
+        sl = f"M{mx - 44},{top + 24} L{mx + 44},{top + 24} L{mx + 40},{top + 160} {tat} Z"
+        p.wash(sl, sail, 0.5)
+        p.ink(sl, "i t", 'opacity=".7"')
+        p.wash(p.circle(mx - 12, top + 70, 8) + " " + p.circle(mx + 18, top + 120, 6), "#2f4f5e", 0.55)  # holes in the sails
+    # pirate flag with a sales twist
+    p.top(f'<path d="M290,50 L290,26 L336,26 L336,50 Z" fill="#1f1a22" stroke="{INK}" stroke-width="1"/>'
+          '<text x="313" y="36" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8" fill="#ffffff">0%</text>'
+          '<text x="313" y="46" text-anchor="middle" font-family="Georgia, serif" font-size="6.5" fill="#ffffff">DOWN</text>')
+    # banner strung between the masts
+    p.ink("M176,128 C210,140 256,140 290,124", "i t")
+    p.top(f'<path d="M184,128 C214,140 252,140 282,126 L282,150 C252,164 214,164 184,152 Z" fill="#fffbe8" opacity=".95" stroke="{INK}" stroke-width="1"/>'
+          '<text x="233" y="148" text-anchor="middle" font-family="IM Fell English, Georgia, serif" font-style="italic" font-weight="bold" font-size="14" fill="#8a1f2a">FREE CRUISE!</text>')
+    # gangplank with a red carpet and the sign
+    p.wash("M340,268 L392,330 L384,336 L330,276 Z", "#8a1f2a", 0.75)
+    p.ink("M340,268 L392,330 M330,276 L384,336", "i t")
+    p.ink("M356,340 L356,372", "i t")
+    p.top(f'<path d="M324,300 L392,300 L392,342 L324,342 Z" fill="#fffbe8" stroke="{INK}" stroke-width="1.2" transform="rotate(4 358 321)"/>'
+          '<g transform="rotate(4 358 321)"><text x="358" y="318" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="#2b1d14">NO</text>'
+          '<text x="358" y="329" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8" fill="#2b1d14">OBLIGATION*</text>'
+          '<text x="358" y="338" text-anchor="middle" font-family="Georgia, serif" font-size="3.6" fill="#2b1d14">*see clause 47(b)</text></g>')
+
+    # the ghost captain, floating out over the water with his hand out
+    tail = "M86,292 C70,320 96,336 80,362 C104,348 96,324 118,306 C126,330 116,346 134,358 C132,332 140,316 132,292 Z"
+    p.wash(tail, ghost, 0.75)
+    p.ink(tail, "i t")
+    coat = "M74,210 C66,240 70,276 84,300 L136,300 C148,276 152,240 144,210 C128,202 90,202 74,210 Z"
+    p.wash(coat, "#5f8f8a", 0.85)
+    p.hatch(coat, angle=70, gap=5, bbox=(64, 200, 152, 302))
+    p.ink(coat)
+    p.ink("M109,206 L109,300", "i t")
+    p.top("".join(f'<circle cx="114" cy="{y}" r="2.2" fill="#e6c25a" stroke="{INK}" stroke-width=".5"/>' for y in (228, 248, 268)))
+    # arm out for the handshake
+    d, _ = p.tube([(140, 220), (170, 232), (196, 230)], 18, 14)
+    p.wash(d, "#5f8f8a", 0.85)
+    p.ink(d)
+    hand = "M196,222 L212,224 C218,226 218,236 212,238 L196,238 Z"
+    p.wash(hand, "#d9ede8", 0.95)
+    p.ink(hand + " M200,229 L214,230", "i t")
+    p.top('<path d="M222,214 l6,-6 M226,228 l9,0 M222,242 l6,6" stroke="#fffbe8" stroke-width="1.6"/>')
+    # other arm holds the brochure
+    d, _ = p.tube([(78, 220), (58, 250), (70, 270)], 18, 14)
+    p.wash(d, "#5f8f8a", 0.85)
+    p.ink(d)
+    p.top(f'<g transform="rotate(-12 52 262)"><path d="M30,244 L70,244 L70,284 L30,284 Z" fill="#fffbe8" stroke="{INK}" stroke-width="1"/>'
+          '<path d="M30,244 L70,244 L70,262 L30,262 Z" fill="#6fb0c8"/><circle cx="50" cy="256" r="5" fill="#f6d77a"/>'
+          '<text x="50" y="273" text-anchor="middle" font-family="Georgia, serif" font-size="5.4" fill="#2b1d14">CORAL LOCKER</text>'
+          '<text x="50" y="280" text-anchor="middle" font-family="Georgia, serif" font-size="4.4" fill="#2b1d14">resort &amp; spa</text></g>')
+    # head: grinning ghost with an eye patch, gold tooth and a tricorn
+    head = "M88,178 C88,152 132,152 132,178 C132,200 122,210 110,210 C98,210 88,200 88,178 Z"
+    p.wash(head, "#d9ede8", 0.95)
+    p.ink(head)
+    p.top(f'<path d="M92,168 L104,176 M112,168 L126,166" stroke="{INK}" stroke-width="1.2"/>'
+          f'<ellipse cx="102" cy="178" rx="5" ry="4" fill="{INK}"/>'
+          f'<circle cx="120" cy="176" r="3.6" fill="#fffbe8" stroke="{INK}" stroke-width="1"/><circle cx="121" cy="176" r="1.6" fill="{INK}"/>'
+          f'<path d="M98,192 C104,202 118,202 124,190 Z" fill="#2b3a3a" stroke="{INK}" stroke-width="1"/>'
+          f'<path d="M100,193 L122,192 L121,196 L101,197 Z" fill="#fffbe8"/><rect x="112" y="192" width="4" height="4.5" fill="#e6c25a"/>'
+          f'<path d="M100,188 C106,184 112,186 110,190 M110,190 C112,186 120,184 124,188" fill="none" stroke="{INK}" stroke-width="1.4"/>')
+    hat = "M76,160 C86,140 98,148 110,134 C122,148 134,140 144,160 C126,152 94,152 76,160 Z"
+    p.wash(hat, "#2f3a40", 0.95)
+    p.ink(hat)
+    p.top(f'<path d="M100,150 l4,-4 l4,4 l-4,3 Z" fill="#e6c25a" stroke="{INK}" stroke-width=".5"/>')
+    p.top('<text x="22" y="132" font-family="IM Fell English, Georgia, serif" font-style="italic" font-size="13" fill="#fffbe8" transform="rotate(-6 22 132)">Do you have ninety minutes?</text>')
+    # brochures floating in the water
+    for (x, y, r) in [(180, 344, 10), (250, 372, -14), (40, 380, 6)]:
+        p.top(f'<g transform="rotate({r} {x} {y})"><rect x="{x - 12}" y="{y - 7}" width="24" height="14" fill="#fffbe8" stroke="{INK}" stroke-width=".7" opacity=".9"/><rect x="{x - 12}" y="{y - 7}" width="24" height="6" fill="#6fb0c8" opacity=".9"/></g>')
+    p.save("the-timeshare-ship.svg")
+
+
 if __name__ == "__main__":
     gelycanthrope()
     lanternmaw()
@@ -2127,3 +2225,4 @@ if __name__ == "__main__":
     the_grain_dead()
     the_brain_snob()
     the_brainstormer()
+    the_timeshare_ship()
