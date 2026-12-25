@@ -1465,6 +1465,358 @@ def slothferatu():
     p.save("slothferatu.svg")
 
 
+
+# --- shared werewolf bits ------------------------------------------------------
+def fluff(cx, cy, r, n=22, amp=5, rng=None):
+    """A scalloped, fluffy circle."""
+    pts = []
+    for k in range(n + 1):
+        a = 2 * math.pi * k / n
+        pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+    d = f"M{pts[0][0]:.1f},{pts[0][1]:.1f}"
+    for k in range(n):
+        a = 2 * math.pi * (k + 0.5) / n
+        rr = r + amp * (rng.uniform(0.7, 1.3) if rng else 1)
+        d += f" Q{cx + rr * math.cos(a):.1f},{cy + rr * math.sin(a):.1f} {pts[k + 1][0]:.1f},{pts[k + 1][1]:.1f}"
+    return d + " Z"
+
+
+def bg_lines(p, d, op=0.3, w=1.2):
+    """Background linework that sits in the wash layer, so figures cover it."""
+    p.wash_raw(f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="{w}" opacity="{op}"/>')
+
+
+def night_sky(p, h=300, op=0.4):
+    p.wash(f"M0,0 L400,0 L400,{h} L0,{h} Z", "#3b3f5a", op)
+
+
+# =============================================================================
+# 14. The Werewoof — werewolf + pomeranian
+# =============================================================================
+def werewoof():
+    p = Plate(15)
+    rng = p.rng
+    steel = "#9aa3ab"
+    # stone wall, window, moon
+    p.wash("M0,0 L400,0 L400,300 L0,300 Z", "#a39d90", 0.5)
+    bricks = []
+    for row, y in enumerate(range(24, 300, 26)):
+        bricks.append(f"M0,{y} L400,{y}")
+        for x in range(0 if row % 2 else 28, 400, 56):
+            bricks.append(f"M{x},{y - 26} L{x},{y}")
+    bg_lines(p, " ".join(bricks), 0.18)
+    window = "M282,140 L282,62 C282,22 362,22 362,62 L362,140 Z"
+    p.wash(window, "#2e3350", 0.9)
+    p.wash(p.circle(322, 72, 22), "#f4ecd0", 0.97)
+    p.ink(window)
+    p.ink("M322,26 L322,140 M282,92 L362,92", "i", 'stroke-width="3"')
+    # light beam from the window across the floor
+    p.wash("M282,140 L362,140 L330,300 L170,300 Z", "#f4ecd0", 0.18)
+    # the HUGE wolf shadow he believes he casts
+    shadow = ("M30,300 C34,250 60,214 96,198 C92,170 98,140 116,122 L112,72 L140,104 L156,58 L168,104 "
+              "C196,106 224,122 246,146 L270,160 C266,170 252,174 240,172 L236,180 C226,186 214,182 206,176 "
+              "C198,214 196,256 204,300 Z")
+    p.wash(shadow, "#2f2a36", 0.5)
+    p.top('<ellipse cx="196" cy="132" rx="7" ry="3.5" fill="#d9473a" opacity=".85" transform="rotate(14 196 132)"/>')
+    # floor
+    p.wash("M0,300 L400,300 L400,400 L0,400 Z", "#7a6450", 0.6)
+    bg_lines(p, "M0,300 L400,300 M0,334 L400,334 M0,372 L400,372 M80,300 L72,334 M240,334 L236,372 M150,372 L146,400 M330,300 L326,334", 0.3)
+    p.wash("M170,300 L330,300 L320,400 L160,400 Z", "#f4ecd0", 0.15)
+
+    # dropped armor: breastplate, giant sword, giant helmet
+    bp = "M58,346 C58,312 140,312 140,346 L132,378 L66,378 Z"
+    p.wash(bp, steel, 0.92)
+    p.hatch(bp, angle=70, gap=5, bbox=(56, 310, 142, 380))
+    p.ink(bp)
+    p.ink("M99,318 L99,376 M70,330 C86,340 112,340 128,330", "i t")
+    blade = "M20,388 L268,380 L270,390 L22,396 Z"
+    p.wash(blade, "#c3cad0", 0.95)
+    p.ink(blade, "i t")
+    p.ink("M30,392 L262,385", "i t", 'opacity=".5"')
+    guard = "M268,370 L278,370 L278,400 L268,400 Z"
+    p.wash(guard, "ochre", 0.95)
+    p.ink(guard, "i t")
+    grip = "M278,380 L330,378 L330,390 L278,390 Z"
+    p.wash(grip, "#5a3a24", 0.95)
+    p.ink(grip, "i t")
+    p.wash(p.circle(336, 384, 7), "ochre", 0.95)
+    p.ink(p.circle(336, 384, 7), "i t")
+    helm = "M186,358 C186,292 314,292 314,358 Z"
+    p.wash(helm, steel, 0.92)
+    p.hatch(helm, angle=60, gap=5, bbox=(184, 290, 316, 360))
+    p.ink(helm)
+    p.ink("M186,358 L314,358 M250,309 L250,358 M206,336 L232,336 L232,344 L206,344 Z M268,336 L294,336 L294,344 L268,344 Z", "i t")
+    plume = "M300,330 C330,320 354,330 366,352 C344,344 326,346 312,350 Z"
+    p.wash(plume, "#c8453a", 0.92)
+    p.ink(plume, "i t")
+
+    # the pomeranian, standing on the helmet like a conqueror
+    orange, cream = "#e08a3a", "#f2c27a"
+    tail = fluff(222, 262, 15, n=14, amp=5, rng=rng)
+    p.wash(tail, cream, 0.95)
+    p.ink(tail, "i t")
+    for (x0, x1) in [(236, 238), (248, 250), (262, 262), (274, 272)]:
+        leg = f"M{x0 - 4},290 L{x0 + 4},290 L{x1 + 4},307 L{x1 - 4},307 Z"
+        p.wash(leg, orange, 0.95)
+        p.ink(leg, "i t")
+    body = fluff(254, 276, 26, n=20, amp=6, rng=rng)
+    p.wash(body, orange, 0.95)
+    p.wash(fluff(262, 282, 14, n=12, amp=4, rng=rng), cream, 0.9)
+    p.ink(body)
+    # spiked collar (the captain's arm-band)
+    p.top(f'<path d="M256,250 C264,258 280,258 288,250" fill="none" stroke="#3a2b24" stroke-width="5"/>'
+          + "".join(f'<path d="M{x},{y} l-2,-5 l4,0 Z" fill="#d0d6da" stroke="{INK}" stroke-width=".5" transform="rotate(180 {x} {y + 2})"/>' for (x, y) in [(262, 256), (272, 258), (282, 256)]))
+    head = fluff(272, 234, 19, n=16, amp=5, rng=rng)
+    p.wash(head, orange, 0.97)
+    p.ink(head)
+    for ex in (-1, 1):
+        ear = f"M{272 + ex * 8},{220} L{272 + ex * 16},{200} L{272 + ex * 18},{222} Z"
+        p.wash(ear, "#c46a24", 0.95)
+        p.ink(ear, "i t")
+    # furious little face
+    p.top(f'<circle cx="266" cy="232" r="3" fill="{INK}"/><circle cx="280" cy="232" r="3" fill="{INK}"/>'
+          f'<circle cx="267" cy="231" r="1" fill="#ffffff"/><circle cx="281" cy="231" r="1" fill="#ffffff"/>'
+          f'<path d="M260,224 L270,228 M286,224 L276,228" stroke="{INK}" stroke-width="2.2" stroke-linecap="round"/>'
+          f'<ellipse cx="282" cy="242" rx="9" ry="6" fill="{cream}" stroke="{INK}" stroke-width=".8"/>'
+          f'<circle cx="289" cy="240" r="2.4" fill="{INK}"/>'
+          f'<path d="M276,246 L290,246 L288,250 L278,250 Z" fill="#7a2a24" stroke="{INK}" stroke-width=".8"/>'
+          f'<path d="M278,246 l1.5,2.5 l1.5,-2.5 M284,246 l1.5,2.5 l1.5,-2.5" fill="#ffffff" stroke="{INK}" stroke-width=".4"/>')
+    # YIP!
+    p.ink("M298,236 l12,-6 M300,244 l14,0 M298,252 l12,6", "i t")
+    p.top('<text x="318" y="226" font-family="IM Fell English, Georgia, serif" font-style="italic" font-size="26" fill="#2b1d14" transform="rotate(-10 318 226)">Yip!</text>')
+    p.save("werewoof.svg")
+
+
+# =============================================================================
+# 15. Gary — wolf + middle-aged accountant (the werehuman)
+# =============================================================================
+def gary():
+    p = Plate(16)
+    rng = p.rng
+    gray = "#8e8c88"
+    night_sky(p, 300, 0.45)
+    p.wash(p.circle(330, 62, 28), "#f4ecd0", 0.97)
+    p.ink(p.circle(330, 62, 28), "i t")
+    for _ in range(12):
+        p.top(f'<circle cx="{rng.uniform(10, 390):.0f}" cy="{rng.uniform(10, 150):.0f}" r="1.1" fill="#fffbe8" opacity=".85"/>')
+    # pines (wash only, so nothing draws over the figures)
+    for (x, base, h, w) in [(20, 300, 170, 50), (70, 296, 130, 40), (120, 300, 190, 54), (262, 296, 150, 46), (320, 300, 200, 58), (380, 298, 140, 44)]:
+        tree = " ".join(f"M{x - w * (1 - k * 0.22):.0f},{base - k * h * 0.26:.0f} L{x},{base - k * h * 0.26 - h * 0.36:.0f} L{x + w * (1 - k * 0.22):.0f},{base - k * h * 0.26:.0f} Z" for k in range(3))
+        p.wash(tree, "#2f3a34", 0.7)
+    ground = "M0,300 C120,290 280,290 400,300 L400,400 L0,400 Z"
+    p.wash(ground, "moss", 0.65)
+    bg_lines(p, " ".join(f"M{x},{rng.uniform(306, 396):.0f} l{rng.uniform(-3, 3):.0f},-8" for x in range(6, 400, 11)), 0.35)
+
+    # stump with his mug of tea
+    stump = "M40,322 L104,322 L100,372 L44,372 Z"
+    p.wash(stump, "wood", 0.92)
+    p.hatch(stump, angle=88, gap=5, bbox=(38, 320, 106, 374))
+    p.ink(stump)
+    p.wash("M40,322 C40,312 104,312 104,322 C104,332 40,332 40,322 Z", "#c9a46a", 0.95)
+    p.ink("M40,322 C40,312 104,312 104,322 C104,332 40,332 40,322 Z M60,322 C60,318 84,318 84,322 C84,326 60,326 60,322 Z", "i t")
+    mug = "M62,290 L84,290 L82,318 L64,318 Z"
+    p.wash(mug, "#f6f1e6", 0.97)
+    p.ink(mug + " M84,296 C94,296 94,310 83,310", "i t")
+    p.top('<text x="73" y="306" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="6.5" fill="#8a3b2e">#1</text>'
+          '<text x="73" y="314" text-anchor="middle" font-family="Georgia, serif" font-size="5.5" fill="#8a3b2e">ALPHA</text>')
+    p.ink("M68,284 c-3,-6 3,-8 0,-14 M78,284 c-3,-6 3,-8 0,-14", "i t", 'opacity=".6"')
+
+    # the terrified pack, hiding behind a bush
+    for (x, y, flip) in [(314, 312, 1), (364, 318, 1)]:
+        body = f"M{x - 30},{y} C{x - 30},{y - 20} {x + 30},{y - 22} {x + 34},{y - 2} C{x + 36},{y + 12} {x - 28},{y + 14} {x - 30},{y} Z"
+        p.wash(body, gray, 0.92)
+        p.hatch(body, angle=60, gap=5, bbox=(x - 32, y - 24, x + 38, y + 16))
+        p.ink(body)
+        hx, hy = x - 34, y - 6
+        head = f"M{hx + 12},{hy - 12} C{hx + 2},{hy - 16} {hx - 8},{hy - 10} {hx - 12},{hy - 2} L{hx - 24},{hy + 4} C{hx - 22},{hy + 10} {hx - 10},{hy + 12} {hx},{hy + 10} C{hx + 12},{hy + 8} {hx + 16},{hy - 4} {hx + 12},{hy - 12} Z"
+        p.wash(head, gray, 0.95)
+        p.ink(head)
+        p.ink(f"M{hx + 2},{hy - 12} L{hx + 18},{hy - 18} L{hx + 8},{hy - 8}", "i t")  # ears flat back
+        p.top(f'<circle cx="{hx - 4}" cy="{hy - 4}" r="3.4" fill="#fffbe8" stroke="{INK}" stroke-width=".8"/><circle cx="{hx - 5}" cy="{hy - 4}" r="1.2" fill="{INK}"/>'
+              f'<circle cx="{hx - 24}" cy="{hy + 4}" r="2" fill="{INK}"/>')
+        p.drop(hx + 4, hy - 20, 0.5, "#9fc7d8")
+    bush = "M276,350 C270,326 290,314 306,322 C312,306 338,306 344,322 C360,314 384,320 382,340 C396,346 396,364 384,370 L280,370 C266,366 266,354 276,350 Z"
+    # the bush goes in the top layer so it hides the wolves' bodies, outlines included
+    p.top(f'<g filter="url(#wash)"><path d="{bush}" fill="#4f6a3a"/></g>'
+          f'<path d="{bush}" fill="none" stroke="{INK}" stroke-width="1.6" filter="url(#ink)"/>'
+          f'<path d="M300,340 q8,-6 14,0 M336,334 q8,-6 14,0 M352,354 q8,-6 14,0" fill="none" stroke="{INK}" stroke-width="1" opacity=".5"/>')
+
+    # tail poking out of his trousers
+    tail = "M168,276 C146,282 132,300 136,322 C146,308 160,298 176,292 Z"
+    p.wash(tail, gray, 0.95)
+    p.hatch(tail, angle=40, gap=4, bbox=(130, 274, 180, 326))
+    p.ink(tail)
+    # legs, shoes
+    for leg, shoe in (("M172,286 L168,368 L194,368 L198,290 Z", "M160,366 L196,366 L196,378 L156,378 Z"),
+                      ("M202,290 L206,368 L232,368 L228,286 Z", "M204,366 L240,366 L244,378 L204,378 Z")):
+        p.wash(leg, "#a8946a", 0.92)
+        p.ink(leg)
+        p.wash(shoe, "#5a3a24", 0.95)
+        p.ink(shoe)
+    # torso: shirt, tie, cardigan, comfortable belly
+    shirt = "M180,170 L220,170 L226,292 L174,292 Z"
+    p.wash(shirt, "#b9cfe0", 0.95)
+    p.ink(shirt, "i t")
+    p.wash("M196,176 L204,176 L208,240 L200,250 L192,240 Z", "#8a3b2e", 0.95)
+    p.ink("M196,176 L204,176 L208,240 L200,250 L192,240 Z", "i t")
+    for side in (-1, 1):
+        card = f"M{200 + side * 12},168 L{200 + side * 46},178 C{200 + side * 56},220 {200 + side * 54},262 {200 + side * 36},296 L{200 + side * 22},296 C{200 + side * 26},250 {200 + side * 20},200 {200 + side * 12},168 Z"
+        p.wash(card, "#cdbb94", 0.95)
+        p.hatch(card, angle=90 + side * 20, gap=4)
+        p.ink(card)
+    p.ink("M174,290 L226,290", "i", 'stroke="#5a3a24" stroke-width="5"')
+    p.top("".join(f'<circle cx="{221 - (y - 190) * 0.02:.0f}" cy="{y}" r="2.2" fill="#8a6a48" stroke="{INK}" stroke-width=".6"/>' for y in (196, 224, 252, 278)))
+    # arms: hand on his lower back; clipboard held out
+    p.ink("M156,182 C140,210 140,250 164,272", "i", 'stroke-width="16" stroke="#cdbb94"')
+    p.ink("M156,182 C140,210 140,250 164,272", "i t")
+    p.ink("M244,182 C262,210 262,226 244,236", "i", 'stroke-width="16" stroke="#cdbb94"')
+    p.ink("M244,182 C262,210 262,226 244,236", "i t")
+    clip = "M206,206 L252,200 L258,262 L212,268 Z"
+    p.wash(clip, "#b08a5a", 0.95)
+    p.ink(clip)
+    p.wash("M212,212 L248,207 L253,258 L217,263 Z", "#f6f1e6", 0.97)
+    p.ink("M224,202 L238,200 L239,208 L225,210 Z", "i t", 'fill="#9aa3ab"')
+    p.top('<text x="232" y="222" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="7" fill="#2b1d14" transform="rotate(-6 232 222)">AGENDA</text>'
+          + "".join(f'<path d="M{220},{232 + k * 8} l26,-3" stroke="{INK}" stroke-width=".8" transform="rotate(-1 232 232)"/>' for k in range(4))
+          + '<path d="M218,229 l3,3 l4,-6 M218,237 l3,3 l4,-6" stroke="#4a7a3a" stroke-width="1.2" fill="none"/>')
+    p.wash(p.circle(244, 238, 8), "#e3bf98", 0.97)
+    p.ink(p.circle(244, 238, 8), "i t")
+
+    # head: balding, glasses, mustache, leftover wolf ears
+    for ex in (-1, 1):
+        ear = f"M{200 + ex * 26},{118} L{200 + ex * 38},{88} L{200 + ex * 30},{128} Z"
+        p.wash(ear, gray, 0.95)
+        p.ink(ear, "i t")
+    neck = "M188,150 L212,150 L214,172 L186,172 Z"
+    p.wash(neck, "#e3bf98", 0.97)
+    head = "M200,84 C226,84 234,104 232,126 C230,150 218,162 200,162 C182,162 170,150 168,126 C166,104 174,84 200,84 Z"
+    p.wash(head, "#e3bf98", 0.97)
+    p.wash("M168,120 C166,106 172,98 178,96 L180,118 Z M232,120 C234,106 228,98 222,96 L220,118 Z", "#a8a6a2", 0.95)
+    p.ink(head)
+    p.ink("M186,92 C194,88 206,88 214,92", "i t", 'opacity=".5"')
+    p.top(f'<circle cx="188" cy="122" r="9" fill="#ffffff" fill-opacity=".35" stroke="{INK}" stroke-width="1.6"/>'
+          f'<circle cx="212" cy="122" r="9" fill="#ffffff" fill-opacity=".35" stroke="{INK}" stroke-width="1.6"/>'
+          f'<path d="M197,122 L203,122 M179,120 L170,116 M221,120 L230,116" stroke="{INK}" stroke-width="1.4"/>'
+          f'<circle cx="189" cy="123" r="2.2" fill="{INK}"/><circle cx="213" cy="123" r="2.2" fill="{INK}"/>'
+          f'<path d="M180,108 q8,-6 16,0 M204,108 q8,-6 16,0" fill="none" stroke="{INK}" stroke-width="1.6"/>'
+          f'<path d="M188,142 C192,136 208,136 212,142 C206,140 194,140 188,142 Z" fill="#8a8680" stroke="{INK}" stroke-width=".8"/>'
+          f'<ellipse cx="200" cy="149" rx="6" ry="4" fill="#6a2a24" stroke="{INK}" stroke-width=".8"/>')
+    # speech bubble
+    bubble = "M28,40 C28,22 150,22 150,40 L150,74 C150,90 108,90 96,90 L82,108 L84,90 C40,90 28,88 28,74 Z"
+    p.wash(bubble, "#fffbe8", 0.97)
+    p.ink(bubble, "i t")
+    p.top('<text x="89" y="54" text-anchor="middle" font-family="IM Fell English, Georgia, serif" font-style="italic" font-size="15" fill="#2b1d14">Got a minute?</text>'
+          '<text x="89" y="74" text-anchor="middle" font-family="IM Fell English, Georgia, serif" font-style="italic" font-size="11" fill="#2b1d14">It’s about the den.</text>')
+    p.ink("M150,72 C164,82 168,96 172,104", "i t", 'stroke-dasharray="2 4"')
+    p.save("gary.svg")
+
+
+# =============================================================================
+# 16. The Brie-canthrope — werewolf + cheese
+# =============================================================================
+def brie_canthrope():
+    p = Plate(17)
+    rng = p.rng
+    fur, furd = "#7d6a58", "#5e4e40"
+    cheese, rind, hole = "#f2d56a", "#d9a640", "#d4ad48"
+    night_sky(p, 340, 0.45)
+    for _ in range(14):
+        p.top(f'<circle cx="{rng.uniform(10, 390):.0f}" cy="{rng.uniform(10, 200):.0f}" r="1.1" fill="#fffbe8" opacity=".85"/>')
+    # the moon is (obviously) a cheese, with a wedge missing
+    cx, cy, r = 300, 92, 62
+    a0, a1 = math.radians(-20), math.radians(20)
+    moon = (f"M{cx},{cy} L{cx + r * math.cos(a1):.1f},{cy + r * math.sin(a1):.1f} "
+            f"A{r},{r} 0 1,1 {cx + r * math.cos(a0):.1f},{cy + r * math.sin(a0):.1f} Z")
+    p.top(f'<circle cx="{cx}" cy="{cy}" r="{r + 26}" fill="url(#halo)"/>')
+    p.wash(moon, cheese, 0.97)
+    for (hx, hy, hr) in [(268, 70, 10), (292, 124, 8), (318, 60, 6), (262, 108, 5), (334, 128, 6), (284, 90, 4)]:
+        p.wash(p.circle(hx, hy, hr), hole, 0.95)
+        p.ink(p.circle(hx, hy, hr), "i t", 'opacity=".6"')
+    p.ink(moon)
+
+    # the hill, sloping down to the right, with wheels rolling away
+    hill = "M0,300 C120,296 240,318 400,356 L400,400 L0,400 Z"
+    p.wash(hill, "moss", 0.65)
+    p.ink("M0,300 C120,296 240,318 400,356", "i t")
+    bg_lines(p, " ".join(f"M{x},{rng.uniform(320, 396):.0f} l{rng.uniform(-3, 3):.0f},-7" for x in range(4, 400, 10)), 0.3)
+    for (wx, wy, wr) in [(300, 316, 16), (368, 336, 12)]:
+        p.wash(p.circle(wx, wy, wr), rind, 0.97)
+        p.wash(p.circle(wx, wy, wr * 0.72), cheese, 0.97)
+        p.ink(p.circle(wx, wy, wr))
+        p.ink(p.circle(wx, wy, wr * 0.72), "i t")
+        p.ink(f"M{wx - wr - 6},{wy - 6} l-14,-3 M{wx - wr - 4},{wy + 2} l-18,-2 M{wx - wr - 6},{wy + 10} l-12,-1", "i t")
+    # a little festival banner
+    p.ink("M352,250 L352,300 M392,250 L392,304", "i t")
+    flagd = "M352,252 L392,252 L392,272 L352,272 Z"
+    p.wash(flagd, "#f6f1e6", 0.95)
+    p.ink(flagd, "i t")
+    p.top('<text x="372" y="260" text-anchor="middle" font-family="Georgia, serif" font-size="5.6" fill="#2b1d14">CHEESE</text>'
+          '<text x="372" y="268" text-anchor="middle" font-family="Georgia, serif" font-size="5.6" fill="#2b1d14">ROLL</text>')
+
+    # the werewolf, howling at the cheese moon
+    tail = "M108,250 C78,248 58,264 50,288 C70,276 88,272 110,272 Z"
+    p.wash(tail, fur, 0.95)
+    p.hatch(tail, angle=30, gap=4, bbox=(48, 244, 112, 292))
+    p.ink(tail)
+    for pts, foot in (([(124, 262), (106, 288), (116, 312)], (116, 312)), ([(160, 262), (176, 286), (170, 314)], (170, 314))):
+        d, _ = p.tube(pts, 26, 16)
+        p.wash(d, fur, 0.95)
+        p.hatch(d, angle=70, gap=5)
+        p.ink(d)
+        fx, fy = foot
+        fd = f"M{fx - 10},{fy - 4} L{fx + 16},{fy - 4} L{fx + 20},{fy + 6} L{fx - 12},{fy + 6} Z"
+        p.wash(fd, furd, 0.95)
+        p.ink(fd)
+        p.ink(f"M{fx + 12},{fy + 6} l3,4 M{fx + 6},{fy + 6} l2,4 M{fx},{fy + 6} l1,4", "i t")
+    torso = "M112,150 C96,180 100,236 116,272 L168,272 C182,236 186,184 168,148 Z"
+    p.wash(torso, fur, 0.95)
+    p.hatch(torso, angle=-60, gap=6, bbox=(96, 146, 186, 274))
+    p.ink(torso)
+    # cheesemonger's striped apron
+    apron = "M116,188 L166,188 L172,280 L110,280 Z"
+    p.wash(apron, "#f6f1e6", 0.97)
+    p.clip_n += 1
+    cid = f"c{p.clip_n}"
+    p.hatch_.append(f'<clipPath id="{cid}"><path d="{apron}"/></clipPath>'
+                    f'<path clip-path="url(#{cid})" d="{" ".join(f"M{x},180 L{x + 4},290" for x in range(112, 176, 10))}" stroke="#5a7aa0" stroke-width="3"/>')
+    p.ink(apron)
+    p.ink("M116,190 L128,160 M166,190 L156,160", "i t")
+    p.top('<path d="M128,226 L154,226 L150,246 L132,246 Z" fill="#f6f1e6" stroke="#2b1d14" stroke-width=".8"/>'
+          '<text x="141" y="239" text-anchor="middle" font-family="Georgia, serif" font-size="6" fill="#2b1d14">F.C.</text>')
+    # one arm hugs a wedge of cheese, the other reaches for the moon
+    d, _ = p.tube([(116, 168), (98, 200), (126, 214)], 18, 14)
+    p.wash(d, fur, 0.95)
+    p.ink(d)
+    wedge = "M120,200 L156,206 L150,224 Z"
+    p.wash(wedge, cheese, 0.97)
+    p.wash(p.circle(140, 210, 2.5) + " " + p.circle(148, 216, 2), hole, 0.95)
+    p.ink(wedge, "i t")
+    d, c = p.tube([(166, 162), (196, 140), (226, 116)], 18, 13)
+    p.wash(d, fur, 0.95)
+    p.hatch(d, angle=50, gap=5)
+    p.ink(d)
+    p.ink("M226,108 l12,-8 M230,114 l14,-4 M230,122 l12,2", "i", 'stroke-width="2.4"')
+    # head thrown back, howling up at the moon
+    head = ("M118,150 C106,128 112,104 132,94 L128,66 L146,88 C156,84 168,84 176,86 "
+            "L214,62 L220,72 L188,98 L222,86 L218,98 C200,112 184,124 170,136 C156,150 136,158 118,150 Z")
+    p.wash(head, fur, 0.97)
+    p.hatch(head, angle=40, gap=5, bbox=(104, 60, 224, 160))
+    p.ink(head)
+    p.wash("M178,92 L212,68 L190,98 L216,90 L186,104 Z", "#5a1f24", 0.95)
+    p.ink("M178,92 L212,68 M190,98 L216,90", "i t")
+    p.top(f'<path d="M196,84 l2,5 l2,-6 M206,78 l2,5 l2,-6 M200,96 l2,-5 l2,5" fill="#ffffff" stroke="{INK}" stroke-width=".5"/>'
+          f'<circle cx="214" cy="66" r="3.2" fill="{INK}"/>'
+          f'<ellipse cx="156" cy="100" rx="5" ry="3.4" fill="#f2d56a" stroke="{INK}" stroke-width="1" transform="rotate(-30 156 100)"/>'
+          f'<circle cx="157" cy="99" r="1.6" fill="{INK}"/>')
+    p.ink("M136,96 L140,72 L144,90", "i t")
+    # the howl
+    p.ink("M224,58 q8,-8 16,-4 M230,50 q12,-12 24,-6 M236,42 q14,-14 28,-8", "i t")
+    p.top('<text x="120" y="48" font-family="IM Fell English, Georgia, serif" font-style="italic" font-size="22" fill="#fffbe8" transform="rotate(-8 120 48)">Awooo-gouda!</text>')
+    # drool
+    p.ink("M188,108 C190,116 186,122 189,128", "i t", 'stroke="#9fc7d8" stroke-width="2"')
+    p.save("brie-canthrope.svg")
+
+
 if __name__ == "__main__":
     gelycanthrope()
     lanternmaw()
@@ -1479,3 +1831,6 @@ if __name__ == "__main__":
     count_garlicula()
     count_spf()
     slothferatu()
+    werewoof()
+    gary()
+    brie_canthrope()

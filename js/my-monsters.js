@@ -502,5 +502,285 @@ export const MY_MONSTERS = [
       ]
     },
     tags: ["vampire", "undead", "sloth", "comedic", "slow"]
+  },
+
+  {
+    id: "werewoof",
+    name: "The Werewoof",
+    epithet: "Six Pounds of Fury",
+    parents: ["Werewolf", "Pomeranian"],
+    art: "art/werewoof.svg",
+    size: "Tiny",
+    type: "monstrosity (shapechanger)",
+    alignment: "chaotic neutral",
+    ac: 15,
+    acNote: "sheer audacity",
+    hp: 10,
+    hpDice: "4d4",
+    speed: "40 ft.",
+    abilities: { str: 3, dex: 18, con: 10, int: 10, wis: 12, cha: 16 },
+    saves: "Dex +6",
+    skills: "Intimidation +1 (he thinks it's +11), Perception +3",
+    damageResistances: "",
+    damageImmunities: "bludgeoning, piercing, and slashing from nonmagical attacks that aren't silvered",
+    conditionImmunities: "frightened",
+    senses: "darkvision 60 ft., passive Perception 13",
+    languages: "understands Common but answers only in yips",
+    cr: "1",
+    traits: [
+      {
+        name: "Shapechanger",
+        text:
+          "On the night of every full moon, Captain Brutus Fangwell, a seven-foot mercenary, transforms into a six-pound Pomeranian. His armor, weapons and dignity fall to the floor around him. He reverts at dawn and remembers everything."
+      },
+      {
+        name: "Delusions of Grandeur",
+        text:
+          "The Werewoof believes he is still a gigantic wolf. He always targets the largest creature he can see. His shadow agrees with him: it is the shadow of a huge wolf."
+      },
+      {
+        name: "Ankle Biter",
+        text:
+          "When the Werewoof hits a creature with his Bite, he latches onto its ankle. Until he is removed, the creature's speed is reduced by 10 feet, and it has disadvantage on Dexterity (Stealth) checks because of the growling. Removing him takes an action and a DC 14 Strength check, because he does not let go."
+      },
+      {
+        name: "Incessant Yapping",
+        text:
+          "While the Werewoof is awake, no creature within 300 feet of him can benefit from a short or long rest. He is always awake."
+      },
+      {
+        name: "Pick-Up-able",
+        text:
+          "A creature can use its action to pick up the Werewoof, provided it succeeds on a DC 14 Dexterity check to get a grip on the fluff. While he is held, he can still bite the creature holding him, and he does."
+      }
+    ],
+    actions: [
+      {
+        name: "Bite",
+        text:
+          "Melee Weapon Attack: +6 to hit, reach 5 ft., one creature. Hit: 1 piercing damage, and the Werewoof latches on (see Ankle Biter). A humanoid bitten on a full-moon night must succeed on a DC 10 Constitution saving throw or be cursed with werewoof lycanthropy, and it becomes a small fluffy dog at every full moon."
+      },
+      {
+        name: "Ferocious Display",
+        text:
+          "The Werewoof snarls, bristles and doubles in apparent size, all of it fluff. Each creature within 30 feet that can see him must make a DC 13 Wisdom saving throw. On a failure, it is overcome by the urge to say 'awww' and can't take reactions until the start of its next turn. A creature that succeeds is not charmed, but is still a little charmed."
+      }
+    ],
+    bonusActions: [
+      {
+        name: "Zoomies",
+        text:
+          "The Werewoof takes the Dash action. If he moves at least 20 feet, he can run between a creature's legs, and that creature must succeed on a DC 13 Dexterity saving throw or fall prone."
+      }
+    ],
+    reactions: [],
+    lore: {
+      summary:
+        "The most feared mercenary in the realm turns into a six-pound Pomeranian at every full moon. He hasn't noticed.",
+      origin:
+        "Captain Brutus Fangwell of the Iron Jackals has spent twenty years cleaving through orc warbands. Then a werewolf bit him during a siege, but the werewolf had been bitten earlier by a cursed lapdog. The curse got diluted along the way. Now, once a month, the captain's armor clatters to the floor, and something small, orange and furious climbs out of the helmet.",
+      habitat:
+        "The mercenary camp of the Iron Jackals, where his tiny bed sits inside his giant upturned helmet. The soldiers have quietly sewn him a matching tiny cloak.",
+      behavior:
+        "He is utterly fearless and utterly convinced of his own menace. He challenges ogres, bears and dragons to single combat. Most of them are too confused to fight back. The few who try find that he is very, very hard to hit.",
+      hooks: [
+        "The Iron Jackals hire the party to guard their captain on full-moon nights. Mostly that means keeping him away from the dragon he keeps trying to fight.",
+        "A noblewoman has 'adopted' a stray Pomeranian and refuses to give it back. The mercenary company is about to declare war on her estate.",
+        "The captain wants a cure. His soldiers secretly don't, because full-moon nights are the only nights he lets them have a day off.",
+        "A rival company has learned his secret and plans to attack on the next full moon. They have not thought through what happens if he bites them."
+      ]
+    },
+    tags: ["werewolf", "lycanthrope", "dog", "comedic", "tiny"]
+  },
+
+  {
+    id: "gary",
+    name: "Gary",
+    epithet: "The Werehuman",
+    parents: ["Wolf", "Middle-Aged Accountant"],
+    art: "art/gary.svg",
+    size: "Medium",
+    type: "humanoid (shapechanger)",
+    alignment: "lawful neutral",
+    ac: 10,
+    acNote: "cardigan",
+    hp: 33,
+    hpDice: "6d8 + 6",
+    speed: "30 ft. (25 ft. on stairs)",
+    abilities: { str: 11, dex: 8, con: 12, int: 15, wis: 13, cha: 7 },
+    saves: "Int +4",
+    skills: "Insight +3, Investigation +4, Perception +5 (he can still smell fear and fraud)",
+    damageResistances: "",
+    damageImmunities: "",
+    conditionImmunities: "charmed",
+    senses: "passive Perception 15",
+    languages: "Common, Wolf, and fluent jargon",
+    cr: "1",
+    traits: [
+      {
+        name: "Reverse Shapechanger",
+        text:
+          "Gary is a wild gray wolf. On the night of every full moon, he transforms into a balding man of about fifty in a beige cardigan, and he stays that way until dawn. In wolf form he uses the statistics of a wolf and is perfectly pleasant."
+      },
+      {
+        name: "Bad Knees",
+        text:
+          "Standing up from prone costs Gary all of his movement and is accompanied by an audible 'oof.' He has disadvantage on Strength (Athletics) checks to climb, and he mentions it."
+      },
+      {
+        name: "Keen Smell",
+        text:
+          "Gary keeps his wolf's nose. He has advantage on Wisdom (Perception) checks that rely on smell, and on Wisdom (Insight) checks to tell whether someone is lying about their expenses."
+      },
+      {
+        name: "Pack Dread",
+        text:
+          "Wolves and werewolves within 60 feet of Gary have disadvantage on attack rolls, because they are trying very hard not to make eye contact."
+      }
+    ],
+    actions: [
+      {
+        name: "Have You Got a Minute?",
+        text:
+          "Gary targets one creature within 30 feet that can hear him. The target must make a DC 13 Wisdom saving throw. On a failure, it is incapacitated for 1 minute while Gary tells it about his gutters. It can repeat the saving throw at the end of each of its turns, ending the effect on a success. On a success, the target is immune to this action for 24 hours, but Gary remembers its name."
+      },
+      {
+        name: "Passive-Aggressive Note",
+        text:
+          "Gary pins a note to a creature within 5 feet. Until the note is removed as an action, the creature has disadvantage on Charisma checks, and everyone who reads the note looks at it differently."
+      },
+      {
+        name: "Rolled-Up Ledger",
+        text: "Melee Weapon Attack: +2 to hit, reach 5 ft., one target. Hit: 2 (1d4) bludgeoning damage, delivered with a sigh."
+      },
+      {
+        name: "Pension Pitch (Recharge 6)",
+        text:
+          "Gary presents a detailed retirement plan. Each creature of his choice within 30 feet that can hear him must succeed on a DC 13 Intelligence saving throw or fall asleep for 1 minute. A sleeping creature wakes up if it takes damage or if someone shakes it awake. Wolves don't get a save."
+      }
+    ],
+    bonusActions: [],
+    reactions: [
+      {
+        name: "Actually…",
+        text:
+          "When a creature within 30 feet of Gary makes an ability check, Gary can correct it. The creature takes a −2 penalty to the check, and if it fails, Gary was right."
+      }
+    ],
+    lore: {
+      summary:
+        "A wild wolf who turns into a middle-aged man every full moon. His pack is terrified of him.",
+      origin:
+        "Greymane was the alpha of the Hollowpine pack, a magnificent, silent killer of the northern woods. One winter he bit a traveling tax assessor, and something passed the other way. Now, once a month, he wakes up as Gary. Gary is fifty-one, he has opinions about lawn care, and he wants to talk to the pack about restructuring.",
+      habitat:
+        "The Hollowpine woods. On full-moon nights he can be found sitting on a stump in the middle of the clearing with a mug of tea, waiting for the pack meeting to start. Nobody else is coming.",
+      behavior:
+        "He means well. He tries to help: he reorganizes the den, schedules the hunt and suggests a buddy system. The pack hides from him. When dawn comes he turns back into a wolf, looks at the spreadsheet he has drawn in the dirt, and has no idea what it means.",
+      hooks: [
+        "The Hollowpine wolves have started showing up at the village gates on full-moon nights, begging to be let in. They are not hungry. They are hiding.",
+        "Gary has found a serious discrepancy in the local baron's tax records. He has the evidence, but only until dawn, when he'll forget all of it and eat the paperwork.",
+        "A werewolf hunter tracks the 'beast of Hollowpine' and finds Gary instead. Gary would like to talk to the hunter about his licensing fees.",
+        "The pack wants him cured. Gary is hurt, and he has drafted a twelve-page response."
+      ]
+    },
+    tags: ["werewolf", "reverse lycanthrope", "wolf", "comedic", "middle-aged"]
+  },
+
+  {
+    id: "brie-canthrope",
+    name: "The Brie-canthrope",
+    epithet: "The Fromage Fiend",
+    parents: ["Werewolf", "Cheese"],
+    art: "art/brie-canthrope.svg",
+    size: "Medium",
+    type: "humanoid (shapechanger)",
+    alignment: "chaotic neutral",
+    ac: 12,
+    acNote: "in humanoid form, 13 (natural armor) in hybrid form",
+    hp: 76,
+    hpDice: "9d8 + 36",
+    speed: "30 ft. (40 ft. downhill, chasing a wheel)",
+    abilities: { str: 16, dex: 14, con: 18, int: 10, wis: 11, cha: 12 },
+    saves: "Con +6",
+    skills: "Perception +4, Survival +2 (+8 to find cheese)",
+    damageResistances: "",
+    damageImmunities: "bludgeoning, piercing, and slashing from nonmagical attacks that aren't silvered or made with a cheese knife",
+    conditionImmunities: "",
+    senses: "darkvision 60 ft., passive Perception 14",
+    languages: "Common (can't speak in hybrid form, but can say 'cheese')",
+    cr: "4",
+    traits: [
+      {
+        name: "Shapechanger",
+        text:
+          "Fennimore Curdsworth transforms into a hybrid wolf-man at the full moon, or whenever he sees a whole wheel of cheese within 60 feet. Everyone knows the moon is made of cheese, and his curse can't tell them apart. He reverts to his humanoid form after he has eaten, or at dawn."
+      },
+      {
+        name: "Lactose Lunacy",
+        text:
+          "While in hybrid form, the Brie-canthrope must use his movement on his turn to approach the nearest wheel of cheese he can see. If a wheel is rolling, he must chase it. A wheel rolled downhill makes an excellent lure, and the festival committee knows this."
+      },
+      {
+        name: "Keen Hearing and Smell",
+        text:
+          "He has advantage on Wisdom (Perception) checks that rely on hearing or smell. He can smell a ripe camembert from a mile away and an aged parmesan from two."
+      },
+      {
+        name: "Food Coma",
+        text:
+          "If the Brie-canthrope uses his action to eat a whole wheel of cheese, he regains 13 (2d12) hit points. At the end of his next turn he returns to humanoid form and falls asleep for 1 hour, smiling."
+      }
+    ],
+    actions: [
+      {
+        name: "Multiattack (Hybrid Form Only)",
+        text: "The Brie-canthrope makes one Bite attack and one Claws attack."
+      },
+      {
+        name: "Bite (Hybrid Form Only)",
+        text:
+          "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 3) piercing damage. A humanoid hit by this attack must succeed on a DC 13 Constitution saving throw or be cursed with brie-canthropy. A cursed creature transforms at the next full moon or the next time it sees a cheese wheel, whichever happens first."
+      },
+      {
+        name: "Claws (Hybrid Form Only)",
+        text:
+          "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) slashing damage."
+      },
+      {
+        name: "Cheese Knife (Humanoid Form Only)",
+        text:
+          "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 5 (1d4 + 3) slashing damage. Fennimore can also use it to serve you a slice, which he does with real warmth."
+      },
+      {
+        name: "Howl at the Wheel (Recharge 5–6)",
+        text:
+          "The Brie-canthrope howls at the nearest cheese. Each creature within 30 feet of him must succeed on a DC 13 Wisdom saving throw or be frightened of him until the end of its next turn. Any cheese within 30 feet starts to sweat."
+      }
+    ],
+    bonusActions: [],
+    reactions: [
+      {
+        name: "Snatch",
+        text:
+          "When a creature within 5 feet of the Brie-canthrope picks up or carries cheese, he makes one Bite attack against that creature, aimed at the cheese. On a hit, he takes the cheese."
+      }
+    ],
+    lore: {
+      summary:
+        "A werewolf cursed so that a full wheel of cheese sets him off just like the full moon does.",
+      origin:
+        "Fennimore Curdsworth ran the finest cheese shop in the valley until a werewolf bit him in his own aging cellar, surrounded by two hundred wheels of brie. The curse got confused about which full moon it was meant to respond to. Now he transforms under the sky and the cheese counter alike. His shop is open by appointment only and never stocks whole wheels.",
+      habitat:
+        "The town of Little Wensleigh, famous for its cheese. He lives above his shop, where everything is pre-sliced. On full-moon nights he locks himself in a room with a single photograph of a crescent wedge.",
+      behavior:
+        "As Fennimore, he is charming, generous and very knowledgeable about rinds. As the Brie-canthrope, he is a ravenous blur of fur and drool chasing the nearest wheel downhill. He doesn't really want to hurt anyone. He just wants the cheese, and people keep standing between him and it.",
+      hooks: [
+        "Little Wensleigh's annual cheese-rolling festival is tomorrow. One of the competitors is suspiciously hairy, and he is pulling ahead.",
+        "A rival cheesemonger has learned Fennimore's secret and is planning to send him a giant wheel of gouda during the duke's banquet.",
+        "Everyone Fennimore has bitten has opened a cheese shop. The valley now has eleven cheese shops and a monthly problem.",
+        "An astronomer is predicting a 'cheese moon', an unusually yellow full moon. Fennimore has asked the party to tie him up somewhere far from any dairy."
+      ]
+    },
+    tags: ["werewolf", "lycanthrope", "cheese", "comedic", "food"]
   }
 ];
