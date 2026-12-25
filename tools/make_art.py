@@ -1155,6 +1155,316 @@ def solarstein():
     p.save("solarstein.svg")
 
 
+
+# --- shared vampire bits ------------------------------------------------------
+def garlic_bulb(p, x, y, s=1.0, rot=0):
+    """A garlic bulb (cloves, papery skin, root tuft, neck)."""
+    t = f'transform="rotate({rot} {x} {y})"'
+    bulb = (f"M{x},{y - 14 * s} C{x + 4 * s},{y - 8 * s} {x + 15 * s},{y - 6 * s} {x + 14 * s},{y + 4 * s} "
+            f"C{x + 13 * s},{y + 12 * s} {x - 13 * s},{y + 12 * s} {x - 14 * s},{y + 4 * s} "
+            f"C{x - 15 * s},{y - 6 * s} {x - 4 * s},{y - 8 * s} {x},{y - 14 * s} Z")
+    p.washx(bulb, "#f3ecdc", 0.98, t)
+    p.washx(bulb, "#c9a6c4", 0.25, t)
+    p.ink(bulb, "i t", t)
+    p.ink(f"M{x},{y - 12 * s} C{x - 4 * s},{y - 2 * s} {x - 4 * s},{y + 6 * s} {x - 1 * s},{y + 11 * s} "
+          f"M{x + 1 * s},{y - 12 * s} C{x + 6 * s},{y - 2 * s} {x + 6 * s},{y + 6 * s} {x + 4 * s},{y + 11 * s}", "i t", t + ' opacity=".7"')
+    p.ink(f"M{x - 3 * s},{y + 12 * s} l-2,4 M{x},{y + 12 * s} l0,5 M{x + 3 * s},{y + 12 * s} l2,4", "i t", t)
+
+
+def vamp_face(p, cx, cy, eyes="open"):
+    """Pale vampire head with slicked hair and widow's peak. Returns nothing."""
+    head = f"M{cx - 22},{cy - 6} C{cx - 22},{cy - 38} {cx + 22},{cy - 38} {cx + 22},{cy - 6} L{cx + 20},{cy + 18} C{cx + 14},{cy + 34} {cx - 14},{cy + 34} {cx - 20},{cy + 18} Z"
+    p.wash(head, "#ece8dc", 0.97)
+    p.wash(head, "#b9c4c8", 0.25)
+    p.ink(head)
+    hair = f"M{cx - 24},{cy - 4} C{cx - 26},{cy - 42} {cx + 26},{cy - 42} {cx + 24},{cy - 4} L{cx + 14},{cy - 18} L{cx},{cy - 6} L{cx - 14},{cy - 18} Z"
+    p.wash(hair, "#1f1a22", 0.95)
+    p.ink(hair)
+    p.ink(f"M{cx - 12},{cy - 26} q8,-6 16,-4 M{cx + 2},{cy - 30} q8,-2 14,4", "i t", 'stroke="#8a8a9a"')
+    # pointed ears
+    p.wash(f"M{cx - 21},{cy} L{cx - 32},{cy - 12} L{cx - 22},{cy + 12} Z M{cx + 21},{cy} L{cx + 32},{cy - 12} L{cx + 22},{cy + 12} Z", "#ece8dc", 0.97)
+    p.ink(f"M{cx - 21},{cy} L{cx - 32},{cy - 12} L{cx - 22},{cy + 12} M{cx + 21},{cy} L{cx + 32},{cy - 12} L{cx + 22},{cy + 12}", "i t")
+
+
+def high_collar(p, cx, cy, w=60, h=46, color="ox"):
+    collar = f"M{cx - w / 2},{cy} L{cx - w / 2 - 18},{cy - h} L{cx - w / 4},{cy - h * 0.45} L{cx},{cy - h * 0.6} L{cx + w / 4},{cy - h * 0.45} L{cx + w / 2 + 18},{cy - h} L{cx + w / 2},{cy} Z"
+    p.wash(collar, color, 0.9)
+    p.ink(collar)
+
+
+# =============================================================================
+# 11. Count Garlicula — vampire + garlic
+# =============================================================================
+def count_garlicula():
+    p = Plate(12)
+    rng = p.rng
+    # night sky, moon, manor
+    p.wash("M0,0 L400,0 L400,250 L0,250 Z", "#3b3f5a", 0.35)
+    p.wash(p.circle(320, 70, 34), "#f4ecd0", 0.95)
+    p.ink(p.circle(320, 70, 34), "i t")
+    manor = "M20,250 L20,170 L44,170 L44,140 L56,122 L68,140 L68,170 L96,170 L96,190 L110,190 L110,250 Z"
+    p.wash(manor, "#2b2530", 0.85)
+    p.ink(manor, "i t")
+    p.top('<rect x="50" y="150" width="8" height="12" fill="#f3d36a"/><rect x="80" y="196" width="8" height="12" fill="#f3d36a"/>')
+    # garlic field rows
+    field = "M0,250 C100,240 300,240 400,250 L400,400 L0,400 Z"
+    p.wash(field, "#8c8a5a", 0.55)
+    for row, y in enumerate(range(262, 400, 22)):
+        for x in range(6 + (11 if row % 2 else 0), 400, 22):
+            h = 10 + (y - 250) * 0.12
+            p.ink(f"M{x},{y} l-5,{-h:.0f} M{x},{y} l0,{-h * 1.2:.0f} M{x},{y} l5,{-h:.0f}", "i t", f'stroke="#4e6a2e" opacity=".85"')
+
+    # cape and lining
+    cape = "M200,128 C146,136 104,210 84,360 L316,360 C296,210 254,136 200,128 Z"
+    p.wash(cape, "#2d2233", 0.92)
+    p.hatch(cape, angle=70, gap=6, bbox=(84, 128, 316, 360))
+    p.ink(cape)
+    lining = "M200,150 C172,160 150,230 138,360 L262,360 C250,230 228,160 200,150 Z"
+    p.wash(lining, "ox", 0.85)
+    p.ink(lining, "i t")
+    # shirt + waistcoat
+    vest = "M176,144 L224,144 L232,340 L168,340 Z"
+    p.wash(vest, "#4a2a36", 0.9)
+    p.ink(vest)
+    p.wash("M190,144 L210,144 L204,220 L196,220 Z", "#f3efe4", 0.95)
+    p.ink("M190,144 L210,144 L204,220 L196,220 Z", "i t")
+    p.ink("M200,232 a2,2 0 1,0 0.1,0 M200,256 a2,2 0 1,0 0.1,0 M200,280 a2,2 0 1,0 0.1,0", "i t", f'fill="{INK}"')
+    # medallion
+    p.wash(p.circle(200, 176, 9), "ochre", 0.95)
+    p.ink(p.circle(200, 176, 9), "i t")
+
+    high_collar(p, 200, 140, w=64, h=60)
+    # garlic braid mantle over the shoulders
+    for k, t in enumerate([i / 9 for i in range(10)]):
+        x = 140 + 120 * t
+        y = 152 + 30 * math.sin(t * math.pi) - 4
+        garlic_bulb(p, round(x, 1), round(y, 1), 0.62, rng.uniform(-25, 25))
+    p.ink("M140,150 C170,186 230,186 260,150", "i t", 'stroke="#b89a6a" stroke-width="2"')
+
+    # head, sneezing
+    vamp_face(p, 200, 92)
+    p.ink("M184,90 q6,-6 12,0 M204,90 q6,-6 12,0", "i")  # squeezed-shut eyes
+    p.ink("M182,82 l14,4 M218,82 l-14,4", "i t")  # scrunched brows
+    p.top(f'<ellipse cx="200" cy="102" rx="5" ry="4" fill="#d97a6a" stroke="{INK}" stroke-width="1"/>')  # red nose
+    p.top(f'<path d="M190,112 C194,122 206,122 210,112 Z" fill="#5a1f24" stroke="{INK}" stroke-width="1.2"/>'
+          f'<path d="M193,112 l2,5 l2,-5 M203,112 l2,5 l2,-5" fill="#ffffff" stroke="{INK}" stroke-width=".6"/>')
+    # garlic sprouting from his hair
+    for (x, y, sc, r) in [(184, 52, 0.7, -20), (204, 46, 0.85, 5), (222, 56, 0.65, 25)]:
+        p.ink(f"M{x},{y - 8} C{x - 4},{y - 24} {x + 6},{y - 30} {x + 2},{y - 40}", "i t", 'stroke="#4e6a2e" stroke-width="2"')
+        garlic_bulb(p, x, y, sc, r)
+    # the sneeze: a spray cloud with stink squiggles
+    p.wash("M222,108 C250,90 300,96 316,120 C326,140 300,156 276,150 C256,160 232,146 226,128 Z", "#c9d9a0", 0.55)
+    for _ in range(26):
+        x, y = rng.uniform(228, 320), rng.uniform(96, 156)
+        p.top(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{rng.uniform(0.8, 2.2):.1f}" fill="#7d9a4a" opacity=".8"/>')
+    p.ink("M300,100 c4,-8 -4,-12 0,-20 M318,122 c6,-6 0,-12 6,-18 M286,158 c6,4 10,-2 16,2", "i t", 'stroke="#6a8a3a"')
+    p.top('<text x="268" y="196" font-family="IM Fell English, Georgia, serif" font-style="italic" font-size="22" fill="#2b1d14" transform="rotate(-8 268 196)">Achoo!</text>')
+    # handkerchief hand
+    p.ink("M246,190 C252,160 244,140 232,130", "i", 'stroke-width="10" stroke="#2d2233"')
+    hanky = "M224,118 L250,112 L256,138 L232,146 Z"
+    p.wash(hanky, "#ffffff", 0.95)
+    p.ink(hanky, "i t")
+    p.ink("M226,124 l24,-6 M230,140 l24,-6", "i t", 'stroke-dasharray="1 3"')
+    p.save("count-garlicula.svg")
+
+
+# =============================================================================
+# 12. Count SPF — vampire + sunscreen
+# =============================================================================
+def count_spf():
+    p = Plate(13)
+    rng = p.rng
+    # sun, sea, sand
+    p.top('<circle cx="344" cy="54" r="64" fill="url(#halo)"/>')
+    p.wash(p.circle(344, 54, 30), "#f3d36a", 0.95)
+    p.ink(p.circle(344, 54, 30), "i t")
+    sea = "M0,196 L400,196 L400,262 C300,254 100,254 0,262 Z"
+    p.wash(sea, "#6fa6b8", 0.6)
+    p.hatch(sea, angle=0, gap=6, bbox=(0, 196, 400, 262))
+    p.ink("M0,196 L400,196", "i t")
+    for (x, y) in [(40, 214), (300, 222), (120, 240), (360, 246)]:
+        p.ink(f"M{x},{y} q8,-5 16,0 q8,5 16,0", "i t")
+    sand = "M0,262 C100,254 300,254 400,262 L400,400 L0,400 Z"
+    p.wash(sand, "#e6cf98", 0.8)
+    for _ in range(60):
+        x, y = rng.uniform(0, 400), rng.uniform(268, 398)
+        p.top(f'<circle cx="{x:.0f}" cy="{y:.0f}" r=".9" fill="#a8885a" opacity=".7"/>')
+    # seagulls
+    p.ink("M60,60 q8,-8 16,0 q8,-8 16,0 M110,90 q6,-6 12,0 q6,-6 12,0", "i t")
+    # a sandcastle shaped like a vampire's castle, with a bat flag
+    castle = "M26,350 L26,318 L34,318 L34,310 L42,310 L42,318 L52,318 L52,300 L60,292 L68,300 L68,318 L78,318 L78,310 L86,310 L86,318 L94,318 L94,350 Z"
+    p.wash(castle, "#d9b878", 0.95)
+    p.hatch(castle, angle=60, gap=4, bbox=(24, 290, 96, 352))
+    p.ink(castle, "i t")
+    p.ink("M60,292 L60,272", "i t")
+    p.wash("M60,272 L72,268 L68,274 L74,278 L60,280 Z", "#2d2233", 0.95)
+    # shade under the parasol
+    p.wash("M120,366 C160,352 280,352 320,366 C280,380 160,380 120,366 Z", "#8a6a48", 0.45)
+
+    # cape behind the body
+    cape = "M172,150 C146,180 140,260 150,330 L250,330 C260,260 254,180 228,150 Z"
+    p.wash(cape, "#2d2233", 0.92)
+    p.wash("M180,160 C164,200 160,260 166,322 L234,322 C240,260 236,200 220,160 Z", "ox", 0.7)
+    p.ink(cape)
+    # legs + flip-flops
+    for leg, ff in (("M184,290 L180,356 L194,356 L198,290 Z", "M172,356 L198,356 L198,362 L170,362 Z"),
+                    ("M204,290 L208,356 L222,356 L218,290 Z", "M204,356 L230,356 L232,362 L204,362 Z")):
+        p.wash(leg, "#ece8dc", 0.97)
+        p.ink(leg, "i t")
+        p.wash(ff, "#3a8a9a", 0.95)
+        p.ink(ff, "i t")
+    # bare pale torso
+    torso = "M176,160 L224,160 L228,262 L172,262 Z"
+    p.wash(torso, "#ece8dc", 0.97)
+    p.wash(torso, "#b9c4c8", 0.25)
+    p.ink(torso)
+    p.ink("M190,190 q10,6 20,0 M200,206 l0,30", "i t", 'opacity=".5"')
+    # striped swim trunks
+    trunks = "M172,258 L228,258 L224,298 L204,298 L200,282 L196,298 L176,298 Z"
+    p.wash(trunks, "#c8453a", 0.92)
+    p.clip_n += 1
+    cid = f"c{p.clip_n}"
+    p.hatch_.append(f'<clipPath id="{cid}"><path d="{trunks}"/></clipPath>'
+                    f'<path clip-path="url(#{cid})" d="{" ".join(f"M{x},250 L{x},300" for x in range(176, 230, 8))}" stroke="#ffffff" stroke-width="3.5"/>')
+    p.ink(trunks)
+    high_collar(p, 200, 160, w=56, h=40, color="ox")
+    # arms: one holds the parasol pole, one the bottle
+    p.ink("M224,170 C246,186 250,206 246,222", "i", 'stroke-width="11" stroke="#ece8dc"')
+    p.ink("M224,170 C246,186 250,206 246,222", "i t")
+    p.ink("M176,170 C160,190 156,214 168,232", "i", 'stroke-width="11" stroke="#ece8dc"')
+    p.ink("M176,170 C160,190 156,214 168,232", "i t")
+    # the parasol
+    p.ink("M246,226 L214,60", "i", 'stroke-width="3"')
+    canopy = "M100,104 C118,36 300,22 330,82 Z"
+    p.clip_n += 1
+    cid = f"c{p.clip_n}"
+    wedges = []
+    pts = [(100 + k * 23, 104 - k * 2.2) for k in range(11)]
+    for k in range(10):
+        (x0, y0), (x1, y1) = pts[k], pts[k + 1]
+        col = "#c8453a" if k % 2 == 0 else "#f6f1e6"
+        wedges.append(f'<path d="M214,46 L{x0:.0f},{y0:.0f} L{x1:.0f},{y1:.0f} Z" fill="{col}" opacity=".95"/>')
+    p.hatch_.append(f'<clipPath id="{cid}"><path d="{canopy}"/></clipPath><g clip-path="url(#{cid})" filter="url(#wash)">{"".join(wedges)}</g>')
+    p.ink(canopy)
+    p.ink("M100,104 q11,8 23,-2 q11,8 23,-2 q11,8 23,-2 q11,8 23,-2 q11,8 23,-2 q11,8 23,-2 q11,8 23,-2 q11,8 23,-2 q11,8 23,-2 q11,8 23,-2", "i t")
+    # the bottle
+    bottle = "M160,214 L178,214 L180,252 L158,252 Z"
+    p.wash(bottle, "#f3d36a", 0.95)
+    p.wash("M164,206 L174,206 L174,214 L164,214 Z", "#c8453a", 0.95)
+    p.ink(bottle, "i t")
+    p.ink("M164,206 L174,206 L174,214 L164,214 Z", "i t")
+    p.top('<text x="169" y="236" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="7" fill="#2b1d14">SPF</text>'
+          '<text x="169" y="245" text-anchor="middle" font-family="Georgia, serif" font-size="6.5" fill="#2b1d14">1000</text>')
+    # head with sunglasses and a zinc-white nose
+    vamp_face(p, 200, 118)
+    p.top(f'<path d="M180,112 L198,112 L196,124 C192,128 184,128 182,124 Z M202,112 L220,112 L218,124 C216,128 208,128 204,124 Z" fill="#1f1a22" stroke="{INK}" stroke-width="1"/>'
+          f'<path d="M198,114 L202,114" stroke="{INK}" stroke-width="2"/><path d="M184,115 l6,0" stroke="#ffffff" stroke-width="1.6" opacity=".7"/>')
+    p.top('<path d="M197,126 L203,126 L202,134 L198,134 Z" fill="#ffffff" stroke="#cfcfcf" stroke-width=".6"/>'
+          '<path d="M184,132 l8,-1 M208,131 l8,1" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>')
+    p.top(f'<path d="M188,140 C194,146 206,146 212,140" fill="none" stroke="{INK}" stroke-width="1.4"/>'
+          f'<path d="M192,141 l1.5,4 l1.5,-4 M205,141 l1.5,4 l1.5,-4" fill="#ffffff" stroke="{INK}" stroke-width=".6"/>')
+    # the missed spot on the back of the neck: smoking
+    p.top('<ellipse cx="222" cy="146" rx="6" ry="4" fill="#e0603a" opacity=".85"/>')
+    p.ink("M224,140 c-4,-8 4,-12 0,-20 c-4,-8 4,-12 0,-20 M232,144 c4,-8 -4,-12 0,-20", "i t", 'stroke="#8a8078" opacity=".8"')
+    p.save("count-spf.svg")
+
+
+# =============================================================================
+# 13. Slothferatu — vampire + sloth
+# =============================================================================
+def slothferatu():
+    p = Plate(14)
+    rng = p.rng
+    fur, furd = "#8a7a5e", "#6a5a42"
+    # night sky turning to dawn at the bottom right: it's late again
+    p.wash("M0,0 L400,0 L400,300 L0,300 Z", "#3b3f5a", 0.4)
+    p.top('<circle cx="400" cy="400" r="190" fill="url(#firehalo)" opacity=".7"/>')
+    p.wash(p.circle(70, 66, 30), "#f4ecd0", 0.95)
+    p.ink(p.circle(70, 66, 30), "i t")
+    for _ in range(14):
+        x, y = rng.uniform(10, 300), rng.uniform(10, 160)
+        p.top(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="1.2" fill="#fffbe8" opacity=".9"/>')
+    # hill with the coffin, far away, and a signpost
+    hill = "M0,340 C120,316 260,300 400,310 L400,400 L0,400 Z"
+    p.wash(hill, "moss", 0.6)
+    p.ink("M0,340 C120,316 260,300 400,310", "i t")
+    coffin = "M330,298 L338,286 L350,286 L356,298 L350,318 L338,318 Z"
+    p.wash(coffin, "#4a3324", 0.95)
+    p.ink(coffin, "i t")
+    p.ink("M340,296 L348,296 M344,292 L344,304", "i t", 'stroke="#d4a23a"')
+    p.ink("M280,318 L280,290", "i t")
+    sign = "M266,286 L300,286 L306,293 L300,300 L266,300 Z"
+    p.wash(sign, "wood", 0.9)
+    p.ink(sign, "i t")
+    p.top('<text x="284" y="296.5" text-anchor="middle" font-family="Georgia, serif" font-size="6.5" fill="#2b1d14">COFFIN 200 yds</text>')
+
+    # the branch
+    branch, _ = p.tube([(0, 74), (120, 80), (260, 84), (400, 70)], 22, 16)
+    p.wash(branch, "wood", 0.9)
+    p.hatch(branch, angle=80, gap=5, bbox=(0, 56, 400, 100))
+    p.ink(branch)
+    for (x, y) in [(40, 66), (330, 70), (150, 96)]:
+        p.wash(f"M{x},{y} C{x + 8},{y - 10} {x + 22},{y - 8} {x + 26},{y} Z", "moss", 0.85)
+    # a snail overtaking him on the branch
+    p.wash(p.circle(318, 56, 8), "#c9a46a", 0.95)
+    p.ink(p.circle(318, 56, 8), "i t")
+    p.ink("M318,56 m-4,0 a4,4 0 1,1 4,4", "i t")
+    p.wash("M304,64 L330,64 C334,64 334,60 330,58 L324,58", "#b8a88a", 0.9)
+    p.ink("M304,64 L332,64 M330,58 l4,-8 M332,58 l7,-6", "i t")
+    p.ink("M290,58 l-10,0 M292,64 l-14,0", "i t", 'opacity=".6"')  # speed lines, for the snail
+
+    # cape hanging down behind (it's upside down)
+    cape = "M168,236 C140,280 126,330 120,380 L280,380 C274,330 260,280 232,236 Z"
+    p.wash(cape, "#2d2233", 0.92)
+    p.wash("M178,246 C160,290 150,330 146,374 L254,374 C250,330 240,290 222,246 Z", "ox", 0.7)
+    p.ink(cape)
+
+    # limbs up to the branch
+    for pts in ([(176, 140), (160, 110), (150, 84)], [(224, 140), (240, 110), (252, 86)],
+                [(176, 222), (128, 180), (110, 88)], [(224, 222), (274, 180), (292, 86)]):
+        d, _ = p.tube(pts, 24, 16)
+        p.wash(d, fur, 0.9)
+        p.hatch(d, angle=70, gap=5)
+        p.ink(d)
+        hx, hy = pts[-1]
+        p.ink(f"M{hx - 6},{hy + 4} C{hx - 8},{hy - 10} {hx + 2},{hy - 18} {hx + 8},{hy - 8} "
+              f"M{hx},{hy + 4} C{hx},{hy - 12} {hx + 10},{hy - 18} {hx + 14},{hy - 6} "
+              f"M{hx + 6},{hy + 4} C{hx + 8},{hy - 10} {hx + 18},{hy - 14} {hx + 20},{hy - 2}", "i", 'stroke-width="2.6"')
+    # body
+    body = "M200,116 C238,116 258,150 256,186 C254,222 236,246 200,246 C164,246 146,222 144,186 C142,150 162,116 200,116 Z"
+    p.wash(body, fur, 0.9)
+    p.hatch(body, angle=-60, gap=6, bbox=(144, 116, 256, 246))
+    for _ in range(40):
+        x, y = rng.uniform(154, 246), rng.uniform(126, 238)
+        p.ink(f"M{x:.0f},{y:.0f} l{rng.uniform(-2, 2):.0f},6", "i t", 'opacity=".55"')
+    p.wash("M160,150 C176,140 196,150 190,170 C180,180 164,172 160,150 Z M222,196 C236,190 246,204 238,216 C226,220 218,208 222,196 Z", "#6f8a4a", 0.75)
+    p.ink(body)
+
+    high_collar(p, 200, 262, w=64, h=-38, color="ox")
+    # head hanging at the bottom, face turned to us
+    head = p.circle(200, 266, 33)
+    p.wash(head, fur, 0.95)
+    p.ink(head)
+    mask = "M174,262 C174,242 226,242 226,262 C226,290 174,290 174,262 Z"
+    p.wash(mask, "#e8dcc0", 0.95)
+    p.ink(mask, "i t")
+    # sloth eye-stripes with sleepy half-lidded eyes
+    for sx in (-1, 1):
+        stripe = f"M{200 + sx * 6},{258} C{200 + sx * 14},{250} {200 + sx * 30},{252} {200 + sx * 34},{264} C{200 + sx * 26},{268} {200 + sx * 14},{266} {200 + sx * 6},{262} Z"
+        p.wash(stripe, "#3a2c20", 0.95)
+        ex = 200 + sx * 17
+        p.top(f'<ellipse cx="{ex}" cy="259" rx="4.5" ry="3" fill="#f2e6b8" stroke="{INK}" stroke-width=".8"/>'
+              f'<path d="M{ex - 5},258 L{ex + 5},258" stroke="{INK}" stroke-width="2"/>')
+    p.top(f'<ellipse cx="200" cy="270" rx="5" ry="3.5" fill="#2b1d14"/>')
+    p.top(f'<path d="M186,280 C194,288 206,288 214,280" fill="none" stroke="{INK}" stroke-width="1.4"/>'
+          f'<path d="M193,282 l1.5,6 l1.5,-6 M205,282 l1.5,6 l1.5,-6" fill="#ffffff" stroke="{INK}" stroke-width=".6"/>')
+    # 'zzz', drifting upward
+    p.top('<text x="246" y="236" font-family="IM Fell English, Georgia, serif" font-style="italic" font-size="14" fill="#2b1d14">z</text>'
+          '<text x="256" y="222" font-family="IM Fell English, Georgia, serif" font-style="italic" font-size="18" fill="#2b1d14">z</text>'
+          '<text x="270" y="204" font-family="IM Fell English, Georgia, serif" font-style="italic" font-size="22" fill="#2b1d14">z</text>')
+    p.save("slothferatu.svg")
+
+
 if __name__ == "__main__":
     gelycanthrope()
     lanternmaw()
@@ -1166,3 +1476,6 @@ if __name__ == "__main__":
     pyrehydra()
     tissuhotep()
     solarstein()
+    count_garlicula()
+    count_spf()
+    slothferatu()
